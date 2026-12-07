@@ -1,11 +1,5 @@
 .terminal-root {
-  font-family:
-    SFMono-Regular,
-    Consolas,
-    Liberation Mono,
-    Menlo,
-    Courier,
-    monospace;
+  font-family: 'Blender Pro Book';
   font-size: 3vw;
   font-weight: 100;
   text-shadow: 0 0 5px #00d9ff;
@@ -39,6 +33,16 @@
   grid-column: 2;
   position: relative;
   z-index: 2;
+}
+
+.loading-bar {
+  font-family:
+    SFMono-Regular,
+    Consolas,
+    Liberation Mono,
+    Menlo,
+    Courier,
+    monospace;
 }
 
 .glitch--clone {
