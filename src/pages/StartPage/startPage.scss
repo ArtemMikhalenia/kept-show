@@ -1,0 +1,57 @@
+.start-page {
+  position: relative;
+  width: 100dvw;
+  height: 100dvh;
+  font-family: 'Blender Pro Book';
+}
+
+.layers {
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+.layers-container {
+  height: 100vh;
+  min-height: 500px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--move-y)) rotateY(var(--move-x));
+  will-change: transform;
+  transition: transform var(--transition);
+
+  .layers__item {
+    position: absolute;
+    inset: -2vw;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .start-background {
+    transform: translateZ(-55px) scale(1.06);
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    @media (min-width: 1920px) {
+      video {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.start-page-content {
+  position: absolute;
+  width: 100dvw;
+  height: 100dvh;
+  top: 0;
+  left: 0;
+  padding-bottom: 50px;
+
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}

@@ -1,0 +1,28 @@
+@use '_fonts.scss';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scrollbar-width: none;
+  height: 100%;
+}
+
+#root {
+  width: 100dvw;
+  min-height: 100dvh;
+  height: 100%;
+  margin: 0 auto;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  background: #000000;
+}
