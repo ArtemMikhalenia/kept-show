@@ -5,7 +5,7 @@ import './teleportPage.scss';
 import teleportVideo from '../../assets/videos/teleport-page/teleport.webm';
 import bgVideo from '../../assets/videos/teleport-page/bg.mp4';
 import AI from '../../components/AI/AI';
-import CyberBtn from '../../components/CyberBtn/CyberBtn';
+import TeleportModal from '../../components/TeleportModal/TeleportModal';
 
 const TeleportPage = (): JSX.Element => {
   const blockRef = useRef<HTMLDivElement>(null);
@@ -30,7 +30,7 @@ const TeleportPage = (): JSX.Element => {
     <div className="teleport-page">
       <div className="teleport-page-content">
         <AI />
-        <CyberBtn link={''} title={'Начало'} />
+        <TeleportModal />
       </div>
       <div className="layers" ref={blockRef}>
         <section className="layers-container">

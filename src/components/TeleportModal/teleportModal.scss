@@ -1,169 +1,111 @@
-// // ============================================================
-// // Modal
-// // ============================================================
-// .cybr-modal {
-//   position: fixed;
-//   inset: 0;
-//   z-index: 9999;
-//   display: grid;
-//   place-items: center;
-//   padding: 4vw;
-//   background: rgba(0, 5, 10, 0.88);
-//   animation: cybr-modal-fade 0.2s ease-out;
+@use '../../_variables' as *;
 
-//   // собственный --clip, общий для тени и окна
-//   --clip: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
-// }
+.teleport-modal-container {
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  transform: scaleY(0.01) scaleX(0);
+  animation: unfoldIn 2s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
 
-// .cybr-modal__wrap {
-//   position: relative;
-//   width: min(560px, 100%);
-//   max-height: 80vh;
-//   // лёгкое свечение через drop-shadow — безопасно, т.к. нет отрицательного z-index
-//   filter: drop-shadow(0 0 24px rgba(102, 245, 255, 0.35));
-//   animation: cybr-modal-pop 0.25s cubic-bezier(0, 0, 0.32, 1);
-// }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-// // Офсетная «магента»-тень — сиблинг ПЕРЕД окном в DOM,
-// // окно естественно перекрывает её (position: relative + порядок в DOM)
-// .cybr-modal__shadow {
-//   position: absolute;
-//   inset: 0;
-//   background: #cc00ff;
-//   clip-path: var(--clip);
-//   transform: translate(6px, 6px);
-//   pointer-events: none;
-// }
+&.out {
+  transform: scale(1);
+  animation: unfoldOut 2s 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
 
-// .cybr-modal__window {
-//   position: relative; // чтобы быть над .cybr-modal__shadow
-//   display: flex;
-//   flex-direction: column;
-//   max-height: 80vh;
-//   overflow: hidden;
-//   background: linear-gradient(135deg, #0a0015 0%, #12001a 100%);
-//   clip-path: var(--clip);
-//   color: #66f5ff;
-//   font-family:
-//     SFMono-Regular,
-//     Consolas,
-//     Liberation Mono,
-//     Menlo,
-//     Courier,
-//     monospace;
-//   text-shadow: 0 0 5px rgb(0, 217, 255);
+  .teleport-modal-background {
+    .teleport-modal {
+      animation: zoomOut 1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+    }
+  }
+}
 
-//   // внутренняя циановая рамка: inset box-shadow внутри clip-path работает
-//   box-shadow:
-//     inset 0 0 0 2px rgba(102, 245, 255, 0.8),
-//     inset 0 0 40px rgba(102, 245, 255, 0.08);
-// }
+.teleport-modal-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: $color-transparent-dark;
+}
 
-// .cybr-modal__scanline {
-//   position: absolute;
-//   inset: 0;
-//   pointer-events: none;
-//   z-index: 3;
-//   background: repeating-linear-gradient(
-//     to bottom,
-//     transparent 0,
-//     transparent 3px,
-//     rgba(102, 245, 255, 0.05) 3px,
-//     rgba(102, 245, 255, 0.05) 4px
-//   );
-// }
+.teleport-modal {
+  position: relative;
+  padding: 32px;
+  max-width: 500px;
+  width: 100%;
 
-// .cybr-modal__header {
-//   position: relative;
-//   z-index: 2;
-//   display: flex;
-//   align-items: center;
-//   justify-content: space-between;
-//   padding: 20px 24px 12px;
-//   border-bottom: 1px solid rgba(102, 245, 255, 0.2);
-// }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 
-// .cybr-modal__title {
-//   margin: 0;
-//   font-size: 18px;
-//   font-weight: 700;
-//   letter-spacing: 3px;
-//   text-transform: uppercase;
-// }
+  border-radius: 3px;
+  border: 3px solid $color-border;
 
-// .cybr-modal__close {
-//   position: relative;
-//   width: 40px;
-//   height: 40px;
-//   display: grid;
-//   place-items: center;
-//   padding: 0;
-//   background: transparent;
-//   border: 0;
-//   outline: transparent;
-//   cursor: pointer;
-//   color: #66f5ff;
-//   font-family: inherit;
-//   font-size: 26px;
-//   line-height: 1;
-//   z-index: 2;
-//   transition:
-//     color 0.2s,
-//     text-shadow 0.2s;
+  z-index: 10;
 
-//   // обводка
-//   box-shadow: inset 0 0 0 2px rgba(102, 245, 255, 0.6);
-//   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
-//   transition:
-//     color 0.2s,
-//     text-shadow 0.2s,
-//     box-shadow 0.2s;
-// }
+  transform: scale(0);
+  animation: zoomIn 1s 1.6s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
 
-// .cybr-modal__close:hover {
-//   color: #fff;
-//   text-shadow:
-//     0 0 10px #66f5ff,
-//     0 0 20px #cc00ff;
-//   box-shadow: inset 0 0 0 2px #cc00ff;
-// }
+  clip-path: polygon(
+    0 0,
+    calc(100% - 24px) 0,
+    100% 24px,
+    100% 100%,
+    24px 100%,
+    0 calc(100% - 24px)
+  );
 
-// .cybr-modal__body {
-//   position: relative;
-//   z-index: 2;
-//   padding: 24px;
-//   overflow-y: auto;
-//   display: flex;
-//   flex-direction: column;
-//   gap: 18px;
+  filter: drop-shadow(0 0 50px rgba(0, 200, 255, 0.55))
+    drop-shadow(0 0 50px rgba(0, 140, 255, 0.25));
+}
 
-//   &::-webkit-scrollbar {
-//     width: 8px;
-//   }
-//   &::-webkit-scrollbar-thumb {
-//     background: rgba(102, 245, 255, 0.4);
-//   }
-//   &::-webkit-scrollbar-track {
-//     background: rgba(102, 245, 255, 0.05);
-//   }
-// }
+@keyframes unfoldIn {
+  0% {
+    transform: scaleY(0.005) scaleX(0);
+  }
+  50% {
+    transform: scaleY(0.005) scaleX(1);
+  }
+  100% {
+    transform: scaleY(1) scaleX(1);
+  }
+}
 
-// @keyframes cybr-modal-fade {
-//   from {
-//     opacity: 0;
-//   }
-//   to {
-//     opacity: 1;
-//   }
-// }
+@keyframes unfoldOut {
+  0% {
+    transform: scaleY(1) scaleX(1);
+  }
+  50% {
+    transform: scaleY(0.005) scaleX(1);
+  }
+  100% {
+    transform: scaleY(0.005) scaleX(0);
+  }
+}
 
-// @keyframes cybr-modal-pop {
-//   0% {
-//     transform: scale(0.94);
-//     opacity: 0;
-//   }
-//   100% {
-//     transform: scale(1);
-//     opacity: 1;
-//   }
-// }
+@keyframes zoomIn {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes zoomOut {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0);
+  }
+}

@@ -1,55 +1,6 @@
-.cybr-btn {
-  --primary: hsl(var(--primary-hue), 85%, calc(var(--primary-lightness, 50) * 1%));
-  --shadow-primary: hsl(var(--shadow-primary-hue), 90%, 50%);
-  --primary-hue: 260;
-  --primary-lightness: 50;
-  --color: #ffffff;
-  --font-size: 30px;
-  --shadow-primary-hue: 180;
-  --label-size: 9px;
-  --shadow-secondary-hue: 60;
-  --shadow-secondary: hsl(var(--shadow-secondary-hue), 90%, 60%);
-  --clip: polygon(0 0, 100% 0, 100% 100%, 95% 100%, 95% 90%, 85% 90%, 85% 100%, 8% 100%, 0 70%);
-  --border: 4px;
-  --shimmy-distance: 5;
-  --clip-one: polygon(0 2%, 100% 2%, 100% 95%, 95% 95%, 95% 90%, 85% 90%, 85% 95%, 8% 95%, 0 70%);
-  --clip-two: polygon(
-    0 78%,
-    100% 78%,
-    100% 100%,
-    95% 100%,
-    95% 90%,
-    85% 90%,
-    85% 100%,
-    8% 100%,
-    0 78%
-  );
-  --clip-three: polygon(
-    0 44%,
-    100% 44%,
-    100% 54%,
-    95% 54%,
-    95% 54%,
-    85% 54%,
-    85% 54%,
-    8% 54%,
-    0 54%
-  );
-  --clip-four: polygon(0 0, 100% 0, 100% 0, 95% 0, 95% 0, 85% 0, 85% 0, 8% 0, 0 0);
-  --clip-five: polygon(0 0, 100% 0, 100% 0, 95% 0, 95% 0, 85% 0, 85% 0, 8% 0, 0 0);
-  --clip-six: polygon(0 40%, 100% 40%, 100% 85%, 95% 85%, 95% 85%, 85% 85%, 85% 85%, 8% 85%, 0 70%);
-  --clip-seven: polygon(
-    0 63%,
-    100% 63%,
-    100% 80%,
-    95% 80%,
-    95% 80%,
-    85% 80%,
-    85% 80%,
-    8% 80%,
-    0 70%
-  );
+@use '../../_variables' as *;
 
+.cybr-btn {
   position: relative;
   min-width: 360px;
   padding: 10px 30px;
@@ -58,12 +9,12 @@
   align-items: center;
   justify-content: center;
   z-index: 20;
-  font-size: var(--font-size);
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: 2px;
   line-height: 75px;
   text-decoration: none;
-  color: var(--color);
+  color: $color-white;
   background: transparent;
   text-transform: uppercase;
   border: 0;
@@ -80,11 +31,11 @@
 }
 
 .cybr-btn:hover {
-  --primary: hsl(var(--primary-hue), 85%, calc(var(--primary-lightness, 50) * 0.8%));
   transform: scale(1.1);
 }
+
 .cybr-btn:active {
-  --primary: hsl(var(--primary-hue), 85%, calc(var(--primary-lightness, 50) * 0.6%));
+  transform: scale(1);
 }
 
 .cybr-btn:after,
@@ -95,18 +46,27 @@
   left: 0;
   right: 0;
   bottom: 0;
-  clip-path: var(--clip);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 95% 100%, 95% 90%, 85% 90%, 85% 100%, 8% 100%, 0 70%);
   z-index: -1;
   pointer-events: none;
 }
 
 .cybr-btn:before {
-  background: var(--shadow-primary);
-  transform: translate(var(--border), 0);
+  background: $color-border;
+  transform: translate(4px, 0);
 }
 
 .cybr-btn:after {
-  background: var(--primary);
+  background: $color-violet;
+  transition: background 0.3s ease;
+}
+
+.cybr-btn:hover:after {
+  background: $color-violet-1;
+}
+
+.cybr-btn:active:after {
+  background: $color-violet-2;
 }
 
 .cybr-btn__tag {
@@ -117,109 +77,203 @@
   bottom: -5%;
   right: 5%;
   font-weight: normal;
-  color: #000000;
-  font-size: var(--label-size);
+  color: $color-black;
+  font-size: 9px;
   pointer-events: none;
   z-index: 2;
 }
 
 .cybr-btn__glitch {
   position: absolute;
-  top: calc(var(--border) * -1);
-  left: calc(var(--border) * -1);
-  right: calc(var(--border) * -1);
-  bottom: calc(var(--border) * -1);
-  background: var(--shadow-primary);
-  text-shadow:
-    2px 2px var(--shadow-primary),
-    -2px -2px var(--shadow-secondary);
-  clip-path: var(--clip);
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background: $color-border;
+  text-shadow: 2px 2px $color-border -2px -2px $color-yellow;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 95% 100%, 95% 90%, 85% 90%, 85% 100%, 8% 100%, 0 70%);
   animation: glitch 2s infinite;
-  display: none;
+  display: block;
   text-align: center;
   z-index: 1;
   pointer-events: none;
 }
 
-.cybr-btn__glitch {
-  display: block;
-}
-
 .cybr-btn__glitch:before {
   content: '';
   position: absolute;
-  top: calc(var(--border) * 1);
-  right: calc(var(--border) * 1);
-  bottom: calc(var(--border) * 1);
-  left: calc(var(--border) * 1);
-  clip-path: var(--clip);
-  background: var(--primary);
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  left: 4px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 95% 100%, 95% 90%, 85% 90%, 85% 100%, 8% 100%, 0 70%);
+  background: $color-violet;
   z-index: -1;
   pointer-events: none;
 }
 
 @keyframes glitch {
   0% {
-    clip-path: var(--clip-one);
+    clip-path: polygon(0 2%, 100% 2%, 100% 95%, 95% 95%, 95% 90%, 85% 90%, 85% 95%, 8% 95%, 0 70%);
   }
   2%,
   8% {
-    clip-path: var(--clip-two);
-    transform: translate(calc(var(--shimmy-distance) * -1%), 0);
+    clip-path: polygon(
+      0 78%,
+      100% 78%,
+      100% 100%,
+      95% 100%,
+      95% 90%,
+      85% 90%,
+      85% 100%,
+      8% 100%,
+      0 78%
+    );
+    transform: translate(-5%, 0);
   }
   6% {
-    clip-path: var(--clip-two);
-    transform: translate(calc(var(--shimmy-distance) * 1%), 0);
+    clip-path: polygon(
+      0 78%,
+      100% 78%,
+      100% 100%,
+      95% 100%,
+      95% 90%,
+      85% 90%,
+      85% 100%,
+      8% 100%,
+      0 78%
+    );
+    transform: translate(5%, 0);
   }
   9% {
-    clip-path: var(--clip-two);
+    clip-path: polygon(
+      0 78%,
+      100% 78%,
+      100% 100%,
+      95% 100%,
+      95% 90%,
+      85% 90%,
+      85% 100%,
+      8% 100%,
+      0 78%
+    );
     transform: translate(0, 0);
   }
   10% {
-    clip-path: var(--clip-three);
-    transform: translate(calc(var(--shimmy-distance) * 1%), 0);
+    clip-path: polygon(
+      0 44%,
+      100% 44%,
+      100% 54%,
+      95% 54%,
+      95% 54%,
+      85% 54%,
+      85% 54%,
+      8% 54%,
+      0 54%
+    );
+    transform: translate(5%, 0);
   }
   13% {
-    clip-path: var(--clip-three);
+    clip-path: polygon(
+      0 44%,
+      100% 44%,
+      100% 54%,
+      95% 54%,
+      95% 54%,
+      85% 54%,
+      85% 54%,
+      8% 54%,
+      0 54%
+    );
     transform: translate(0, 0);
   }
   14%,
   21% {
-    clip-path: var(--clip-four);
-    transform: translate(calc(var(--shimmy-distance) * 1%), 0);
+    clip-path: polygon(0 0, 100% 0, 100% 0, 95% 0, 95% 0, 85% 0, 85% 0, 8% 0, 0 0);
+    transform: translate(5%, 0);
   }
   25% {
-    clip-path: var(--clip-five);
-    transform: translate(calc(var(--shimmy-distance) * 1%), 0);
+    clip-path: polygon(0 0, 100% 0, 100% 0, 95% 0, 95% 0, 85% 0, 85% 0, 8% 0, 0 0);
+    transform: translate(5%, 0);
   }
   30% {
-    clip-path: var(--clip-five);
-    transform: translate(calc(var(--shimmy-distance) * -1%), 0);
+    clip-path: polygon(0 0, 100% 0, 100% 0, 95% 0, 95% 0, 85% 0, 85% 0, 8% 0, 0 0);
+    transform: translate(-5%, 0);
   }
   35%,
   45% {
-    clip-path: var(--clip-six);
-    transform: translate(calc(var(--shimmy-distance) * -1%));
+    clip-path: polygon(
+      0 40%,
+      100% 40%,
+      100% 85%,
+      95% 85%,
+      95% 85%,
+      85% 85%,
+      85% 85%,
+      8% 85%,
+      0 70%
+    );
+    transform: translate(-5%);
   }
   40% {
-    clip-path: var(--clip-six);
-    transform: translate(calc(var(--shimmy-distance) * 1%));
+    clip-path: polygon(
+      0 40%,
+      100% 40%,
+      100% 85%,
+      95% 85%,
+      95% 85%,
+      85% 85%,
+      85% 85%,
+      8% 85%,
+      0 70%
+    );
+    transform: translate(5%);
   }
   50% {
-    clip-path: var(--clip-six);
+    clip-path: polygon(
+      0 40%,
+      100% 40%,
+      100% 85%,
+      95% 85%,
+      95% 85%,
+      85% 85%,
+      85% 85%,
+      8% 85%,
+      0 70%
+    );
     transform: translate(0, 0);
   }
   55% {
-    clip-path: var(--clip-seven);
-    transform: translate(calc(var(--shimmy-distance) * 1%), 0);
+    clip-path: polygon(
+      0 63%,
+      100% 63%,
+      100% 80%,
+      95% 80%,
+      95% 80%,
+      85% 80%,
+      85% 80%,
+      8% 80%,
+      0 70%
+    );
+    transform: translate(5%, 0);
   }
   60% {
-    clip-path: var(--clip-seven);
+    clip-path: polygon(
+      0 63%,
+      100% 63%,
+      100% 80%,
+      95% 80%,
+      95% 80%,
+      85% 80%,
+      85% 80%,
+      8% 80%,
+      0 70%
+    );
     transform: translate(0, 0);
   }
   31%,
   61%,
   100% {
-    clip-path: var(--clip-four);
+    clip-path: polygon(0 0, 100% 0, 100% 0, 95% 0, 95% 0, 85% 0, 85% 0, 8% 0, 0 0);
   }
 }

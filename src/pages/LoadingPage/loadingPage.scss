@@ -1,10 +1,12 @@
+@use '../../_variables' as *;
+
 .terminal-root {
   font-family: 'Blender Pro Book';
   font-size: 3vw;
   font-weight: 100;
-  text-shadow: 0 0 5px #00d9ff;
-  background-color: #0d000f;
-  color: #66f5ff;
+  text-shadow: 0 0 5px $color-border;
+  background-color: $color-dark-violet;
+  color: $color-border;
   width: 100dvw;
   height: 100dvh;
   text-align: center;
@@ -78,10 +80,10 @@
 
 .loading {
   box-shadow:
-    0 0 2px rgb(225, 0, 255),
-    inset 0 0 2px rgb(255, 0, 242);
+    0 0 2px $color-burgundy-1,
+    inset 0 0 2px $color-burgundy-2;
   padding: 2vw;
-  border: 0.2vw solid #cc00ff;
+  border: 0.2vw solid $color-burgundy-1;
 }
 
 .scanline {
@@ -90,14 +92,14 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(255, 255, 255, 0.03);
+  background: $color-transparent-light;
   animation: scanline 6s linear infinite;
   pointer-events: none;
 }
 
 .loading-bar--unloaded {
-  color: #fff;
-  text-shadow: 0 0 5px #fff;
+  color: $color-white;
+  text-shadow: 0 0 5px $color-white;
 }
 
 .hidden {

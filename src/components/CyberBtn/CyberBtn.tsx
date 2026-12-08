@@ -6,10 +6,6 @@ import './cyberBtn.scss';
 interface CyberBtnProps {
   link: string;
   title: string;
-  //   isOpen: boolean;
-  //   onClose: () => void;
-  //   title?: string;
-  //   children: ReactNode;
 }
 
 const CyberBtn = ({ link, title }: CyberBtnProps): JSX.Element => {
