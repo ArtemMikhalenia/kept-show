@@ -107,7 +107,7 @@ const LoadingPage = (): ReactElement => {
 
   return (
     <div className="terminal-root">
-      <div className={`terminal ${isLoading ? 'glitch' : ''}`}>
+      <div className={`terminal ${isLoading ? 'lag' : ''}`}>
         <div className="scanline" />
         <p className={isLoading ? 'spinner' : 'spinner hidden'}>
           [{SPINNER[spinnerFrame % SPINNER.length]}]
@@ -118,8 +118,8 @@ const LoadingPage = (): ReactElement => {
         </div>
 
         {isLoading &&
-          ['glitch--bottom', 'glitch--top'].map((cls) => (
-            <div key={cls} className={`glitch--clone ${cls}`} aria-hidden>
+          ['lag--bottom', 'lag--top'].map((cls) => (
+            <div key={cls} className={`lag--clone ${cls}`} aria-hidden>
               <Loading progress={progress} isLoading />
             </div>
           ))}

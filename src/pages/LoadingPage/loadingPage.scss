@@ -24,8 +24,8 @@
   position: relative;
 }
 
-.glitch {
-  animation: glitch 1.5s linear infinite;
+.lag {
+  animation: lag 1.5s linear infinite;
 }
 
 .loading-wrap {
@@ -45,7 +45,7 @@
     monospace;
 }
 
-.glitch--clone {
+.lag--clone {
   opacity: 0.2;
   position: absolute;
   inset: 0;
@@ -60,16 +60,16 @@
   }
 }
 
-.glitch--top {
-  animation: glitch--top 1s linear infinite;
+.lag--top {
+  animation: lag--top 1s linear infinite;
 
   .loading {
     transform: translate(4vw, 4vw);
   }
 }
 
-.glitch--bottom {
-  animation: glitch--bottom 0.75s linear infinite;
+.lag--bottom {
+  animation: lag--bottom 0.75s linear infinite;
 
   .loading {
     transform: translate(-1vw, -1vw);
@@ -135,7 +135,7 @@ p {
   }
 }
 
-@keyframes glitch {
+@keyframes lag {
   2%,
   64% {
     transform: translate(2px, 0) skew(0deg);
@@ -149,7 +149,7 @@ p {
   }
 }
 
-@keyframes glitch--top {
+@keyframes lag--top {
   2%,
   64% {
     transform: translate(2px, -2px);
@@ -163,7 +163,7 @@ p {
   }
 }
 
-@keyframes glitch--bottom {
+@keyframes lag--bottom {
   2%,
   64% {
     transform: translate(-2px, 0);

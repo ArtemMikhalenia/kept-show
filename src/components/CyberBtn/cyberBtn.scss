@@ -69,7 +69,7 @@
   border: 0;
   outline: transparent;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: all 0.5s ease 0s;
   isolation: isolate;
 }
 
@@ -81,6 +81,7 @@
 
 .cybr-btn:hover {
   --primary: hsl(var(--primary-hue), 85%, calc(var(--primary-lightness, 50) * 0.8%));
+  transform: scale(1.1);
 }
 .cybr-btn:active {
   --primary: hsl(var(--primary-hue), 85%, calc(var(--primary-lightness, 50) * 0.6%));
@@ -140,7 +141,7 @@
   pointer-events: none;
 }
 
-.cybr-btn:hover .cybr-btn__glitch {
+.cybr-btn__glitch {
   display: block;
 }
 

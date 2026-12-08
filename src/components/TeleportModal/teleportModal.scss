@@ -1,0 +1,169 @@
+// // ============================================================
+// // Modal
+// // ============================================================
+// .cybr-modal {
+//   position: fixed;
+//   inset: 0;
+//   z-index: 9999;
+//   display: grid;
+//   place-items: center;
+//   padding: 4vw;
+//   background: rgba(0, 5, 10, 0.88);
+//   animation: cybr-modal-fade 0.2s ease-out;
+
+//   // собственный --clip, общий для тени и окна
+//   --clip: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+// }
+
+// .cybr-modal__wrap {
+//   position: relative;
+//   width: min(560px, 100%);
+//   max-height: 80vh;
+//   // лёгкое свечение через drop-shadow — безопасно, т.к. нет отрицательного z-index
+//   filter: drop-shadow(0 0 24px rgba(102, 245, 255, 0.35));
+//   animation: cybr-modal-pop 0.25s cubic-bezier(0, 0, 0.32, 1);
+// }
+
+// // Офсетная «магента»-тень — сиблинг ПЕРЕД окном в DOM,
+// // окно естественно перекрывает её (position: relative + порядок в DOM)
+// .cybr-modal__shadow {
+//   position: absolute;
+//   inset: 0;
+//   background: #cc00ff;
+//   clip-path: var(--clip);
+//   transform: translate(6px, 6px);
+//   pointer-events: none;
+// }
+
+// .cybr-modal__window {
+//   position: relative; // чтобы быть над .cybr-modal__shadow
+//   display: flex;
+//   flex-direction: column;
+//   max-height: 80vh;
+//   overflow: hidden;
+//   background: linear-gradient(135deg, #0a0015 0%, #12001a 100%);
+//   clip-path: var(--clip);
+//   color: #66f5ff;
+//   font-family:
+//     SFMono-Regular,
+//     Consolas,
+//     Liberation Mono,
+//     Menlo,
+//     Courier,
+//     monospace;
+//   text-shadow: 0 0 5px rgb(0, 217, 255);
+
+//   // внутренняя циановая рамка: inset box-shadow внутри clip-path работает
+//   box-shadow:
+//     inset 0 0 0 2px rgba(102, 245, 255, 0.8),
+//     inset 0 0 40px rgba(102, 245, 255, 0.08);
+// }
+
+// .cybr-modal__scanline {
+//   position: absolute;
+//   inset: 0;
+//   pointer-events: none;
+//   z-index: 3;
+//   background: repeating-linear-gradient(
+//     to bottom,
+//     transparent 0,
+//     transparent 3px,
+//     rgba(102, 245, 255, 0.05) 3px,
+//     rgba(102, 245, 255, 0.05) 4px
+//   );
+// }
+
+// .cybr-modal__header {
+//   position: relative;
+//   z-index: 2;
+//   display: flex;
+//   align-items: center;
+//   justify-content: space-between;
+//   padding: 20px 24px 12px;
+//   border-bottom: 1px solid rgba(102, 245, 255, 0.2);
+// }
+
+// .cybr-modal__title {
+//   margin: 0;
+//   font-size: 18px;
+//   font-weight: 700;
+//   letter-spacing: 3px;
+//   text-transform: uppercase;
+// }
+
+// .cybr-modal__close {
+//   position: relative;
+//   width: 40px;
+//   height: 40px;
+//   display: grid;
+//   place-items: center;
+//   padding: 0;
+//   background: transparent;
+//   border: 0;
+//   outline: transparent;
+//   cursor: pointer;
+//   color: #66f5ff;
+//   font-family: inherit;
+//   font-size: 26px;
+//   line-height: 1;
+//   z-index: 2;
+//   transition:
+//     color 0.2s,
+//     text-shadow 0.2s;
+
+//   // обводка
+//   box-shadow: inset 0 0 0 2px rgba(102, 245, 255, 0.6);
+//   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+//   transition:
+//     color 0.2s,
+//     text-shadow 0.2s,
+//     box-shadow 0.2s;
+// }
+
+// .cybr-modal__close:hover {
+//   color: #fff;
+//   text-shadow:
+//     0 0 10px #66f5ff,
+//     0 0 20px #cc00ff;
+//   box-shadow: inset 0 0 0 2px #cc00ff;
+// }
+
+// .cybr-modal__body {
+//   position: relative;
+//   z-index: 2;
+//   padding: 24px;
+//   overflow-y: auto;
+//   display: flex;
+//   flex-direction: column;
+//   gap: 18px;
+
+//   &::-webkit-scrollbar {
+//     width: 8px;
+//   }
+//   &::-webkit-scrollbar-thumb {
+//     background: rgba(102, 245, 255, 0.4);
+//   }
+//   &::-webkit-scrollbar-track {
+//     background: rgba(102, 245, 255, 0.05);
+//   }
+// }
+
+// @keyframes cybr-modal-fade {
+//   from {
+//     opacity: 0;
+//   }
+//   to {
+//     opacity: 1;
+//   }
+// }
+
+// @keyframes cybr-modal-pop {
+//   0% {
+//     transform: scale(0.94);
+//     opacity: 0;
+//   }
+//   100% {
+//     transform: scale(1);
+//     opacity: 1;
+//   }
+// }

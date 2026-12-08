@@ -1,11 +1,10 @@
 import { useEffect, useRef } from 'react';
 import type { JSX } from 'react/jsx-runtime';
 
-import { Link } from 'react-router';
-
 import bgVideo from '../../assets/videos/start-page/bg.mp4';
 import Snowfall from 'react-snowfall';
 
+import CyberBtn from '../../components/CyberBtn/CyberBtn';
 import './startPage.scss';
 
 const StartPage = (): JSX.Element => {
@@ -30,27 +29,12 @@ const StartPage = (): JSX.Element => {
   return (
     <div className="start-page">
       <div className="start-page-content">
-        <Link className="cybr-btn" to={'/teleport'}>
-          Телепорт<span aria-hidden>_</span>
-          <span aria-hidden className="cybr-btn__glitch">
-            Телепорт
-          </span>
-          <span aria-hidden className="cybr-btn__tag">
-            R25
-          </span>
-        </Link>
+        <CyberBtn link={'teleport'} title={'Телепорт'} />
       </div>
       <div className="layers" ref={blockRef}>
         <section className="layers-container">
           <div className="layers__item start-background">
-            <video
-              src={bgVideo}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-            />
+            <video src={bgVideo} autoPlay loop muted playsInline preload="auto" />
           </div>
         </section>
       </div>
