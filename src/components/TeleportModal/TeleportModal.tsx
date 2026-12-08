@@ -1,4 +1,5 @@
 import { useState, type JSX } from 'react';
+import { IoCloseOutline } from 'react-icons/io5';
 import './teleportModal.scss';
 
 // interface TeleportModalProps {
@@ -12,33 +13,48 @@ const TeleportModal = (): JSX.Element => {
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
 
-  const open = () => {
+  const openModal = () => {
     setIsClosing(false);
     setIsOpen(true);
   };
 
-  const close = () => {
+  const closeModal = () => {
+    if (isClosing) return;
     setIsClosing(true);
-    setIsOpen(false);
+    setTimeout(() => {
+      setIsOpen(false);
+      setIsClosing(false);
+    }, 1000);
   };
 
   return (
     <>
-      <div className="unfold-button" onClick={open}>
+      <div className="unfold-button" onClick={openModal}>
         Открыть модалку
       </div>
 
       {isOpen && (
         <div className={`teleport-modal-container ${isClosing ? 'out' : ''}`}>
-          <div className="teleport-modal-background" onClick={close}></div>
-          <div className="teleport-modal" onClick={close}>
-            <button>Полет нормальный</button>
-            <button>Полет нормальный</button>
-            <button>Полет нормальный</button>
-            <button>Полет нормальный</button>
-            <button>Полет нормальный</button>
-            <button>Полет нормальный</button>
-            <button>Полет нормальный</button>
+          <div
+            className={`teleport-modal-background ${isClosing ? 'out' : ''}`}
+            onClick={closeModal}
+          ></div>
+          <div className={`teleport-modal ${isClosing ? 'out' : ''}`}>
+            <div className="teleport-modal-header">
+              <h2 className="teleport-modal-header-text">Выбрать пункт назначения</h2>
+              <button className="teleport-modal-close-btn" onClick={closeModal}>
+                <IoCloseOutline size={'24px'} color={'#2a2d3a'} />
+              </button>
+            </div>
+            <div className="teleport-modal-content">
+              <button>Полет нормальный</button>
+              <button>Полет нормальный</button>
+              <button>Полет нормальный</button>
+              <button>Полет нормальный</button>
+              <button>Полет нормальный</button>
+              <button>Полет нормальный</button>
+              <button>Полет нормальный</button>
+            </div>
           </div>
         </div>
       )}

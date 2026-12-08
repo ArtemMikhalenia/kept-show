@@ -13,16 +13,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}
 
-&.out {
-  transform: scale(1);
-  animation: unfoldOut 2s 0.6s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
-
-  .teleport-modal-background {
-    .teleport-modal {
-      animation: zoomOut 1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
-    }
+  &.out {
+    animation: unfoldOut 0.5s 0s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
   }
 }
 
@@ -33,13 +26,18 @@
   top: 0;
   left: 0;
   background: $color-transparent-dark;
+
+  // &.out {
+  //   animation: fadeOut 0.3s 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+  // }
 }
 
 .teleport-modal {
   position: relative;
-  padding: 32px;
   max-width: 500px;
   width: 100%;
+
+  z-index: 10;
 
   display: flex;
   flex-direction: column;
@@ -47,25 +45,148 @@
   justify-content: space-between;
   gap: 20px;
 
-  border-radius: 3px;
-  border: 3px solid $color-border;
-
-  z-index: 10;
+  background-color: $color-dark-background;
 
   transform: scale(0);
   animation: zoomIn 1s 1.6s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
 
+  &.out {
+    animation: zoomOut 0.5s 0s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+  }
+
   clip-path: polygon(
     0 0,
-    calc(100% - 24px) 0,
-    100% 24px,
+    calc(100% - 25px) 0,
+    100% 25px,
     100% 100%,
-    24px 100%,
-    0 calc(100% - 24px)
+    25px 100%,
+    0 calc(100% - 25px)
   );
 
-  filter: drop-shadow(0 0 50px rgba(0, 200, 255, 0.55))
-    drop-shadow(0 0 50px rgba(0, 140, 255, 0.25));
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: $color-border;
+    clip-path: inherit;
+    z-index: -2;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    background: $color-dark-background;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 25px) 0,
+      100% 25px,
+      100% 100%,
+      25px 100%,
+      0 calc(100% - 25px)
+    );
+    z-index: -1;
+  }
+
+  .teleport-modal-header {
+    padding: 18px 27px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid $color-dark-border;
+
+    color: $color-border;
+
+    .teleport-modal-header-text {
+      text-transform: uppercase;
+    }
+
+    .teleport-modal-close-btn {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border: 1px solid $color-dark-border;
+      background-color: transparent;
+
+      background-image: linear-gradient($color-red-dark, $color-red-dark);
+      background-repeat: no-repeat;
+      background-position: bottom;
+      background-size: 100% 0%;
+
+      transition:
+        background-size 0.3s ease,
+        border-color 0.3s ease;
+
+      cursor: pointer;
+
+      svg {
+        transition: stroke 0.3s ease;
+      }
+
+      &:hover {
+        background-size: 100% 100%;
+        border-color: $color-red;
+
+        svg {
+          stroke: $color-red;
+        }
+      }
+    }
+  }
+
+  .teleport-modal-content {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 0px 27px 20px;
+
+    button {
+      position: relative;
+      padding: 10px 20px;
+      color: $color-yellow;
+      border: 1px solid $color-yellow;
+      box-shadow:
+        0 0 5px $color-yellow,
+        0 0 5px $color-yellow inset;
+      z-index: 1;
+      background-color: transparent;
+
+      cursor: pointer;
+
+      &:after {
+        position: absolute;
+        content: '';
+        width: 0;
+        height: 100%;
+        top: 0;
+        right: 0;
+        z-index: -1;
+        background: $color-violet;
+        box-shadow: 0 0 20px $color-violet;
+        transition: all 0.3s ease;
+      }
+
+      &:hover {
+        color: $color-white;
+      }
+
+      &:hover:after {
+        left: 0;
+        width: 100%;
+      }
+      &:active {
+        top: 2px;
+      }
+    }
+  }
 }
 
 @keyframes unfoldIn {
@@ -107,5 +228,23 @@
   }
   100% {
     transform: scale(0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    background: rgba(0, 0, 0, 0);
+  }
+  100% {
+    background: rgba(0, 0, 0, 0.7);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    background: rgba(0, 0, 0, 0.7);
+  }
+  100% {
+    background: rgba(0, 0, 0, 0);
   }
 }
