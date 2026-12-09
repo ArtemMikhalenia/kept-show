@@ -1,4 +1,5 @@
 import {
+  Suspense,
   type JSX,
   // Suspense, lazy
 } from 'react';
@@ -11,7 +12,8 @@ import {
 } from 'react-router';
 import StartPage from '../../pages/StartPage/StartPage';
 import TeleportPage from '../../pages/TeleportPage/TeleportPage';
-import LoadingPage from '../../pages/LoadingPage/LoadingPage';
+import BarPage from '../../pages/BarPage/BarPage';
+import BarGame from '../BarGame/BarGame';
 
 const AnimatedOutlet = (): JSX.Element => {
   return <Outlet />;
@@ -21,8 +23,23 @@ const router = createBrowserRouter(
   createRoutesFromElements(
     <Route element={<AnimatedOutlet />}>
       <Route path="/" element={<StartPage />} />
+
       <Route path="/teleport" element={<TeleportPage />} />
-      <Route path="/loading" element={<LoadingPage />} />
+      <Route path="/bar" element={<BarPage />}>
+        <Route
+          path={'game'}
+          // loader={() => malahovData}
+          element={
+            <Suspense
+            // fallback={<TailSpin />}
+            >
+              <BarGame />
+            </Suspense>
+          }
+        />
+        {/* <Route path="results" element={<ResultsPage title="Поиск главного целителя" />} /> */}
+      </Route>
+      <Route path="/bar1" element={<BarPage />}></Route>
     </Route>,
   ),
 );

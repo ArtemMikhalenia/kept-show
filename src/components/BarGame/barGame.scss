@@ -1,0 +1,391 @@
+@use '../../variables' as *;
+@use 'swiper/css';
+@use 'swiper/css/effect-flip';
+
+.facts-game-container {
+  position: relative;
+
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: 'Caveat';
+  font-size: 26px;
+  font-weight: 600;
+
+  .swiper-facts {
+    pointer-events: auto;
+    position: relative;
+    width: 100%;
+    padding: 30px;
+
+    .facts-slider {
+      justify-self: center;
+      position: relative;
+      max-width: 1125px;
+      width: 100%;
+      max-height: 640px;
+      height: 100%;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+
+      .druzhko-img {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        max-width: 460px;
+        width: 100%;
+        max-height: 329px;
+        height: 100%;
+
+        opacity: 0;
+
+        transition: all 0.5s ease 0s;
+        transform: scale(0);
+
+        img {
+          max-width: 460px;
+          width: 100%;
+        }
+
+        &.active {
+          opacity: 1;
+          animation: druzhko 4s linear;
+        }
+
+        @keyframes druzhko {
+          0% {
+            transform: scale(0);
+          }
+
+          25% {
+            transform: scale(1);
+          }
+
+          75% {
+            transform: scale(1);
+          }
+
+          100% {
+            transform: scale(0);
+          }
+        }
+      }
+
+      .grid-container {
+        width: 100%;
+        height: 100%;
+        padding: 50px 80px;
+        display: grid;
+        gap: 20px;
+
+        &.four-items {
+          grid-template-areas:
+            'item1 item2'
+            'item3 item4';
+          grid-template-columns: repeat(2, 1fr);
+          grid-template-rows: repeat(2, 200px);
+          justify-items: center;
+          align-items: center;
+
+          .grid-item-4 {
+            max-width: 400px;
+            width: 100%;
+            height: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+
+            .text {
+              max-width: 380px;
+            }
+
+            &:nth-child(1) {
+              grid-area: item1;
+            }
+            &:nth-child(2) {
+              grid-area: item2;
+            }
+            &:nth-child(3) {
+              grid-area: item3;
+            }
+            &:nth-child(4) {
+              grid-area: item4;
+            }
+          }
+        }
+
+        &.five-items {
+          grid-template-areas:
+            'item1 item1 item2 item2 item3 item3'
+            '. item4 item4 item5 item5 .';
+
+          grid-template-columns: repeat(6, 1fr);
+          grid-template-rows: repeat(2, 1fr);
+
+          .grid-item-5 {
+            max-width: 400px;
+            width: 100%;
+            height: 100%;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+
+            .text {
+              max-width: 400px;
+              text-align: justify;
+            }
+            &:nth-child(1) {
+              grid-area: item1;
+            }
+            &:nth-child(2) {
+              grid-area: item2;
+            }
+            &:nth-child(3) {
+              grid-area: item3;
+            }
+            &:nth-child(4) {
+              grid-area: item4;
+            }
+            &:nth-child(5) {
+              grid-area: item5;
+            }
+          }
+        }
+
+        .facts-item1 {
+          position: relative;
+          border: 3px solid $color-black;
+          border-radius: 50%;
+          // background-color: $color-pink-light-facts;
+
+          .number {
+            top: 8%;
+            left: 8%;
+          }
+
+          &.active {
+            // background-color: $color-pink-dark-facts;
+          }
+        }
+        .facts-item2 {
+          position: relative;
+          border: 3px solid $color-black;
+          border-radius: 20px;
+          background-color: $color-white;
+
+          .number {
+            left: -10px;
+            bottom: -10px;
+          }
+
+          .header {
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+            border-bottom: 3px solid $color-black;
+
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 25px;
+            padding: 0px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            // background-color: $color-purple-facts;
+
+            .circle {
+              width: 20px;
+              height: 20px;
+              display: block;
+              border: 3px solid $color-black;
+              border-radius: 50%;
+              // background-color: $color-yellow-light-facts;
+            }
+
+            .cross {
+              position: relative;
+              width: 20px;
+              height: 20px;
+              cursor: pointer;
+
+              &::before,
+              &::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 100%;
+                height: 2px;
+                border-radius: 2px;
+                background-color: $color-black;
+              }
+
+              &::before {
+                transform: translate(-50%, -50%) rotate(45deg);
+              }
+
+              &::after {
+                transform: translate(-50%, -50%) rotate(-45deg);
+              }
+            }
+          }
+
+          &.active {
+            // background-color: $color-grey-facts;
+          }
+        }
+        .facts-item3 {
+          position: relative;
+          border: 3px solid $color-black;
+          border-radius: 20px;
+          // background-color: $color-aqua-light-facts;
+
+          .number {
+            top: -10px;
+            left: -10px;
+          }
+
+          &.active {
+            color: $color-white;
+            // background-color: $color-aqua-dark-facts;
+          }
+        }
+        .facts-item4 {
+          position: relative;
+          border: 5px solid $color-black;
+          // background-color: $color-pink-light-facts;
+
+          .number {
+            left: -15px;
+            bottom: -15px;
+          }
+
+          &.active {
+            // background-color: $color-pink-dark-facts;
+          }
+        }
+        .facts-item5 {
+          position: relative;
+          color: $color-white;
+          // border: 5px solid $color-black;
+          // background-color: $color-purple-facts;
+
+          .number {
+            left: -15px;
+            bottom: -15px;
+          }
+
+          &.active {
+            color: $color-black;
+            // background-color: $color-lavender-facts;
+          }
+        }
+
+        .number-blue,
+        .number-yellow {
+          position: absolute;
+          width: 30px;
+          height: 30px;
+          padding: 3px 9px 10px 5px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          font-size: 30px;
+          border-radius: 50%;
+        }
+
+        .number-blue {
+          color: $color-white;
+          // background-color: $color-blue-facts;
+        }
+
+        .number-yellow {
+          color: $color-black;
+          // background-color: $color-yellow-facts;
+        }
+      }
+
+      .fact-check-btn {
+        text-decoration: none;
+        position: relative;
+
+        z-index: 0;
+        width: 200px;
+        height: 40px;
+        display: block;
+        font-family: sans-serif;
+        font-size: 18px;
+        letter-spacing: 2px;
+        line-height: 40px;
+        text-align: center;
+        color: $color-black;
+        border: 2px solid $color-black;
+        transition: all 0.35s;
+
+        cursor: pointer;
+
+        span {
+          position: relative;
+          z-index: 1;
+        }
+
+        &:after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 0;
+          height: 100%;
+          // background: $color-red-facts;
+          transition: all 0.35s;
+        }
+
+        &:hover {
+          color: $color-white;
+        }
+
+        &:hover:after {
+          width: 100%;
+        }
+      }
+
+      .img-container-facts {
+        position: absolute;
+        top: 0;
+        left: 0;
+
+        z-index: 3;
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        justify-content: center;
+        justify-items: center;
+        align-items: center;
+
+        cursor: pointer;
+
+        .img-fact {
+          max-width: 500px;
+          width: 100%;
+
+          text-align: center;
+        }
+      }
+    }
+  }
+}

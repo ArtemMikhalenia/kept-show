@@ -8,9 +8,25 @@ type TeleportModalProps = {
   isOpen: boolean;
   onClose: () => void;
   onOpen: () => void;
+  onTeleport: (location: string) => void;
 };
 
-const TeleportModal = ({ isOpen, onClose, onOpen }: TeleportModalProps): JSX.Element => {
+const LOCATIONS = [
+  { id: 'bar', label: 'Полет в бар' },
+  { id: 'bar1', label: 'Титаник' },
+  { id: 'normal', label: 'Полет нормальный' },
+  { id: 'normal2', label: 'Полет нормальный' },
+  { id: 'normal3', label: 'Полет нормальный' },
+  { id: 'normal4', label: 'Полет нормальный' },
+  { id: 'tunnel', label: 'Свет в конце туннеля' },
+] as const;
+
+const TeleportModal = ({
+  isOpen,
+  onClose,
+  onOpen,
+  onTeleport,
+}: TeleportModalProps): JSX.Element => {
   const [isClosing, setIsClosing] = useState(false);
   const [shouldRender, setShouldRender] = useState(false);
 
@@ -29,6 +45,16 @@ const TeleportModal = ({ isOpen, onClose, onOpen }: TeleportModalProps): JSX.Ele
       setShouldRender(false);
       onClose();
     }, 1000);
+  };
+
+  const handleSelect = (locationId: string) => {
+    if (isClosing) return;
+    setIsClosing(true);
+    setTimeout(() => {
+      setIsClosing(false);
+      setShouldRender(false);
+      onTeleport(locationId);
+    }, 600);
   };
 
   return (
@@ -51,8 +77,17 @@ const TeleportModal = ({ isOpen, onClose, onOpen }: TeleportModalProps): JSX.Ele
               </button>
             </div>
             <div className="teleport-modal-content">
-              <Link to={'/loading'} className="teleport-modal-btn">
-                Полет в космос
+              {LOCATIONS.map((loc) => (
+                <button
+                  key={loc.id}
+                  className="teleport-modal-btn"
+                  onClick={() => handleSelect(loc.id)}
+                >
+                  {loc.label}
+                </button>
+              ))}
+              {/* <Link to={'/bar'} className="teleport-modal-btn">
+                Полет в бар
               </Link>
               <Link to={'/loading'} className="teleport-modal-btn">
                 Титаник
@@ -71,7 +106,7 @@ const TeleportModal = ({ isOpen, onClose, onOpen }: TeleportModalProps): JSX.Ele
               </Link>
               <Link to={'/loading'} className="teleport-modal-btn">
                 Свет в конце туннеля
-              </Link>
+              </Link> */}
             </div>
           </div>
         </div>

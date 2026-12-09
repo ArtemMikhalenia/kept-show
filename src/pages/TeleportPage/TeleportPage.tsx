@@ -4,12 +4,16 @@ import './teleportPage.scss';
 
 import teleportVideo from '../../assets/videos/teleport-page/teleport.webm';
 import bgVideo from '../../assets/videos/teleport-page/bg.mp4';
-// import AI from '../../components/AI/AI';
 import TeleportModal from '../../components/TeleportModal/TeleportModal';
+import { useNavigate } from 'react-router';
+import LoadingPage from '../LoadingPage/LoadingPage';
 
 const TeleportPage = (): JSX.Element => {
   const blockRef = useRef<HTMLDivElement>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const [pendingLocation, setPendingLocation] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const el = blockRef.current;
@@ -27,14 +31,19 @@ const TeleportPage = (): JSX.Element => {
     };
   }, []);
 
+  const handleTeleport = (location: string) => {
+    setIsModalOpen(false);
+    setPendingLocation(location); // показываем оверлей загрузки
+  };
+
   return (
     <div className="teleport-page">
       <div className="teleport-page-content">
-        {/* <AI onClick={() => setIsModalOpen(true)} /> */}
         <TeleportModal
           isOpen={isModalOpen}
           onOpen={() => setIsModalOpen(true)}
           onClose={() => setIsModalOpen(false)}
+          onTeleport={handleTeleport}
         />
       </div>
       <div className="layers" ref={blockRef}>
@@ -60,6 +69,16 @@ const TeleportPage = (): JSX.Element => {
           <div className="layers__item table2"></div>
         </section>
       </div>
+      {pendingLocation && (
+        <div className="loading-overlay">
+          <LoadingPage
+            onComplete={() => {
+              // ВАЖНО: полный путь /bar/:location
+              navigate(`/${pendingLocation}`, { replace: true });
+            }}
+          />
+        </div>
+      )}
     </div>
   );
 };
