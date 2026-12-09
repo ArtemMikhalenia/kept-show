@@ -2,6 +2,7 @@ import { useEffect, useState, type JSX } from 'react';
 import { IoCloseOutline } from 'react-icons/io5';
 import img from '../../assets/images/icons/energy-orb.gif';
 import './teleportModal.scss';
+import { Link } from 'react-router';
 
 type TeleportModalProps = {
   isOpen: boolean;
@@ -50,14 +51,27 @@ const TeleportModal = ({ isOpen, onClose, onOpen }: TeleportModalProps): JSX.Ele
               </button>
             </div>
             <div className="teleport-modal-content">
-              <button className="teleport-modal-btn">Полет в космос</button>
-              <button className="teleport-modal-btn">Титаник</button>
-              <button className="teleport-modal-btn">Полет нормальный</button>
-              <button className="teleport-modal-btn">Полет нормальный</button>
-              <button className="teleport-modal-btn">Полет нормальный</button>
-              <button className="teleport-modal-btn">Полет нормальный</button>
-              <button className="teleport-modal-btn">Свет в конце туннеля</button>
-              
+              <Link to={'/loading'} className="teleport-modal-btn">
+                Полет в космос
+              </Link>
+              <Link to={'/loading'} className="teleport-modal-btn">
+                Титаник
+              </Link>
+              <Link to={'/loading'} className="teleport-modal-btn">
+                Полет нормальный
+              </Link>
+              <Link to={'/loading'} className="teleport-modal-btn">
+                Полет нормальный
+              </Link>
+              <Link to={'/loading'} className="teleport-modal-btn">
+                Полет нормальный
+              </Link>
+              <Link to={'/loading'} className="teleport-modal-btn">
+                Полет нормальный
+              </Link>
+              <Link to={'/loading'} className="teleport-modal-btn">
+                Свет в конце туннеля
+              </Link>
             </div>
           </div>
         </div>

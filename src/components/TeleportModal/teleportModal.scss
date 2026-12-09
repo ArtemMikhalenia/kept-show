@@ -150,10 +150,18 @@
 
     .teleport-modal-btn {
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 10px 20px;
+
+      border: none;
+
+      text-decoration: none;
+
       color: $color-yellow;
       background: transparent;
-      border: none;
+
       cursor: pointer;
       isolation: isolate;
 
