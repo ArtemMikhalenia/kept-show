@@ -148,40 +148,83 @@
     gap: 20px;
     padding: 0px 27px 20px;
 
-    button {
+    .teleport-modal-btn {
       position: relative;
       padding: 10px 20px;
       color: $color-yellow;
-      border: 1px solid $color-yellow;
-      box-shadow:
-        0 0 5px $color-yellow,
-        0 0 5px $color-yellow inset;
-      z-index: 1;
-      background-color: transparent;
-
+      background: transparent;
+      border: none;
       cursor: pointer;
+      isolation: isolate;
 
-      &:after {
-        position: absolute;
+      clip-path: polygon(
+        0 0,
+        calc(100% - 14px) 0,
+        100% 14px,
+        100% 100%,
+        14px 100%,
+        0 calc(100% - 14px)
+      );
+
+      &::before {
         content: '';
-        width: 0;
-        height: 100%;
-        top: 0;
-        right: 0;
+        position: absolute;
+        inset: 0;
         z-index: -1;
+
+        background: $color-burgundy-2;
+        box-shadow:
+          0 0 5px $color-burgundy-2,
+          0 0 5px $color-burgundy-2 inset;
+
+        -webkit-mask:
+          linear-gradient($color-black 0 0) content-box,
+          linear-gradient($color-black 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        padding: 1px;
+
+        clip-path: polygon(
+          0 0,
+          calc(100% - 14px) 0,
+          100% 14px,
+          100% 100%,
+          14px 100%,
+          0 calc(100% - 14px)
+        );
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+
         background: $color-violet;
         box-shadow: 0 0 20px $color-violet;
-        transition: all 0.3s ease;
+
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 0.3s ease;
+
+        clip-path: polygon(
+          0 0,
+          calc(100% - 14px) 0,
+          100% 14px,
+          100% 100%,
+          14px 100%,
+          0 calc(100% - 14px)
+        );
       }
 
       &:hover {
         color: $color-white;
+
+        &::after {
+          transform: scaleX(1);
+        }
       }
 
-      &:hover:after {
-        left: 0;
-        width: 100%;
-      }
       &:active {
         top: 2px;
       }
@@ -246,5 +289,39 @@
   }
   100% {
     background: rgba(0, 0, 0, 0);
+  }
+}
+
+.ai-orb {
+  max-width: 90px;
+  width: 100%;
+  max-height: 90px;
+  height: 100%;
+
+  border-radius: 50%;
+  background: transparent;
+
+  transition: all 0.5s ease 0s;
+  cursor: pointer;
+  outline: none;
+  border: none;
+
+  img {
+    width: 100%;
+    animation: rotation 3s linear infinite;
+  }
+
+  &:hover {
+    transform: scale(1.25);
+  }
+
+  @keyframes rotation {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
   }
 }

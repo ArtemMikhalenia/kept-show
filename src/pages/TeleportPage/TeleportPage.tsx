@@ -1,14 +1,15 @@
-import { useEffect, useRef, type JSX } from 'react';
+import { useEffect, useRef, useState, type JSX } from 'react';
 
 import './teleportPage.scss';
 
 import teleportVideo from '../../assets/videos/teleport-page/teleport.webm';
 import bgVideo from '../../assets/videos/teleport-page/bg.mp4';
-import AI from '../../components/AI/AI';
+// import AI from '../../components/AI/AI';
 import TeleportModal from '../../components/TeleportModal/TeleportModal';
 
 const TeleportPage = (): JSX.Element => {
   const blockRef = useRef<HTMLDivElement>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const el = blockRef.current;
@@ -29,8 +30,12 @@ const TeleportPage = (): JSX.Element => {
   return (
     <div className="teleport-page">
       <div className="teleport-page-content">
-        <AI />
-        <TeleportModal />
+        {/* <AI onClick={() => setIsModalOpen(true)} /> */}
+        <TeleportModal
+          isOpen={isModalOpen}
+          onOpen={() => setIsModalOpen(true)}
+          onClose={() => setIsModalOpen(false)}
+        />
       </div>
       <div className="layers" ref={blockRef}>
         <section className="layers-container">

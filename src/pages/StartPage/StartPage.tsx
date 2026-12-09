@@ -29,7 +29,7 @@ const StartPage = (): JSX.Element => {
   return (
     <div className="start-page">
       <div className="start-page-content">
-        <CyberBtn link={'teleport'} title={'Телепорт'} />
+        <CyberBtn link={'teleport'} title={'Лаборатория ADC'} />
       </div>
       <div className="layers" ref={blockRef}>
         <section className="layers-container">
