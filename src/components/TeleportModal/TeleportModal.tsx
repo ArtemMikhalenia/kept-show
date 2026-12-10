@@ -2,7 +2,7 @@ import { useEffect, useState, type JSX } from 'react';
 import { IoCloseOutline } from 'react-icons/io5';
 import img from '../../assets/images/icons/energy-orb.gif';
 import './teleportModal.scss';
-import { Link } from 'react-router';
+import { useLocation } from 'react-router';
 
 type TeleportModalProps = {
   isOpen: boolean;
@@ -12,13 +12,10 @@ type TeleportModalProps = {
 };
 
 const LOCATIONS = [
-  { id: 'bar', label: 'Полет в бар' },
-  { id: 'bar1', label: 'Титаник' },
-  { id: 'normal', label: 'Полет нормальный' },
-  { id: 'normal2', label: 'Полет нормальный' },
-  { id: 'normal3', label: 'Полет нормальный' },
-  { id: 'normal4', label: 'Полет нормальный' },
-  { id: 'tunnel', label: 'Свет в конце туннеля' },
+  { id: 'bar', label: 'Новогодний бар' },
+  { id: 'bar1', label: 'Test' },
+  { id: 'teleport', label: 'Вернуться в лабораторию' },
+  { id: '/', label: 'Вернуться в город' },
 ] as const;
 
 const TeleportModal = ({
@@ -29,6 +26,8 @@ const TeleportModal = ({
 }: TeleportModalProps): JSX.Element => {
   const [isClosing, setIsClosing] = useState(false);
   const [shouldRender, setShouldRender] = useState(false);
+  const location = useLocation();
+  const currentLocation = location.pathname.split('/')[1];
 
   useEffect(() => {
     if (isOpen) {
@@ -50,6 +49,16 @@ const TeleportModal = ({
   const handleSelect = (locationId: string) => {
     if (isClosing) return;
     setIsClosing(true);
+
+    if (locationId === currentLocation) {
+      setTimeout(() => {
+        setIsClosing(false);
+        setShouldRender(false);
+        onClose();
+      }, 600);
+      return;
+    }
+
     setTimeout(() => {
       setIsClosing(false);
       setShouldRender(false);
@@ -86,27 +95,6 @@ const TeleportModal = ({
                   {loc.label}
                 </button>
               ))}
-              {/* <Link to={'/bar'} className="teleport-modal-btn">
-                Полет в бар
-              </Link>
-              <Link to={'/loading'} className="teleport-modal-btn">
-                Титаник
-              </Link>
-              <Link to={'/loading'} className="teleport-modal-btn">
-                Полет нормальный
-              </Link>
-              <Link to={'/loading'} className="teleport-modal-btn">
-                Полет нормальный
-              </Link>
-              <Link to={'/loading'} className="teleport-modal-btn">
-                Полет нормальный
-              </Link>
-              <Link to={'/loading'} className="teleport-modal-btn">
-                Полет нормальный
-              </Link>
-              <Link to={'/loading'} className="teleport-modal-btn">
-                Свет в конце туннеля
-              </Link> */}
             </div>
           </div>
         </div>

@@ -62,95 +62,188 @@
   align-items: center;
   justify-content: center;
 
-  .start-bar-game-btn {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 20px;
+  .sparkles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 
-    font-size: 40px;
-
-    border: none;
-
-    text-decoration: none;
-
-    color: $color-yellow;
-    background: $color-black;
-
-    cursor: pointer;
-    isolation: isolate;
-
-    clip-path: polygon(
-      0 0,
-      calc(100% - 14px) 0,
-      100% 14px,
-      100% 100%,
-      14px 100%,
-      0 calc(100% - 14px)
-    );
-
-    &::before {
-      content: '';
+    .sparkles {
       position: absolute;
-      inset: 0;
-      z-index: -1;
-
-      background: $color-yellow;
-      box-shadow:
-        0 0 5px $color-yellow,
-        0 0 5px $color-yellow inset;
-
-      -webkit-mask:
-        linear-gradient($color-black 0 0) content-box,
-        linear-gradient($color-black 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      padding: 1px;
-
-      clip-path: polygon(
-        0 0,
-        calc(100% - 14px) 0,
-        100% 14px,
-        100% 100%,
-        14px 100%,
-        0 calc(100% - 14px)
-      );
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
     }
 
-    &::after {
-      content: '';
+    .spark {
       position: absolute;
-      inset: 0;
-      z-index: -2;
+      opacity: 0;
+      animation: spark-appear 0.01s forwards;
 
-      background: $color-dark-border;
-      box-shadow: 0 0 20px $color-yellow;
-
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.3s ease;
-
-      clip-path: polygon(
-        0 0,
-        calc(100% - 14px) 0,
-        100% 14px,
-        100% 100%,
-        14px 100%,
-        0 calc(100% - 14px)
-      );
-    }
-
-    &:hover {
-      color: $color-yellow;
-
-      &::after {
-        transform: scaleX(1);
+      .group {
+        transform: translate(42.5px, 42.5px);
+      }
+      path {
+        transform: translate(-42.5px, -42.5px);
+      }
+      .large {
+        opacity: 0;
+        transform: rotate(0deg) scale(0);
+        animation: large 5s infinite;
+      }
+      .large-2 {
+        opacity: 0;
+        transform: rotate(0deg) scale(0);
+        animation: large1 5s infinite;
+      }
+      .small {
+        opacity: 0;
+        transform: rotate(0deg) scale(0);
+        animation: small 5s infinite;
       }
     }
 
-    &:active {
-      top: 2px;
+    @keyframes spark-appear {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes large {
+      0% {
+        opacity: 0;
+        transform: rotate(0deg) scale(0);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(360deg) scale(1.5);
+      }
+    }
+    @keyframes large1 {
+      0% {
+        opacity: 0;
+        transform: rotate(45deg) scale(0);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(405deg) scale(1.1);
+      }
+    }
+    @keyframes small {
+      0% {
+        opacity: 0;
+        transform: rotate(0deg) scale(0);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(-360deg) scale(1.5);
+      }
+    }
+  }
+
+  .start-bar-game-btn-wrap {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .start-bar-game-btn {
+    position: relative;
+    padding: 10px;
+    min-width: 300px;
+    min-height: 60px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 1.3px;
+    font-weight: 700;
+    text-decoration: none;
+
+    border: none;
+    border-radius: 1000px;
+
+    color: #313133;
+    background: $color-yellow;
+    background: linear-gradient(90deg, $color-yellow 0%, $color-yellow 100%);
+
+    box-shadow: 12px 12px 24px $color-yellow-dark;
+    transition: all 0.3s ease-in-out 0s;
+    cursor: pointer;
+    outline: none;
+  }
+
+  .start-bar-game-btn::before {
+    content: '';
+    border-radius: 1000px;
+    min-width: calc(300px + 12px);
+    min-height: calc(60px + 12px);
+    border: 6px solid $color-yellow;
+    box-shadow: 0 0 60px $color-yellow;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: all 0.3s ease-in-out 0s;
+  }
+
+  .start-bar-game-btn:hover,
+  .start-bar-game-btn:focus {
+    color: $color-dark-border;
+    transform: translateY(-6px);
+  }
+
+  .start-bar-game-btn:hover::before,
+  .start-bar-game-btn:focus::before {
+    opacity: 1;
+  }
+
+  .start-bar-game-btn::after {
+    content: '';
+    width: 30px;
+    height: 30px;
+    border-radius: 100%;
+    border: 6px solid $color-yellow;
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: ring 1.5s infinite;
+  }
+
+  .start-bar-game-btn:hover::after,
+  .start-bar-game-btn:focus::after {
+    animation: none;
+    display: none;
+  }
+
+  @keyframes ring {
+    0% {
+      width: 30px;
+      height: 30px;
+      opacity: 1;
+    }
+    100% {
+      width: 300px;
+      height: 300px;
+      opacity: 0;
     }
   }
 }

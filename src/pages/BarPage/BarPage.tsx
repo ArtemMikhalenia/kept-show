@@ -1,11 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { JSX } from 'react/jsx-runtime';
 import './barPage.scss';
-import { Link, Navigate, useParams } from 'react-router';
-
+import { Link } from 'react-router';
+import FlashAnim from '../../components/FlashAnim/FlashAnim';
+import { sparkleData } from '../../data/sparkleData';
+import Sparkle from '../../components/Sparkle/Sparkle';
 
 const BarPage = (): JSX.Element => {
   const blockRef = useRef<HTMLDivElement>(null);
+  const memoizedSparkles = useMemo(
+    () =>
+      sparkleData.map((sparkle, i) => (
+        <Sparkle key={i} width={sparkle.width} height={sparkle.height} />
+      )),
+    [],
+  );
 
   useEffect(() => {
     const el = blockRef.current;
@@ -25,10 +34,15 @@ const BarPage = (): JSX.Element => {
 
   return (
     <div className="bar-page">
+      <FlashAnim />
       <div className="bar-page-content">
-        <Link to={'/game'} className="start-bar-game-btn">
-          Начать игру
-        </Link>
+        <div className="sparkles-container">{memoizedSparkles}</div>
+
+        <div className="start-bar-game-btn-wrap">
+          <Link to={'/game'} className="start-bar-game-btn">
+            Начать игру
+          </Link>
+        </div>
       </div>
       <div className="layers" ref={blockRef}>
         <section className="layers-container">

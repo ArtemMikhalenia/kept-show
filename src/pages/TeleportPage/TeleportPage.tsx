@@ -33,7 +33,7 @@ const TeleportPage = (): JSX.Element => {
 
   const handleTeleport = (location: string) => {
     setIsModalOpen(false);
-    setPendingLocation(location); // показываем оверлей загрузки
+    setPendingLocation(location);
   };
 
   return (
@@ -72,8 +72,8 @@ const TeleportPage = (): JSX.Element => {
       {pendingLocation && (
         <div className="loading-overlay">
           <LoadingPage
+            location={pendingLocation}
             onComplete={() => {
-              // ВАЖНО: полный путь /bar/:location
               navigate(`/${pendingLocation}`, { replace: true });
             }}
           />

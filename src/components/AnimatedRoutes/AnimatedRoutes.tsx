@@ -13,7 +13,7 @@ import {
 import StartPage from '../../pages/StartPage/StartPage';
 import TeleportPage from '../../pages/TeleportPage/TeleportPage';
 import BarPage from '../../pages/BarPage/BarPage';
-import BarGame from '../BarGame/BarGame';
+// import BarGame from '../BarGame/BarGame';
 
 const AnimatedOutlet = (): JSX.Element => {
   return <Outlet />;
@@ -23,7 +23,6 @@ const router = createBrowserRouter(
   createRoutesFromElements(
     <Route element={<AnimatedOutlet />}>
       <Route path="/" element={<StartPage />} />
-
       <Route path="/teleport" element={<TeleportPage />} />
       <Route path="/bar" element={<BarPage />}>
         <Route
@@ -33,7 +32,7 @@ const router = createBrowserRouter(
             <Suspense
             // fallback={<TailSpin />}
             >
-              <BarGame />
+              {/* <BarGame /> */}
             </Suspense>
           }
         />

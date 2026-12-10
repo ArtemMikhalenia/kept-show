@@ -29,6 +29,12 @@ const StartPage = (): JSX.Element => {
   return (
     <div className="start-page">
       <div className="start-page-content">
+        <span></span>
+        <h1 className="main-title" data-text="VPN.Живи.FM">
+          <span className="vpn">VPN.</span>
+          <span className="zhivi">Живи.</span>
+          <span className="fm">FM</span>
+        </h1>
         <CyberBtn link={'teleport'} title={'Лаборатория ADC'} />
       </div>
       <div className="layers" ref={blockRef}>

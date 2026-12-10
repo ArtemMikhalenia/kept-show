@@ -55,6 +55,66 @@
   padding-bottom: 50px;
 
   display: flex;
-  align-items: end;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+
+  .main-title {
+    font-family: 'Blender Pro Book Italic';
+    font-size: 90px;
+
+    .vpn {
+      color: $color-violet;
+      text-shadow:
+        0 5px 10px $color-border,
+        0 5px 28px $color-border,
+        0 5px 38px $color-border;
+      position: relative;
+      display: inline-block;
+      letter-spacing: 0.04em;
+      animation: cp-flicker 2s ease infinite;
+    }
+    .zhivi {
+      color: $color-red;
+      text-shadow:
+        0 5px 10px $color-red,
+        0 5px 28px $color-red,
+        0 5px 38px $color-red;
+      position: relative;
+      display: inline-block;
+      letter-spacing: 0.04em;
+      animation: cp-flicker 2s ease infinite;
+    }
+    .fm {
+      color: $color-border;
+      text-shadow:
+        0 5px 10px $color-yellow,
+        0 5px 28px $color-yellow,
+        0 5px 38px $color-yellow;
+      position: relative;
+      display: inline-block;
+      letter-spacing: 0.04em;
+      animation: cp-flicker 2s ease infinite;
+    }
+  }
+
+  @keyframes cp-flicker {
+    0%,
+    92%,
+    100% {
+      opacity: 1;
+    }
+    93% {
+      opacity: 0.65;
+    }
+    94% {
+      opacity: 1;
+    }
+    96% {
+      opacity: 0.8;
+    }
+    97% {
+      opacity: 1;
+    }
+  }
 }
