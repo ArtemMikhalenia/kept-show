@@ -2,7 +2,7 @@ import { useEffect, useState, type JSX } from 'react';
 import { IoCloseOutline } from 'react-icons/io5';
 import img from '../../assets/images/icons/energy-orb.gif';
 import './teleportModal.scss';
-import { useLocation } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
 type TeleportModalProps = {
   isOpen: boolean;
@@ -28,6 +28,7 @@ const TeleportModal = ({
   const [shouldRender, setShouldRender] = useState(false);
   const location = useLocation();
   const currentLocation = location.pathname.split('/')[1];
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (isOpen) {
@@ -55,6 +56,16 @@ const TeleportModal = ({
         setIsClosing(false);
         setShouldRender(false);
         onClose();
+      }, 600);
+      return;
+    }
+
+    if (locationId === '/') {
+      setTimeout(() => {
+        setIsClosing(false);
+        setShouldRender(false);
+        onClose();
+        navigate('/');
       }, 600);
       return;
     }

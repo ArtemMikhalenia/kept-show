@@ -67,6 +67,7 @@ const TeleportPage = (): JSX.Element => {
           </div>
           <div className="layers__item table3"></div>
           <div className="layers__item table2"></div>
+          <div className="layers__item smoke"></div>
         </section>
       </div>
       {pendingLocation && (

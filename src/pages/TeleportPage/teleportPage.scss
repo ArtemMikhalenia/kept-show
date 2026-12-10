@@ -82,6 +82,16 @@
     z-index: 5;
   }
 
+  .smoke {
+    transform: translateZ(380px);
+    background-image: url('../../assets/images/backgrounds/teleport-page/smoke.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    z-index: 5;
+  }
+
   .teleport {
     display: flex;
     align-items: center;
