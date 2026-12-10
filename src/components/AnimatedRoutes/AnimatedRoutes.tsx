@@ -13,10 +13,15 @@ import {
 import StartPage from '../../pages/StartPage/StartPage';
 import TeleportPage from '../../pages/TeleportPage/TeleportPage';
 import BarPage from '../../pages/BarPage/BarPage';
+import { AnimatePresence } from 'motion/react';
 // import BarGame from '../BarGame/BarGame';
 
 const AnimatedOutlet = (): JSX.Element => {
-  return <Outlet />;
+  return (
+    <AnimatePresence mode="wait">
+      <Outlet />
+    </AnimatePresence>
+  );
 };
 
 const router = createBrowserRouter(

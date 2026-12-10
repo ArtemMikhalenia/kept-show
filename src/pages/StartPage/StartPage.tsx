@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
 import type { JSX } from 'react/jsx-runtime';
 
 import bgVideo from '../../assets/videos/start-page/bg.mp4';
@@ -30,12 +31,30 @@ const StartPage = (): JSX.Element => {
     <div className="start-page">
       <div className="start-page-content">
         <span></span>
-        <h1 className="main-title" data-text="VPN.Живи.FM">
+        <motion.h1
+          className="main-title"
+          data-text="VPN.Живи.FM"
+          initial={{ scale: 0 }}
+          animate={{
+            scale: 1,
+            transition: { duration: 1, delay: 2 },
+          }}
+        >
           <span className="vpn">VPN.</span>
           <span className="zhivi">Живи.</span>
           <span className="fm">FM</span>
-        </h1>
-        <CyberBtn link={'teleport'} title={'Лаборатория ADC'} />
+        </motion.h1>
+        <motion.div
+          className="button"
+          initial={{ scale: 0, y: '100%' }}
+          animate={{
+            scale: 1,
+            y: '0%',
+            transition: { duration: 1, delay: 2 },
+          }}
+        >
+          <CyberBtn link={'teleport'} title={'Лаборатория ADC'} />
+        </motion.div>
       </div>
       <div className="layers" ref={blockRef}>
         <section className="layers-container">
