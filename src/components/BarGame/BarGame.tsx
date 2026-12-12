@@ -1,5 +1,6 @@
 // import { EffectFlip, Keyboard } from 'swiper/modules';
 // import { Swiper, SwiperSlide } from 'swiper/react';
+import { motion } from 'motion/react';
 
 import { type JSX, useState } from 'react';
 import {
@@ -14,6 +15,9 @@ import img1 from '../../assets/images/bar-game/1/1.1.png';
 import img2 from '../../assets/images/bar-game/1/1.2.png';
 import img3 from '../../assets/images/bar-game/1/1.3.png';
 import img4 from '../../assets/images/bar-game/1/1.4.png';
+import img5 from '../../assets/images/bar-game/1/1_glintwein.png';
+
+import barMenu from '../../assets/images/bar-game/bar_menu.png';
 
 // export interface DrinksInterface {
 //   lvl: number;
@@ -119,12 +123,80 @@ export const BarGameSlide = (
         className="grid-container"
       >
         <div className="bar-ingredients">
-          <img className="bar-ingredient" src={img1} alt="bar-ingredient" />
-          <img className="bar-ingredient" src={img3} alt="bar-ingredient" />
-          <img className="bar-ingredient" src={img4} alt="bar-ingredient" />
-          <img className="bar-ingredient" src={img2} alt="bar-ingredient" />
+          <motion.img
+            initial={{ scale: 0 }}
+            animate={{
+              scale: 1,
+              transition: { duration: 1, delay: 1 },
+            }}
+            className="bar-ingredient"
+            src={img1}
+            alt="bar-ingredient"
+          />
+          <motion.img
+            initial={{ scale: 0 }}
+            animate={{
+              scale: 1,
+              transition: { duration: 1, delay: 1.2 },
+            }}
+            className="bar-ingredient"
+            src={img3}
+            alt="bar-ingredient"
+          />
+          <motion.img
+            initial={{ scale: 0 }}
+            animate={{
+              scale: 1,
+              transition: { duration: 1, delay: 1.4 },
+            }}
+            className="bar-ingredient"
+            src={img4}
+            alt="bar-ingredient"
+          />
+          <motion.img
+            initial={{ scale: 0 }}
+            animate={{
+              scale: 1,
+              transition: { duration: 1, delay: 1.6 },
+            }}
+            className="bar-ingredient"
+            src={img2}
+            alt="bar-ingredient"
+          />
         </div>
-        <div className="bar-answer"></div>
+        <div className="bar-answer">
+          <motion.img
+            initial={{ scale: 0 }}
+            animate={{
+              scale: 1,
+              transition: { duration: 1, delay: 1 },
+            }}
+            className="bar-menu-img"
+            src={barMenu}
+            alt="bar-menu-img"
+          />
+          <motion.div
+            className="bar-answer-btn-wrap"
+            initial={{ scale: 0 }}
+            animate={{
+              scale: 1,
+              transition: { duration: 1, delay: 2 },
+            }}
+            whileTap={{ scale: 0.9 }}
+          >
+            <button className="bar-answer-btn">Смешать ингредиенты</button>
+          </motion.div>
+          {/* <motion.div
+            initial={{ scale: 0 }}
+            animate={{
+              scale: 1,
+              transition: { duration: 1, delay: 0 },
+            }}
+            className="bar-answer-content"
+          >
+            <img className="bar-answer-img" src={img5} alt="bar-answer-img" />
+          </motion.div> */}
+        </div>
       </MouseParallaxChild>
 
       {/* <div

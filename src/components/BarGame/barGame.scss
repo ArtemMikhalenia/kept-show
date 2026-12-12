@@ -4,32 +4,26 @@
 
 .bar-game-container {
   position: relative;
-
   z-index: 2;
   width: 100%;
   height: 100%;
-
   display: flex;
   justify-content: center;
   align-items: center;
 
-  font-family: 'Caveat';
-  font-size: 26px;
-  font-weight: 600;
-
   .swiper-bar {
-    pointer-events: auto;
     position: relative;
     width: 100%;
     height: 100%;
     padding: 30px;
+
+    pointer-events: auto;
 
     .swiper-wrapper {
       height: inherit;
     }
 
     .bar-slider {
-      justify-self: center;
       position: relative;
       width: 100%;
       height: 100%;
@@ -38,6 +32,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      justify-self: center;
 
       .grid-container {
         width: 100%;
@@ -46,6 +41,7 @@
         display: grid;
         gap: 20px;
         grid-template-columns: repeat(2, 1fr);
+        align-content: center;
 
         .bar-ingredients {
           max-height: 650px;
@@ -65,18 +61,94 @@
             border-radius: 20px;
 
             background-color: $color-card-light-blue;
-            box-shadow: 0 0 3px 3px $color-border;
+            box-shadow: 0 0 10px 3px $color-border;
           }
         }
 
         .bar-answer {
-          background: url('../../assets/images/bar-game/bar_menu.png');
-          background-position: center;
-          background-size: cover;
-          background-repeat: no-repeat;
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
 
-          border-radius: 30px;
-          box-shadow: 0 0 3px 3px $color-border;
+          .bar-menu-img {
+            max-width: 600px;
+            width: 100%;
+
+            border-radius: 30px;
+            box-shadow: 0 0 10px 3px $color-border;
+          }
+          .bar-answer-btn-wrap {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .bar-answer-btn {
+              position: relative;
+              padding: 10px 25px;
+              display: inline-block;
+              z-index: 2;
+
+              font-size: 34px;
+              font-weight: 500;
+              text-transform: uppercase;
+
+              border: 1px solid $color-border;
+              box-shadow:
+                0 0 5px $color-border,
+                0 0 5px $color-border inset;
+
+              background: transparent;
+              color: $color-border;
+
+              cursor: pointer;
+              transition: all 0.3s ease;
+              overflow: hidden;
+
+              &:after {
+                position: absolute;
+                content: '';
+                top: 0;
+                left: 0;
+                z-index: -1;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, $color-burgundy-1 0%, $color-violet 100%);
+                transition: all 0.3s ease;
+                -webkit-transform: scale(0);
+                transform: scale(0);
+              }
+
+              &:hover {
+                color: $color-border;
+              }
+              &:hover:after {
+                -webkit-transform: scale(1);
+                transform: scale(1);
+              }
+            }
+          }
+
+          .bar-answer-content {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .bar-answer-img {
+              max-width: 500px;
+              width: 100%;
+            }
+          }
         }
       }
     }
