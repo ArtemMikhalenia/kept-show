@@ -14,8 +14,8 @@ type TeleportModalProps = {
 const LOCATIONS = [
   { id: 'bar', label: 'Новогодний бар' },
   { id: 'bar1', label: 'Test' },
-  { id: 'teleport', label: 'Вернуться в лабораторию' },
-  { id: '/', label: 'Вернуться в город' },
+  { id: 'teleport', label: 'В лабораторию' },
+  { id: '/', label: 'В город' },
 ] as const;
 
 const TeleportModal = ({

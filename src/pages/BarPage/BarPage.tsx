@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import type { JSX } from 'react/jsx-runtime';
+import { motion } from 'motion/react';
 import './barPage.scss';
 import { Link } from 'react-router';
 import FlashAnim from '../../components/FlashAnim/FlashAnim';
@@ -7,7 +8,6 @@ import { sparkleData } from '../../data/sparkleData';
 import Sparkle from '../../components/Sparkle/Sparkle';
 
 const BarPage = (): JSX.Element => {
-  const blockRef = useRef<HTMLDivElement>(null);
   const memoizedSparkles = useMemo(
     () =>
       sparkleData.map((sparkle, i) => (
@@ -16,38 +16,26 @@ const BarPage = (): JSX.Element => {
     [],
   );
 
-  useEffect(() => {
-    const el = blockRef.current;
-
-    if (!el) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      el.style.setProperty('--move-x', `${(e.clientX - window.innerWidth / 2) * -0.0025}deg`);
-      el.style.setProperty('--move-y', `${(e.clientY - window.innerHeight / 2) * 0.01}deg`);
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, []);
-
   return (
     <div className="bar-page">
       <FlashAnim />
       <div className="bar-page-content">
         <div className="sparkles-container">{memoizedSparkles}</div>
 
-        <div className="start-bar-game-btn-wrap">
-          <Link to={'/game'} className="start-bar-game-btn">
+        <motion.div
+          className="start-bar-game-btn-wrap"
+          initial={{ scale: 0, y: '-100%' }}
+          animate={{
+            scale: 1,
+            y: '0%',
+            transition: { duration: 1, delay: 2 },
+          }}
+          whileTap={{ scale: 0.9 }}
+        >
+          <Link to={'/bar/game'} className="start-bar-game-btn">
             Начать игру
           </Link>
-        </div>
-      </div>
-      <div className="layers" ref={blockRef}>
-        <section className="layers-container">
-          <div className="layers__item bar-background"></div>
-        </section>
+        </motion.div>
       </div>
     </div>
   );

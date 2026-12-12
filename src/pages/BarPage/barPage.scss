@@ -1,62 +1,10 @@
 @use '../../_variables' as *;
 
-.bar-page {
+.bar-page-content {
+  z-index: 10;
   position: relative;
   width: 100dvw;
   height: 100dvh;
-  font-family: 'Blender Pro Book';
-}
-
-.layers {
-  perspective: 1000px;
-  overflow: hidden;
-}
-
-.layers-container {
-  height: 100vh;
-  min-height: 500px;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--move-y)) rotateY(var(--move-x));
-  will-change: transform;
-  transition: transform var(--transition);
-
-  .layers__item {
-    position: absolute;
-    inset: -2vw;
-    background-size: cover;
-    background-position: center;
-  }
-
-  .bar-background {
-    transform: translateZ(-55px) scale(1.05);
-    background-image: url('../../assets/images/backgrounds/bar-page/background.png');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-
-    video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-
-    @media (min-width: 1920px) {
-      video {
-        width: 100%;
-      }
-    }
-  }
-}
-
-.bar-page-content {
-  z-index: 10;
-  position: absolute;
-  width: 100dvw;
-  height: 100dvh;
-  top: 0;
-  left: 0;
-  padding-bottom: 50px;
 
   display: flex;
   align-items: center;
@@ -178,11 +126,11 @@
     border: none;
     border-radius: 1000px;
 
-    color: #313133;
-    background: $color-yellow;
-    background: linear-gradient(90deg, $color-yellow 0%, $color-yellow 100%);
+    color: $color-white;
+    background: $color-violet;
+    background: linear-gradient(90deg, $color-burgundy-1 0%, $color-violet 100%);
 
-    box-shadow: 12px 12px 24px $color-yellow-dark;
+    box-shadow: 12px 12px 24px $color-border;
     transition: all 0.3s ease-in-out 0s;
     cursor: pointer;
     outline: none;
@@ -193,8 +141,8 @@
     border-radius: 1000px;
     min-width: calc(300px + 12px);
     min-height: calc(60px + 12px);
-    border: 6px solid $color-yellow;
-    box-shadow: 0 0 60px $color-yellow;
+    border: 6px solid $color-border;
+    box-shadow: 0 0 60px $color-border;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -205,7 +153,7 @@
 
   .start-bar-game-btn:hover,
   .start-bar-game-btn:focus {
-    color: $color-dark-border;
+    color: $color-border;
     transform: translateY(-6px);
   }
 
@@ -219,7 +167,7 @@
     width: 30px;
     height: 30px;
     border-radius: 100%;
-    border: 6px solid $color-yellow;
+    border: 6px solid $color-border;
     position: absolute;
     z-index: -1;
     top: 50%;

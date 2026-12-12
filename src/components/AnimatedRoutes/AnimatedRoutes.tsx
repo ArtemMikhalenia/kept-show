@@ -14,7 +14,8 @@ import StartPage from '../../pages/StartPage/StartPage';
 import TeleportPage from '../../pages/TeleportPage/TeleportPage';
 import BarPage from '../../pages/BarPage/BarPage';
 import { AnimatePresence } from 'motion/react';
-// import BarGame from '../BarGame/BarGame';
+import PageLayout from '../../layouts/PageLayout';
+import BarGame from '../BarGame/BarGame';
 
 const AnimatedOutlet = (): JSX.Element => {
   return (
@@ -29,7 +30,8 @@ const router = createBrowserRouter(
     <Route element={<AnimatedOutlet />}>
       <Route path="/" element={<StartPage />} />
       <Route path="/teleport" element={<TeleportPage />} />
-      <Route path="/bar" element={<BarPage />}>
+      <Route path="/bar" element={<PageLayout />}>
+        <Route index element={<BarPage />} />
         <Route
           path={'game'}
           // loader={() => malahovData}
@@ -37,7 +39,7 @@ const router = createBrowserRouter(
             <Suspense
             // fallback={<TailSpin />}
             >
-              {/* <BarGame /> */}
+              <BarGame />
             </Suspense>
           }
         />

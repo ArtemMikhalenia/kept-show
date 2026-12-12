@@ -1,0 +1,40 @@
+.page-layout {
+  position: relative;
+  width: 100dvw;
+  height: 100dvh;
+  font-family: 'Blender Pro Book';
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  transform: translateZ(-55px) scale(1.05);
+}
+
+.layout-layers {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+.layout-layers-container {
+  height: 100vh;
+  min-height: 500px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--move-y)) rotateY(var(--move-x));
+  will-change: transform;
+  transition: transform var(--transition);
+
+  .layout-layers__item {
+    position: absolute;
+    inset: -2vw;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .layout-layers-background {
+    transform: translateZ(-55px) scale(1.05);
+  }
+}
