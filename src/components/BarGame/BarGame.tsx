@@ -1,22 +1,23 @@
-import { motion } from 'motion/react';
+import { EffectFlip, Keyboard } from 'swiper/modules';
+import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { type JSX, useEffect, useRef, useState } from 'react';
 import { MouseParallaxChild, MouseParallaxContainer } from 'react-parallax-mouse';
 import { useLoaderData } from 'react-router';
 
-import barMenu from '../../assets/images/bar-game/bar_menu.png';
-import shakerImg from '../../assets/images/bar-game/shaker.png';
-import shakerSound from '../../assets/sounds/bar-page/shaker.mp3';
+import { motion } from 'motion/react';
 
-import './barGame.scss';
-import { EffectFlip, Keyboard } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { useSound } from '../../hooks/useSound';
 import type {
   BarInterface,
   BarSlideProps,
   IngredientsInterface,
 } from '../../interfaces/barInterface';
+
+import barMenu from '../../assets/images/bar-game/bar_menu.webp';
+import shakerImg from '../../assets/images/bar-game/shaker.webp';
+import shakerSound from '../../assets/sounds/bar-page/shaker.mp3';
+import { useSound } from '../../hooks/useSound';
+import './barGame.scss';
 
 export const BarGameSlide = ({ level, isActive }: BarSlideProps): JSX.Element => {
   const [showAnswer, setShowAnswer] = useState(false);
@@ -58,10 +59,10 @@ export const BarGameSlide = ({ level, isActive }: BarSlideProps): JSX.Element =>
         className="grid-container"
       >
         <div className="bar-ingredients">
-          {level.ingredients.map((ingredient: IngredientsInterface, id: number) => (
+          {level.ingredients.map((ingredient: IngredientsInterface, i: number) => (
             <motion.div
               className="bar-ingredient-anim"
-              key={id}
+              key={i}
               initial={{
                 scale: 0,
                 opacity: 0,
@@ -71,7 +72,7 @@ export const BarGameSlide = ({ level, isActive }: BarSlideProps): JSX.Element =>
                   ? {
                       scale: 1,
                       opacity: 1,
-                      transition: { duration: 0.5, delay: +`${id}` + 0.05 },
+                      transition: { duration: 0.5, delay: +`${i}` * 0.25 },
                     }
                   : {
                       scale: 0,
@@ -105,10 +106,14 @@ export const BarGameSlide = ({ level, isActive }: BarSlideProps): JSX.Element =>
               scale: 1,
               transition: { duration: 1, delay: 2 },
             }}
-            whileTap={{ scale: 0.9 }}
-            onClick={checkAnswer}
           >
-            <button className="bar-answer-btn">Смешать ингредиенты</button>
+            <motion.button
+              className="bar-answer-btn"
+              whileTap={{ scale: 0.9 }}
+              onClick={checkAnswer}
+            >
+              Смешать ингредиенты
+            </motion.button>
           </motion.div>
           <div className={`bar-answer-content ${showAnswer ? 'active' : ''}`}>
             <img className="bar-answer-img" src={level.answerImg} alt="bar-answer-img" />

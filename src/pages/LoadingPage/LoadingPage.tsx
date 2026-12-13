@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type JSX, type ReactElement, type RefObject } from 'react';
+import { type JSX, type ReactElement, type RefObject, useEffect, useRef, useState } from 'react';
+
 import './loadingPage.scss';
 
 const MAX = 24;

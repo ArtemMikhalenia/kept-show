@@ -8,33 +8,33 @@
 }
 
 .layers {
-  perspective: 1000px;
   overflow: hidden;
+  perspective: 1000px;
 }
 
 .layers-container {
-  height: 100vh;
-  min-height: 500px;
   transform-style: preserve-3d;
-  transform: rotateX(var(--move-y)) rotateY(var(--move-x));
   will-change: transform;
+  min-height: 500px;
+  height: 100vh;
   transition: transform var(--transition);
+  transform: rotateX(var(--move-y)) rotateY(var(--move-x));
 
   .layers__item {
-    position: absolute;
     inset: -2vw;
-    background-size: cover;
+    position: absolute;
     background-position: center;
+    background-size: cover;
   }
 
   .start-background {
     transform: translateZ(-55px) scale(1.06);
 
     video {
-      width: 100%;
-      height: 100%;
       object-fit: cover;
       pointer-events: none;
+      width: 100%;
+      height: 100%;
     }
 
     @media (min-width: 1920px) {
@@ -46,25 +46,24 @@
 }
 
 .start-page-content {
-  z-index: 10;
+  padding-bottom: 50px;
   position: absolute;
-  width: 100dvw;
-  height: 100dvh;
   top: 0;
   left: 0;
-  padding-bottom: 50px;
+  z-index: 10;
+  width: 100dvw;
+  height: 100dvh;
 
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
 
   .main-title {
     font-family: 'Blender Pro Book Italic';
     font-size: 90px;
 
     .vpn {
-      color: $color-violet;
       text-shadow:
         0 5px 10px $color-border,
         0 5px 28px $color-border,
@@ -72,10 +71,10 @@
       position: relative;
       display: inline-block;
       letter-spacing: 0.04em;
+      color: $color-violet;
       animation: cp-flicker 2s ease infinite;
     }
     .zhivi {
-      color: $color-red;
       text-shadow:
         0 5px 10px $color-red,
         0 5px 28px $color-red,
@@ -83,10 +82,10 @@
       position: relative;
       display: inline-block;
       letter-spacing: 0.04em;
+      color: $color-red;
       animation: cp-flicker 2s ease infinite;
     }
     .fm {
-      color: $color-border;
       text-shadow:
         0 5px 10px $color-yellow,
         0 5px 28px $color-yellow,
@@ -94,6 +93,7 @@
       position: relative;
       display: inline-block;
       letter-spacing: 0.04em;
+      color: $color-border;
       animation: cp-flicker 2s ease infinite;
     }
   }

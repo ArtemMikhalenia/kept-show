@@ -1,8 +1,7 @@
 import type { JSX } from 'react/jsx-runtime';
 
-import './ai.scss';
-
 import img from '../../assets/images/icons/energy-orb.gif';
+import './ai.scss';
 
 type AIProps = {
   onClick: () => void;

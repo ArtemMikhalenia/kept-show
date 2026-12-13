@@ -1,4 +1,5 @@
 import type { JSX } from 'react';
+
 import type { SparkleInterface } from '../../interfaces/sparkleInterface';
 
 const Sparkle = ({ width, height }: SparkleInterface): JSX.Element => {

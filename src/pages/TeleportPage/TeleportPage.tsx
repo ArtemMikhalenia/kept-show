@@ -1,12 +1,12 @@
-import { useEffect, useRef, useState, type JSX } from 'react';
-
-import './teleportPage.scss';
-
-import teleportVideo from '../../assets/videos/teleport-page/teleport.webm';
-import bgVideo from '../../assets/videos/teleport-page/bg.mp4';
-import TeleportModal from '../../components/TeleportModal/TeleportModal';
+import { type JSX, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
+
+import TeleportModal from '../../components/TeleportModal/TeleportModal';
+
+import bgVideo from '../../assets/videos/teleport-page/bg.mp4';
+import teleportVideo from '../../assets/videos/teleport-page/teleport.webm';
 import LoadingPage from '../LoadingPage/LoadingPage';
+import './teleportPage.scss';
 
 const TeleportPage = (): JSX.Element => {
   const blockRef = useRef<HTMLDivElement>(null);

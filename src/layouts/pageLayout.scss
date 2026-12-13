@@ -6,35 +6,48 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
-  transform: translateZ(-30px) scale(1.05);
+  // transform: translateZ(0) scale(1.08);
 }
 
 .layout-layers {
+  overflow: hidden;
   position: absolute;
-  width: 100%;
-  height: 100%;
   top: 0;
   left: 0;
+  width: 100%;
+  height: 100%;
   perspective: 1000px;
-  overflow: hidden;
 }
 
 .layout-layers-container {
-  height: 100vh;
-  min-height: 500px;
   transform-style: preserve-3d;
-  transform: rotateX(var(--move-y)) rotateY(var(--move-x));
   will-change: transform;
+  min-height: 500px;
+  height: 100vh;
   transition: transform var(--transition);
+  transform: rotateX(var(--move-y)) rotateY(var(--move-x));
 
   .layout-layers__item {
-    position: absolute;
     inset: -2vw;
-    background-size: cover;
+    position: absolute;
     background-position: center;
+    background-size: cover;
   }
 
   .layout-layers-background {
     transform: translateZ(-55px) scale(1.05);
+
+    video {
+      object-fit: cover;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    @media (min-width: 1920px) {
+      video {
+        width: 100%;
+      }
+    }
   }
 }

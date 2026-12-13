@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'motion/react';
 import { Outlet, useLocation } from 'react-router';
 
-import barGameBg from '../assets/images/bar-game/bar_background.jpg';
+import { motion } from 'motion/react';
 
+import barGameBg from '../assets/videos/bar-page/background.mp4';
 import './pageLayout.scss';
 
 const PageLayout = () => {
@@ -44,12 +44,9 @@ const PageLayout = () => {
     >
       <div className="layout-layers" ref={blockRef}>
         <section className="layout-layers-container">
-          <div
-            className="layout-layers__item layout-layers-background"
-            style={{
-              backgroundImage: `url("${background}")`,
-            }}
-          ></div>
+          <div className="layout-layers__item layout-layers-background">
+            <video src={background} autoPlay loop muted playsInline preload="auto" />
+          </div>
         </section>
       </div>
       <Outlet />

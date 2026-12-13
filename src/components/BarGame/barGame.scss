@@ -12,18 +12,18 @@
   align-items: center;
 
   .swiper-bar {
+    pointer-events: auto;
     position: relative;
     width: 100%;
     height: 100%;
     padding: 30px;
-
-    pointer-events: auto;
 
     .swiper-wrapper {
       height: inherit;
     }
 
     .bar-slider {
+      justify-self: center;
       position: relative;
       width: 100%;
       height: 100%;
@@ -32,34 +32,29 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      justify-self: center;
 
       .grid-container {
         width: 100%;
         height: 100%;
         display: grid;
-        gap: 20px;
         grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
         align-content: center;
 
         .bar-ingredients {
+          align-self: center;
+          z-index: 5;
           max-height: 650px;
           display: grid;
           grid-template-columns: repeat(2, 1fr);
           grid-template-rows: repeat(2, 1fr);
+          gap: 20px;
           justify-items: center;
           align-items: center;
-          align-self: center;
-          gap: 20px;
-          z-index: 5;
 
           .bar-ingredient {
-            transition:
-              transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 0.7s ease-in,
-              filter 0.7s ease-in;
-
             will-change: transform, opacity, filter;
+            box-shadow: 0 0 10px 3px $color-border;
 
             max-width: 300px;
             width: 100%;
@@ -68,13 +63,16 @@
             border-radius: 20px;
 
             background-color: $color-card-light-blue;
-            box-shadow: 0 0 10px 3px $color-border;
+            transition:
+              transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.7s ease-in,
+              filter 0.7s ease-in;
 
             &.active {
-              transform: translate(520px, -30px) scale(1) rotate(300deg);
-              opacity: 0;
               filter: blur(2px);
               pointer-events: none;
+              opacity: 0;
+              transform: translate(520px, -30px) scale(1) rotate(300deg);
             }
           }
         }
@@ -82,15 +80,15 @@
         .bar-answer {
           position: relative;
           display: flex;
-          align-items: center;
           justify-content: center;
+          align-items: center;
 
           .bar-menu-img {
+            box-shadow: 0 0 10px 3px $color-border;
             max-width: 600px;
             width: 100%;
 
             border-radius: 30px;
-            box-shadow: 0 0 10px 3px $color-border;
           }
 
           .bar-answer-btn-wrap {
@@ -99,34 +97,34 @@
             height: 100%;
 
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
 
             .bar-answer-btn {
-              position: relative;
-              padding: 10px 15px;
-              display: inline-block;
-              z-index: 2;
-
-              font-size: 34px;
-              font-weight: 600;
               text-transform: uppercase;
-
-              border: 1px solid $color-border;
               box-shadow:
                 0 0 5px $color-border,
                 0 0 5px $color-border inset;
+              overflow: hidden;
+              position: relative;
+              z-index: 2;
+              padding: 10px 15px;
+              display: inline-block;
 
-              background: transparent;
+              font-size: 34px;
+              font-weight: 600;
               color: $color-border;
 
-              cursor: pointer;
+              border: 1px solid $color-border;
+
+              background: transparent;
               transition: all 0.3s ease;
-              overflow: hidden;
+
+              cursor: pointer;
 
               &:after {
-                position: absolute;
                 content: '';
+                position: absolute;
                 top: 0;
                 left: 0;
                 z-index: -1;
@@ -149,31 +147,31 @@
           }
 
           .bar-answer-content {
+            text-transform: uppercase;
             position: absolute;
-            width: 100%;
-            height: 100%;
             top: 0;
             left: 0;
+            width: 100%;
+            height: 100%;
             padding: 100px 0px 0px 0px;
 
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
             gap: 30px;
+            justify-content: center;
+            align-items: center;
 
             font-size: 34px;
             font-weight: 600;
-            text-transform: uppercase;
             color: $color-border;
 
             opacity: 0;
-            transform: scale(0) translateY(-100%);
             transition: all 0.5s ease;
+            transform: scale(0) translateY(-100%);
 
             &.active {
-              transform: scale(1) translateY(0);
               opacity: 1;
+              transform: scale(1) translateY(0);
             }
 
             .bar-answer-img {
@@ -188,9 +186,9 @@
             left: 25%;
             max-width: 350px;
             width: 100%;
+            opacity: 0;
 
             transition: all 0.5s ease 0s;
-            opacity: 0;
             transform: scale(0);
 
             &.shaking {

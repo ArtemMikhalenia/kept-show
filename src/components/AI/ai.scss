@@ -1,16 +1,16 @@
 .ai-orb {
+  outline: none;
   max-width: 50px;
   width: 100%;
   max-height: 50px;
   height: 100%;
+  border: none;
 
   border-radius: 50%;
   background: transparent;
 
   transition: all 0.5s ease 0s;
   cursor: pointer;
-  outline: none;
-  border: none;
 
   img {
     width: 100%;

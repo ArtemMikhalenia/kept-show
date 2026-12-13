@@ -1,8 +1,9 @@
-import { useEffect, useState, type JSX } from 'react';
+import { type JSX, useEffect, useState } from 'react';
 import { IoCloseOutline } from 'react-icons/io5';
+import { useLocation, useNavigate } from 'react-router';
+
 import img from '../../assets/images/icons/energy-orb.gif';
 import './teleportModal.scss';
-import { useLocation, useNavigate } from 'react-router';
 
 type TeleportModalProps = {
   isOpen: boolean;

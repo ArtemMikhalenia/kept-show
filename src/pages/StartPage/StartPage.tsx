@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
+import Snowfall from 'react-snowfall';
 import type { JSX } from 'react/jsx-runtime';
 
-import bgVideo from '../../assets/videos/start-page/bg.mp4';
-import Snowfall from 'react-snowfall';
+import { motion } from 'motion/react';
 
 import CyberBtn from '../../components/CyberBtn/CyberBtn';
+
+import bgVideo from '../../assets/videos/start-page/bg.webm';
 import './startPage.scss';
 
 const StartPage = (): JSX.Element => {

@@ -1,11 +1,15 @@
 import { useMemo } from 'react';
-import type { JSX } from 'react/jsx-runtime';
-import { motion } from 'motion/react';
-import './barPage.scss';
 import { Link } from 'react-router';
-import FlashAnim from '../../components/FlashAnim/FlashAnim';
+import type { JSX } from 'react/jsx-runtime';
+
+import { motion } from 'motion/react';
+
 import { sparkleData } from '../../data/sparkleData';
+
+import FlashAnim from '../../components/FlashAnim/FlashAnim';
 import Sparkle from '../../components/Sparkle/Sparkle';
+
+import './barPage.scss';
 
 const BarPage = (): JSX.Element => {
   const memoizedSparkles = useMemo(

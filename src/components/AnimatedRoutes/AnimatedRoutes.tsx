@@ -1,7 +1,7 @@
 import {
-  Suspense,
   type JSX,
   // Suspense, lazy
+  Suspense,
 } from 'react';
 import {
   Outlet,
@@ -10,14 +10,16 @@ import {
   createBrowserRouter,
   createRoutesFromElements,
 } from 'react-router';
-import StartPage from '../../pages/StartPage/StartPage';
-import TeleportPage from '../../pages/TeleportPage/TeleportPage';
-import BarPage from '../../pages/BarPage/BarPage';
+
 import { AnimatePresence } from 'motion/react';
-import PageLayout from '../../layouts/PageLayout';
-import BarGame from '../BarGame/BarGame';
 
 import { barData } from '../../data/barData.tsx';
+
+import PageLayout from '../../layouts/PageLayout';
+import BarPage from '../../pages/BarPage/BarPage';
+import StartPage from '../../pages/StartPage/StartPage';
+import TeleportPage from '../../pages/TeleportPage/TeleportPage';
+import BarGame from '../BarGame/BarGame';
 
 const AnimatedOutlet = (): JSX.Element => {
   return (

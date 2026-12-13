@@ -1,14 +1,14 @@
 @use '../../_variables' as *;
 
 .bar-page-content {
-  z-index: 10;
   position: relative;
+  z-index: 10;
   width: 100dvw;
   height: 100dvh;
 
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
 
   .sparkles-container {
     position: absolute;
@@ -103,53 +103,53 @@
   .start-bar-game-btn-wrap {
     height: 100%;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
   }
 
   .start-bar-game-btn {
+    text-transform: uppercase;
+    text-decoration: none;
+
+    box-shadow: 12px 12px 24px $color-border;
+    outline: none;
     position: relative;
-    padding: 10px;
     min-width: 300px;
     min-height: 60px;
+    padding: 10px;
     display: inline-flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
 
     font-family: 'Blender Pro Book';
     font-size: 30px;
-    text-transform: uppercase;
-    text-align: center;
-    letter-spacing: 1.3px;
     font-weight: 700;
-    text-decoration: none;
+    letter-spacing: 1.3px;
+    text-align: center;
+
+    color: $color-white;
 
     border: none;
     border-radius: 1000px;
-
-    color: $color-white;
     background: $color-violet;
     background: linear-gradient(90deg, $color-burgundy-1 0%, $color-violet 100%);
-
-    box-shadow: 12px 12px 24px $color-border;
     transition: all 0.3s ease-in-out 0s;
     cursor: pointer;
-    outline: none;
   }
 
   .start-bar-game-btn::before {
     content: '';
-    border-radius: 1000px;
-    min-width: calc(300px + 12px);
-    min-height: calc(60px + 12px);
-    border: 6px solid $color-border;
     box-shadow: 0 0 60px $color-border;
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    min-width: calc(300px + 12px);
+    min-height: calc(60px + 12px);
+    border: 6px solid $color-border;
+    border-radius: 1000px;
     opacity: 0;
     transition: all 0.3s ease-in-out 0s;
+    transform: translate(-50%, -50%);
   }
 
   .start-bar-game-btn:hover,
@@ -165,22 +165,22 @@
 
   .start-bar-game-btn::after {
     content: '';
-    width: 30px;
-    height: 30px;
-    border-radius: 100%;
-    border: 6px solid $color-border;
     position: absolute;
-    z-index: -1;
     top: 50%;
     left: 50%;
+    z-index: -1;
+    width: 30px;
+    height: 30px;
+    border: 6px solid $color-border;
+    border-radius: 100%;
     transform: translate(-50%, -50%);
     animation: ring 1.5s infinite;
   }
 
   .start-bar-game-btn:hover::after,
   .start-bar-game-btn:focus::after {
-    animation: none;
     display: none;
+    animation: none;
   }
 
   @keyframes ring {
