@@ -17,6 +17,8 @@ import { AnimatePresence } from 'motion/react';
 import PageLayout from '../../layouts/PageLayout';
 import BarGame from '../BarGame/BarGame';
 
+import { barData } from '../../data/barData.tsx';
+
 const AnimatedOutlet = (): JSX.Element => {
   return (
     <AnimatePresence mode="wait">
@@ -34,10 +36,12 @@ const router = createBrowserRouter(
         <Route index element={<BarPage />} />
         <Route
           path={'game'}
-          // loader={() => malahovData}
+          loader={() => barData}
           element={
             <Suspense
-            // fallback={<TailSpin />}
+            // fallback={
+            //   // <TailSpin />
+            // }
             >
               <BarGame />
             </Suspense>

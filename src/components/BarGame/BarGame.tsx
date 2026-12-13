@@ -1,168 +1,91 @@
-// import { EffectFlip, Keyboard } from 'swiper/modules';
-// import { Swiper, SwiperSlide } from 'swiper/react';
 import { motion } from 'motion/react';
 
-import { type JSX, useState } from 'react';
-import {
-  MouseParallaxChild,
-  // MouseParallaxContainer
-} from 'react-parallax-mouse';
-// import { useLoaderData } from 'react-router';
-
-// import { motion } from 'motion/react';
-
-import img1 from '../../assets/images/bar-game/1/1.1.png';
-import img2 from '../../assets/images/bar-game/1/1.2.png';
-import img3 from '../../assets/images/bar-game/1/1.3.png';
-import img4 from '../../assets/images/bar-game/1/1.4.png';
-import img5 from '../../assets/images/bar-game/1/1_glintwein.png';
+import { type JSX, useEffect, useRef, useState } from 'react';
+import { MouseParallaxChild, MouseParallaxContainer } from 'react-parallax-mouse';
+import { useLoaderData } from 'react-router';
 
 import barMenu from '../../assets/images/bar-game/bar_menu.png';
-
-// export interface DrinksInterface {
-//   lvl: number;
-//   background: string;
-//   containerType: string;
-//   correctAnswer: string[];
-//   correctImg: string[];
-//   drinks: DrinkInterface[];
-// }
-
-// export interface DrinkInterface {
-//   id: string;
-//   variant: string;
-//   numberColor: string;
-//   factClassName: string;
-//   factText: string;
-//   clicked: boolean;
-// }
-
-// export interface BarSlideProps {
-//   level: DrinksInterface;
-//   initialFacts: DrinkInterface[];
-//   isActive: boolean;
-// }
-
-// import type {
-//   FactInterface,
-//   FactsInterface,
-//   FactsSlideProps,
-// } from '../../interfaces/factsInterface';
+import shakerImg from '../../assets/images/bar-game/shaker.png';
+import shakerSound from '../../assets/sounds/bar-page/shaker.mp3';
 
 import './barGame.scss';
 import { EffectFlip, Keyboard } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { useSound } from '../../hooks/useSound';
+import type {
+  BarInterface,
+  BarSlideProps,
+  IngredientsInterface,
+} from '../../interfaces/barInterface';
 
-export const BarGameSlide = (
-  // { level, initialFacts, isActive }
-  // : BarSlideProps
-): JSX.Element => {
-  // const [facts, setFacts] = useState<DrinkInterface[]>(initialFacts);
-  // const [showDruzhko, setShowDruzhko] = useState<boolean>(false);
-  // const [showNews, setShowNews] = useState<boolean>(false);
+export const BarGameSlide = ({ level, isActive }: BarSlideProps): JSX.Element => {
+  const [showAnswer, setShowAnswer] = useState(false);
+  const [cardsFly, setCardsFly] = useState(false);
+  const [showShaker, setShowShaker] = useState(false);
+  const { play: shaker } = useSound(shakerSound, 1);
 
-  // const handleAudio = (): void => {
-  //   const audioArr = [];
-  //   const randomIndex = Math.floor(Math.random() * audioArr.length);
-  //   audioArr[randomIndex]();
-  // };
+  const timersRef = useRef<number[]>([]);
 
-  // useEffect(() => {
-  //   if (showDruzhko) {
-  //     const timeout = setTimeout(() => {
-  //       setShowDruzhko(false);
-  //     }, 4000);
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach(clearTimeout);
+      timersRef.current = [];
+    };
+  }, []);
 
-  //     return () => clearTimeout(timeout);
-  //   }
-  // }, [showDruzhko]);
+  const checkAnswer = (): void => {
+    setCardsFly(true);
+    const showTimer = window.setTimeout(() => {
+      setShowShaker(true);
+      shaker();
+      const hideTimer = window.setTimeout(() => {
+        setShowShaker(false);
+        setShowAnswer(true);
+      }, 5500);
 
-  // const toggleCard = (id: string): void => {
-  //   setFacts((prevFacts) =>
-  //     prevFacts.map((fact) => (fact.id === id ? { ...fact, clicked: !fact.clicked } : fact)),
-  //   );
-  // };
+      timersRef.current.push(hideTimer);
+    }, 1000);
 
-  // const checkAnswer = (): void => {
-  //   const selectedFacts = facts.filter((item) => item.clicked);
-  //   const selectedIds = selectedFacts.map((item) => item.id);
-  //   const correctAnswers = level.correctAnswer;
-
-  //   const isCorrect =
-  //     correctAnswers.every((id) => selectedIds.includes(id)) &&
-  //     selectedIds.every((id) => correctAnswers.includes(id));
-
-  //   if (isCorrect) {
-  //     setShowDruzhko(false);
-  //     setShowNews(true);
-  //   } else {
-  //     if (selectedIds.length !== 0) {
-  //       setShowDruzhko(true);
-  //       setShowNews(false);
-  //       // handleAudio();
-  //     }
-  //   }
-  //   setFacts((prevFacts) =>
-  //     prevFacts.map((fact) => ({
-  //       ...fact,
-  //       clicked: false,
-  //     })),
-  //   );
-  // };
-
-  // const closeNews = (): void => {
-  //   setShowNews(false);
-  // };
+    timersRef.current.push(showTimer);
+  };
 
   return (
     <div className="bar-slider">
       <MouseParallaxChild
-        factorX={0.5}
-        factorY={0.5}
+        factorX={0.2}
+        factorY={0.2}
         style={{ height: '100%' }}
         className="grid-container"
       >
         <div className="bar-ingredients">
-          <motion.img
-            initial={{ scale: 0 }}
-            animate={{
-              scale: 1,
-              transition: { duration: 1, delay: 1 },
-            }}
-            className="bar-ingredient"
-            src={img1}
-            alt="bar-ingredient"
-          />
-          <motion.img
-            initial={{ scale: 0 }}
-            animate={{
-              scale: 1,
-              transition: { duration: 1, delay: 1.2 },
-            }}
-            className="bar-ingredient"
-            src={img3}
-            alt="bar-ingredient"
-          />
-          <motion.img
-            initial={{ scale: 0 }}
-            animate={{
-              scale: 1,
-              transition: { duration: 1, delay: 1.4 },
-            }}
-            className="bar-ingredient"
-            src={img4}
-            alt="bar-ingredient"
-          />
-          <motion.img
-            initial={{ scale: 0 }}
-            animate={{
-              scale: 1,
-              transition: { duration: 1, delay: 1.6 },
-            }}
-            className="bar-ingredient"
-            src={img2}
-            alt="bar-ingredient"
-          />
+          {level.ingredients.map((ingredient: IngredientsInterface, id: number) => (
+            <motion.div
+              className="bar-ingredient-anim"
+              key={id}
+              initial={{
+                scale: 0,
+                opacity: 0,
+              }}
+              animate={
+                isActive
+                  ? {
+                      scale: 1,
+                      opacity: 1,
+                      transition: { duration: 0.5, delay: +`${id}` + 0.05 },
+                    }
+                  : {
+                      scale: 0,
+                      opacity: 0,
+                    }
+              }
+            >
+              <img
+                className={`bar-ingredient ${cardsFly ? 'active' : ''}`}
+                src={ingredient.src}
+                alt="bar-ingredient"
+              />
+            </motion.div>
+          ))}
         </div>
         <div className="bar-answer">
           <motion.img
@@ -176,56 +99,35 @@ export const BarGameSlide = (
             alt="bar-menu-img"
           />
           <motion.div
-            className="bar-answer-btn-wrap"
+            className={`bar-answer-btn-wrap ${cardsFly ? 'hidden' : ''}`}
             initial={{ scale: 0 }}
             animate={{
               scale: 1,
               transition: { duration: 1, delay: 2 },
             }}
             whileTap={{ scale: 0.9 }}
+            onClick={checkAnswer}
           >
             <button className="bar-answer-btn">Смешать ингредиенты</button>
           </motion.div>
-          {/* <motion.div
-            initial={{ scale: 0 }}
-            animate={{
-              scale: 1,
-              transition: { duration: 1, delay: 0 },
-            }}
-            className="bar-answer-content"
-          >
-            <img className="bar-answer-img" src={img5} alt="bar-answer-img" />
-          </motion.div> */}
+          <div className={`bar-answer-content ${showAnswer ? 'active' : ''}`}>
+            <img className="bar-answer-img" src={level.answerImg} alt="bar-answer-img" />
+            <p className="bar-answer-text">{level.answerText}</p>
+          </div>
+          <motion.img
+            className={`shaker-img ${showShaker ? 'shaking' : ''}`}
+            src={shakerImg}
+            alt="shaker"
+          />
         </div>
       </MouseParallaxChild>
-
-      {/* <div
-        className="img-container-facts"
-        // onClick={closeNews}
-        style={{
-          opacity: showNews ? 1 : 0,
-          backgroundColor: showNews ? 'rgba(0, 0, 0, 0.6)' : 'none',
-          zIndex: showNews ? 1 : -1,
-          transition: 'all 0.5s ease 0s',
-        }}
-      > */}
-      {/* {level.correctImg.map((image, i: number): JSX.Element => (
-          <img key={i} src={image} className="img-fact" alt="fact-img" />
-        ))} */}
-      {/* </div> */}
     </div>
   );
 };
 
 const BarGame = (): JSX.Element => {
-  // const factCard = useLoaderData() as DrinksInterface[];
-  // const [slider, setSlider] = useState<DrinksInterface[]>(factCard);
+  const barCard = useLoaderData() as BarInterface[];
   const [activeIndex, setActiveIndex] = useState<number>(0);
-
-  console.log(activeIndex);
-  // useEffect(() => {
-  //   setSlider(factCard);
-  // }, [factCard]);
 
   return (
     <div className="bar-game-container">
@@ -243,27 +145,17 @@ const BarGame = (): JSX.Element => {
         }}
         onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
       >
-        <SwiperSlide>
-          <BarGameSlide />
-        </SwiperSlide>
-        <SwiperSlide>
-          <BarGameSlide />
-        </SwiperSlide>
-
-        {/* {slider.map((level: DrinksInterface, index: number): JSX.Element => (
+        {barCard.map((level: BarInterface, index: number): JSX.Element => (
           <SwiperSlide key={level.lvl}>
-            <MouseParallaxContainer globalFactorX={0.1} globalFactorY={0.1}>
-              <BarGameSlide
-                level={level}
-                initialFacts={level.facts.map((fact) => ({
-                  ...fact,
-                  clicked: false,
-                }))}
-                isActive={index === activeIndex}
-              />
+            <MouseParallaxContainer
+              globalFactorX={0.1}
+              globalFactorY={0.1}
+              containerStyle={{ height: '100%' }}
+            >
+              <BarGameSlide level={level} isActive={index === activeIndex} />
             </MouseParallaxContainer>
           </SwiperSlide>
-        ))} */}
+        ))}
       </Swiper>
     </div>
   );
