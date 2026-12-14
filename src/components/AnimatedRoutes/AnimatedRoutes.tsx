@@ -17,6 +17,7 @@ import { barData } from '../../data/barData.tsx';
 
 import PageLayout from '../../layouts/PageLayout';
 import BarPage from '../../pages/BarPage/BarPage';
+import ResultsPage from '../../pages/ResultsPage/ResultsPage.tsx';
 import StartPage from '../../pages/StartPage/StartPage';
 import TeleportPage from '../../pages/TeleportPage/TeleportPage';
 import BarGame from '../BarGame/BarGame';
@@ -37,7 +38,7 @@ const router = createBrowserRouter(
       <Route path="/bar" element={<PageLayout />}>
         <Route index element={<BarPage />} />
         <Route
-          path={'game'}
+          path="game"
           loader={() => barData}
           element={
             <Suspense
@@ -49,7 +50,7 @@ const router = createBrowserRouter(
             </Suspense>
           }
         />
-        {/* <Route path="results" element={<ResultsPage title="Поиск главного целителя" />} /> */}
+        <Route path="results" element={<ResultsPage title="Поиск главного бармена" />} />
       </Route>
       <Route path="/bar1" element={<BarPage />}></Route>
     </Route>,

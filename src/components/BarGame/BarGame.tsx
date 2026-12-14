@@ -23,7 +23,7 @@ export const BarGameSlide = ({ level, isActive }: BarSlideProps): JSX.Element =>
   const [showAnswer, setShowAnswer] = useState(false);
   const [cardsFly, setCardsFly] = useState(false);
   const [showShaker, setShowShaker] = useState(false);
-  const { play: shaker } = useSound(shakerSound, 1);
+  const { play: shaker } = useSound(shakerSound, 0.25);
 
   const timersRef = useRef<number[]>([]);
 

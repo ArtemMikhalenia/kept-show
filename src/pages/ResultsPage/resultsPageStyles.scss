@@ -1,0 +1,38 @@
+@use '../../variables' as *;
+
+.results-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+
+  .results-container {
+    position: relative;
+
+    .results-page-title-block {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: $color-results-bg;
+
+      .results-page-title {
+        position: relative;
+
+        h1 {
+          text-shadow: $color-red 6px 0 10px;
+          font-family: 'Jura', sans-serif;
+          font-size: 80px;
+          font-weight: 700;
+          text-align: center;
+          color: $color-yellow;
+        }
+      }
+    }
+  }
+}

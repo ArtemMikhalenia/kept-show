@@ -32,7 +32,7 @@ const Loading = ({ location, progress, isLoading, successRef }: LoadingProps): J
     <div className="loading">
       <div className={isLoading ? 'loading_rebooting' : 'loading_rebooting hidden'}>
         <p>&lt; АКТИВАЦИЯ ТЕЛЕПОРТА &gt;</p>
-        <p className="text--sm">ADC VERSION 3.0 TP</p>
+        <p className="text--sm">ADC VERSION 3.0 TELEPORT</p>
         <p className="text--sm">ПУНКТ НАЗНАЧЕНИЯ: {location}</p>
         <p className="text--sm">
           ПРОЦЕСС: <span className="process-amount">{Math.floor((progress / MAX) * 100)}</span>%

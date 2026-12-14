@@ -1,4 +1,4 @@
-import { type JSX, useEffect, useState } from 'react';
+import { type JSX, useEffect, useRef, useState } from 'react';
 import { IoCloseOutline } from 'react-icons/io5';
 import { useLocation, useNavigate } from 'react-router';
 
@@ -26,24 +26,27 @@ const TeleportModal = ({
   onTeleport,
 }: TeleportModalProps): JSX.Element => {
   const [isClosing, setIsClosing] = useState(false);
-  const [shouldRender, setShouldRender] = useState(false);
   const location = useLocation();
-  const currentLocation = location.pathname.split('/')[1];
+  const currentLocation = location.pathname.split('/')[1] || '/';
   const navigate = useNavigate();
 
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const selectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const shouldRender = isOpen || isClosing;
+
   useEffect(() => {
-    if (isOpen) {
-      setShouldRender(true);
-      setIsClosing(false);
-    }
-  }, [isOpen]);
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+      if (selectTimerRef.current) clearTimeout(selectTimerRef.current);
+    };
+  }, []);
 
   const handleClose = () => {
     if (isClosing) return;
     setIsClosing(true);
-    setTimeout(() => {
+    closeTimerRef.current = setTimeout(() => {
       setIsClosing(false);
-      setShouldRender(false);
       onClose();
     }, 1000);
   };
@@ -53,27 +56,24 @@ const TeleportModal = ({
     setIsClosing(true);
 
     if (locationId === currentLocation) {
-      setTimeout(() => {
+      selectTimerRef.current = setTimeout(() => {
         setIsClosing(false);
-        setShouldRender(false);
         onClose();
       }, 600);
       return;
     }
 
     if (locationId === '/') {
-      setTimeout(() => {
+      selectTimerRef.current = setTimeout(() => {
         setIsClosing(false);
-        setShouldRender(false);
         onClose();
         navigate('/');
       }, 600);
       return;
     }
 
-    setTimeout(() => {
+    selectTimerRef.current = setTimeout(() => {
       setIsClosing(false);
-      setShouldRender(false);
       onTeleport(locationId);
     }, 600);
   };

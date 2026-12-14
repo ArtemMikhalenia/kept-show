@@ -334,7 +334,7 @@ export const barData: BarInterface[] = [
   {
     lvl: 14,
     answerImg: answer15,
-    answerText: 'Коле-де-Моно',
+    answerText: 'Кола-де-Моно',
     ingredients: [
       {
         src: img15_1,

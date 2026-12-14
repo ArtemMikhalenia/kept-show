@@ -1,24 +1,36 @@
-import { useEffect, useRef, useState } from 'react';
-import { Outlet, useLocation } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { Link, Outlet, useLocation } from 'react-router';
 
 import { motion } from 'motion/react';
 
 import barGameBg from '../assets/videos/bar-page/background.mp4';
+import barResultsBg from '../assets/videos/results-page/bg.mp4';
 import './pageLayout.scss';
+
+type BackgroundMedia = { src: string; type: 'video' | 'image' };
+
+const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
+  '': { src: barGameBg, type: 'image' },
+  bar: { src: barGameBg, type: 'video' },
+  'bar/game': { src: barGameBg, type: 'video' },
+  'bar/results': { src: barResultsBg, type: 'video' },
+};
+
+type NextPageLink = { link: string };
+
+const NEXT_LINK: Record<string, NextPageLink> = {
+  '': { link: '/' },
+  'bar/game': { link: '/bar/results' },
+};
 
 const PageLayout = () => {
   const location = useLocation();
   const blockRef = useRef<HTMLDivElement>(null);
-  const [background, setBackground] = useState<string>('');
   const currentLocation: string = location.pathname.slice(1);
 
-  useEffect(() => {
-    if (currentLocation === 'bar') {
-      setBackground(barGameBg);
-    } else if (currentLocation === 'bar/game') {
-      setBackground(barGameBg);
-    }
-  }, [currentLocation]);
+  const media = LOCATION_BACKGROUNDS[currentLocation] ?? LOCATION_BACKGROUNDS[''];
+
+  const nextLink = NEXT_LINK[currentLocation] ?? NEXT_LINK[''];
 
   useEffect(() => {
     const el = blockRef.current;
@@ -45,11 +57,29 @@ const PageLayout = () => {
       <div className="layout-layers" ref={blockRef}>
         <section className="layout-layers-container">
           <div className="layout-layers__item layout-layers-background">
-            <video src={background} autoPlay loop muted playsInline preload="auto" />
+            {media.type === 'video' ? (
+              <video src={media.src} autoPlay loop muted playsInline preload="auto" />
+            ) : (
+              <img src={media.src} alt="layout-bg" />
+            )}
           </div>
         </section>
       </div>
       <Outlet />
+      {media.src !== '' && currentLocation.split('/').includes('game') && (
+        <motion.div
+          className="next-page-container"
+          initial={{ opacity: 0, y: '100%' }}
+          animate={{ opacity: 1, y: 0, transition: { delay: 1, duration: 1 } }}
+        >
+          <Link to={nextLink.link} className="link-next-page">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </Link>
+        </motion.div>
+      )}
     </motion.div>
   );
 };
