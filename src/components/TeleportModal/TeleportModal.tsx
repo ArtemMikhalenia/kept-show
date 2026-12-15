@@ -1,6 +1,6 @@
 import { type JSX, useEffect, useRef, useState } from 'react';
 import { IoCloseOutline } from 'react-icons/io5';
-import { useLocation, useNavigate } from 'react-router';
+import { useLocation } from 'react-router';
 
 import img from '../../assets/images/icons/energy-orb.gif';
 import './teleportModal.scss';
@@ -13,8 +13,18 @@ type TeleportModalProps = {
 };
 
 const LOCATIONS = [
+  { id: '1', label: 'Новогодний гороскоп' }, //обновить
+  { id: '2', label: 'Netflix' }, //обновить
+  { id: '3', label: 'Звезды в эфире' }, //обновить
+  { id: '4', label: 'Шлакоблокунь' }, //обновить
+  { id: 'lunch', label: 'Обед+Конкурс мемов' },
+  { id: '5', label: 'Угадай мелодию' }, //обновить
+  { id: 'birthday', label: 'День рождения' },
+  { id: '7', label: 'Мем по фону' }, //обновить
+  { id: '8', label: 'AI ERROR DETECTOR' }, //обновить
   { id: 'bar', label: 'Новогодний бар' },
-  { id: 'bar1', label: 'Test' },
+  { id: '9', label: 'Price check' }, //обновить
+  { id: '10', label: 'Новогодний релакс' }, //обновить
   { id: 'teleport', label: 'В лабораторию' },
   { id: '/', label: 'В город' },
 ] as const;
@@ -28,7 +38,6 @@ const TeleportModal = ({
   const [isClosing, setIsClosing] = useState(false);
   const location = useLocation();
   const currentLocation = location.pathname.split('/')[1] || '/';
-  const navigate = useNavigate();
 
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const selectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -59,15 +68,6 @@ const TeleportModal = ({
       selectTimerRef.current = setTimeout(() => {
         setIsClosing(false);
         onClose();
-      }, 600);
-      return;
-    }
-
-    if (locationId === '/') {
-      selectTimerRef.current = setTimeout(() => {
-        setIsClosing(false);
-        onClose();
-        navigate('/');
       }, 600);
       return;
     }

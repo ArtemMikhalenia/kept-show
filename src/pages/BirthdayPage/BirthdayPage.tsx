@@ -1,0 +1,74 @@
+import { type JSX, useMemo, useState } from 'react';
+import { MouseParallaxChild, MouseParallaxContainer } from 'react-parallax-mouse';
+import { useNavigate } from 'react-router';
+
+import { motion } from 'motion/react';
+
+import { sparkleData } from '../../data/sparkleData';
+
+import FlashAnim from '../../components/FlashAnim/FlashAnim';
+import Sparkle from '../../components/Sparkle/Sparkle';
+import TeleportModal from '../../components/TeleportModal/TeleportModal';
+
+import LoadingPage from '../LoadingPage/LoadingPage';
+import './birthdayPageStyles.scss';
+
+const BirthdayPage = (): JSX.Element => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [pendingLocation, setPendingLocation] = useState<string | null>(null);
+  const navigate = useNavigate();
+
+  const handleTeleport = (location: string) => {
+    setIsModalOpen(false);
+    setPendingLocation(location);
+  };
+
+  const memoizedSparkles = useMemo(
+    () =>
+      sparkleData.map((sparkle, i) => (
+        <Sparkle key={i} width={sparkle.width} height={sparkle.height} />
+      )),
+    [],
+  );
+
+  return (
+    <motion.div
+      className="birthday-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, transition: { duration: 0.2 } }}
+      exit={{ opacity: 0, transition: { duration: 0.2 } }}
+    >
+      <FlashAnim />
+      <MouseParallaxContainer
+        globalFactorX={0.1}
+        globalFactorY={0.1}
+        containerStyle={{ width: '100%', height: '100%' }}
+        className="sparkles-container"
+      >
+        <MouseParallaxChild factorX={0.8} factorY={0.8} className="sparkles">
+          {memoizedSparkles}
+        </MouseParallaxChild>
+        <div className="birthday-page-content">
+          <TeleportModal
+            isOpen={isModalOpen}
+            onOpen={() => setIsModalOpen(true)}
+            onClose={() => setIsModalOpen(false)}
+            onTeleport={handleTeleport}
+          />
+          {pendingLocation && (
+            <div className="loading-overlay">
+              <LoadingPage
+                location={pendingLocation}
+                onComplete={() => {
+                  navigate(`/${pendingLocation}`, { replace: true });
+                }}
+              />
+            </div>
+          )}
+        </div>
+      </MouseParallaxContainer>
+    </motion.div>
+  );
+};
+
+export default BirthdayPage;

@@ -5,6 +5,7 @@ import type { JSX } from 'react/jsx-runtime';
 import { motion } from 'motion/react';
 
 import CyberBtn from '../../components/CyberBtn/CyberBtn';
+import FlashAnim from '../../components/FlashAnim/FlashAnim';
 
 import bgVideo from '../../assets/videos/start-page/bg.webm';
 import './startPage.scss';
@@ -30,6 +31,7 @@ const StartPage = (): JSX.Element => {
 
   return (
     <div className="start-page">
+      <FlashAnim />
       <div className="start-page-content">
         <span></span>
         <motion.h1

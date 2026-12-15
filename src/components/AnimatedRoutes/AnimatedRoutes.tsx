@@ -17,6 +17,8 @@ import { barData } from '../../data/barData.tsx';
 
 import PageLayout from '../../layouts/PageLayout';
 import BarPage from '../../pages/BarPage/BarPage';
+import BirthdayPage from '../../pages/BirthdayPage/BirthdayPage.tsx';
+import LunchPage from '../../pages/LunchPage/LunchPage.tsx';
 import ResultsPage from '../../pages/ResultsPage/ResultsPage.tsx';
 import StartPage from '../../pages/StartPage/StartPage';
 import TeleportPage from '../../pages/TeleportPage/TeleportPage';
@@ -52,7 +54,13 @@ const router = createBrowserRouter(
         />
         <Route path="results" element={<ResultsPage title="Поиск главного бармена" />} />
       </Route>
-      <Route path="/bar1" element={<BarPage />}></Route>
+      <Route path="/bar1" element={<BarPage />} />
+      <Route path="/lunch" element={<PageLayout />}>
+        <Route index element={<LunchPage />} />
+      </Route>
+      <Route path="/birthday" element={<PageLayout />}>
+        <Route index element={<BirthdayPage />} />
+      </Route>
     </Route>,
   ),
 );

@@ -21,8 +21,17 @@ const Loading = ({ location, progress, isLoading, successRef }: LoadingProps): J
     case 'bar':
       location = 'НОВОГОДНИЙ БАР';
       break;
-    case 'bar1':
-      location = 'БАР 1';
+    case 'teleport':
+      location = 'ЛАБОРАТОРИЯ';
+      break;
+    case 'lunch':
+      location = 'ОБЕД+КОНКУРС МЕМОВ';
+      break;
+    case 'birthday':
+      location = 'ДЕНЬ РОЖДЕНИЯ';
+      break;
+    case '/':
+      location = 'ГОРОД';
       break;
     default:
       break;

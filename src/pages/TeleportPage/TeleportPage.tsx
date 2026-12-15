@@ -1,6 +1,7 @@
 import { type JSX, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 
+import FlashAnim from '../../components/FlashAnim/FlashAnim';
 import TeleportModal from '../../components/TeleportModal/TeleportModal';
 
 import bgVideo from '../../assets/videos/teleport-page/bg.mp4';
@@ -38,6 +39,7 @@ const TeleportPage = (): JSX.Element => {
 
   return (
     <div className="teleport-page">
+      <FlashAnim />
       <div className="teleport-page-content">
         <TeleportModal
           isOpen={isModalOpen}

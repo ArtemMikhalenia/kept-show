@@ -1,0 +1,103 @@
+@use '../../variables' as *;
+
+.birthday-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  .sparkles-container {
+    position: relative;
+
+    .sparkles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .birthday-page-content {
+      padding-bottom: 10px;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      align-items: center;
+      background-color: $color-results-bg;
+    }
+
+    .spark {
+      position: absolute;
+      opacity: 0;
+      animation: spark-appear 0.01s forwards;
+
+      .group {
+        transform: translate(42.5px, 42.5px);
+      }
+      path {
+        transform: translate(-42.5px, -42.5px);
+      }
+      .large {
+        opacity: 0;
+        transform: rotate(0deg) scale(0);
+        animation: large 5s infinite;
+      }
+      .large-2 {
+        opacity: 0;
+        transform: rotate(0deg) scale(0);
+        animation: large1 5s infinite;
+      }
+      .small {
+        opacity: 0;
+        transform: rotate(0deg) scale(0);
+        animation: small 5s infinite;
+      }
+    }
+
+    @keyframes spark-appear {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes large {
+      0% {
+        opacity: 0;
+        transform: rotate(0deg) scale(0);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(360deg) scale(1.5);
+      }
+    }
+    @keyframes large1 {
+      0% {
+        opacity: 0;
+        transform: rotate(45deg) scale(0);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(405deg) scale(1.1);
+      }
+    }
+    @keyframes small {
+      0% {
+        opacity: 0;
+        transform: rotate(0deg) scale(0);
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(-360deg) scale(1.5);
+      }
+    }
+  }
+}
