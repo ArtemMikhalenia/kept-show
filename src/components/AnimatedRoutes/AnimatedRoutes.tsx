@@ -1,8 +1,4 @@
-import {
-  type JSX,
-  // Suspense, lazy
-  Suspense,
-} from 'react';
+import { type JSX, Suspense } from 'react';
 import {
   Outlet,
   Route,
@@ -16,6 +12,7 @@ import { AnimatePresence } from 'motion/react';
 import { barData } from '../../data/barData.tsx';
 
 import PageLayout from '../../layouts/PageLayout';
+import AIErrorPage from '../../pages/AIErrorPage/AIErrorPage.tsx';
 import BarPage from '../../pages/BarPage/BarPage';
 import BirthdayPage from '../../pages/BirthdayPage/BirthdayPage.tsx';
 import LunchPage from '../../pages/LunchPage/LunchPage.tsx';
@@ -23,6 +20,7 @@ import ResultsPage from '../../pages/ResultsPage/ResultsPage.tsx';
 import StartPage from '../../pages/StartPage/StartPage';
 import TeleportPage from '../../pages/TeleportPage/TeleportPage';
 import BarGame from '../BarGame/BarGame';
+import Loader from '../Loader/Loader.tsx';
 
 const AnimatedOutlet = (): JSX.Element => {
   return (
@@ -43,6 +41,19 @@ const router = createBrowserRouter(
           path="game"
           loader={() => barData}
           element={
+            <Suspense fallback={<Loader />}>
+              <BarGame />
+            </Suspense>
+          }
+        />
+        <Route path="results" element={<ResultsPage title="Поиск главного бармена" />} />
+      </Route>
+      <Route path="/ai-error" element={<PageLayout />}>
+        <Route index element={<AIErrorPage />} />
+        {/* <Route
+          path="game"
+          loader={() => barData}
+          element={
             <Suspense
             // fallback={
             //   // <TailSpin />
@@ -51,10 +62,9 @@ const router = createBrowserRouter(
               <BarGame />
             </Suspense>
           }
-        />
+        /> */}
         <Route path="results" element={<ResultsPage title="Поиск главного бармена" />} />
       </Route>
-      <Route path="/bar1" element={<BarPage />} />
       <Route path="/lunch" element={<PageLayout />}>
         <Route index element={<LunchPage />} />
       </Route>

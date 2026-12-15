@@ -1,0 +1,65 @@
+@use '../../_variables' as *;
+
+.ai-error-page-content {
+  position: relative;
+  z-index: 10;
+  width: 100dvw;
+  height: 100dvh;
+
+  display: flex;
+  justify-content: center;
+  align-items: end;
+
+  .ai-error-game-btn-wrap {
+    padding-bottom: 3%;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    perspective: 800px;
+  }
+
+  .ai-error-game-btn {
+    text-transform: uppercase;
+    text-decoration: none;
+
+    outline: none;
+    transform-origin: bottom center;
+
+    position: relative;
+    padding: 10px;
+
+    display: inline-flex;
+    flex-direction: column;
+
+    font-family: 'Blender Pro Book';
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-align: center;
+
+    border: none;
+    transition: all 0.3s ease-in-out 0s;
+    transform: rotateX(55deg);
+    cursor: pointer;
+
+    .ai-error-game-btn-text {
+      text-shadow:
+        3px 3px 0 $color-red,
+        -3px -3px 0 $color-border,
+        0 0 10px $color-white;
+
+      font-size: 90px;
+      color: $color-white;
+    }
+
+    .ai-error-game-btn-subtext {
+      text-shadow: $color-border 6px 0 10px;
+
+      font-size: 60px;
+      color: $color-border;
+    }
+
+    &:hover {
+      transform: rotateX(0deg);
+    }
+  }
+}

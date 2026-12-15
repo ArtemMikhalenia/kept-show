@@ -21,7 +21,7 @@ const LOCATIONS = [
   { id: '5', label: 'Угадай мелодию' }, //обновить
   { id: 'birthday', label: 'День рождения' },
   { id: '7', label: 'Мем по фону' }, //обновить
-  { id: '8', label: 'AI ERROR DETECTOR' }, //обновить
+  { id: 'ai-error', label: 'AI ERROR DETECTOR' },
   { id: 'bar', label: 'Новогодний бар' },
   { id: '9', label: 'Price check' }, //обновить
   { id: '10', label: 'Новогодний релакс' }, //обновить

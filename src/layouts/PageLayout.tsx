@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router';
 
 import { motion } from 'motion/react';
 
+import aiErrorBg from '../assets/videos/ai-error-page/bg.mp4';
 import barGameBg from '../assets/videos/bar-page/bg.mp4';
 import birthdayBg from '../assets/videos/birthday-page/bg.mp4';
 import lunchBg from '../assets/videos/lunch-page/bg.mp4';
@@ -18,6 +19,7 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   'bar/results': { src: barResultsBg, type: 'video' },
   lunch: { src: lunchBg, type: 'video' },
   birthday: { src: birthdayBg, type: 'video' },
+  'ai-error': { src: aiErrorBg, type: 'video' },
 };
 
 type NextPageLink = { link: string };
