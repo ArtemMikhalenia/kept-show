@@ -9,6 +9,7 @@ import {
 
 import { AnimatePresence } from 'motion/react';
 
+import { aiErrorData } from '../../data/aiErrorData.tsx';
 import { barData } from '../../data/barData.tsx';
 
 import PageLayout from '../../layouts/PageLayout';
@@ -19,6 +20,7 @@ import LunchPage from '../../pages/LunchPage/LunchPage.tsx';
 import ResultsPage from '../../pages/ResultsPage/ResultsPage.tsx';
 import StartPage from '../../pages/StartPage/StartPage';
 import TeleportPage from '../../pages/TeleportPage/TeleportPage';
+import AIErrorGame from '../AIErrorGame/AIErrorGame.tsx';
 import BarGame from '../BarGame/BarGame';
 import Loader from '../Loader/Loader.tsx';
 
@@ -50,19 +52,15 @@ const router = createBrowserRouter(
       </Route>
       <Route path="/ai-error" element={<PageLayout />}>
         <Route index element={<AIErrorPage />} />
-        {/* <Route
+        <Route
           path="game"
-          loader={() => barData}
+          loader={() => aiErrorData}
           element={
-            <Suspense
-            // fallback={
-            //   // <TailSpin />
-            // }
-            >
-              <BarGame />
+            <Suspense fallback={<Loader />}>
+              <AIErrorGame />
             </Suspense>
           }
-        /> */}
+        />
         <Route path="results" element={<ResultsPage title="Поиск главного бармена" />} />
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
