@@ -8,25 +8,23 @@ import type { JSX } from 'react/jsx-runtime';
 
 import { motion } from 'motion/react';
 
-import type {
-  AIErrorInterface,
-  AIErrorSlideProps,
-  AIImageInterface,
-} from '../../interfaces/aiErrorInterface';
+import type { AIErrorInterface, AIImageInterface } from '../../interfaces/aiErrorInterface';
 
 import './aiErrorGame.scss';
 
-export const AIErrorGameSlide = ({
-  cards,
-  onToggle,
-  onOpenFullscreen,
-  isActive,
-}: AIErrorSlideProps & {
+type AIErrorGameSlideProps = {
   cards: AIImageInterface[];
   onToggle: (card: AIImageInterface) => void;
   onOpenFullscreen: (card: AIImageInterface) => void;
   isActive: boolean;
-}): JSX.Element => {
+};
+
+const AIErrorGameSlide = ({
+  cards,
+  onToggle,
+  onOpenFullscreen,
+  isActive,
+}: AIErrorGameSlideProps): JSX.Element => {
   return (
     <div className="swiper-ai-slider">
       <MouseParallaxChild
@@ -35,20 +33,16 @@ export const AIErrorGameSlide = ({
         style={{ height: '100%' }}
         className="swiper-ai-cards"
       >
-        {cards.map((card: AIImageInterface, idx: number) => (
+        {cards.map((card, idx) => (
           <motion.div
             className="swiper-ai-card"
             key={card.id}
             initial={{ scale: 0, opacity: 0 }}
-            animate={
-              isActive
-                ? {
-                    scale: 1,
-                    opacity: 1,
-                    transition: { duration: 0.5, delay: idx * 0.15 },
-                  }
-                : { scale: 0, opacity: 0 }
-            }
+            animate={{
+              scale: isActive ? 1 : 0,
+              opacity: isActive ? 1 : 0,
+              transition: { duration: 0.5, delay: idx * 0.15 },
+            }}
           >
             <button
               className="swiper-ai-card__inner"
@@ -56,13 +50,7 @@ export const AIErrorGameSlide = ({
                 onToggle(card);
                 if (!card.clicked) onOpenFullscreen(card);
               }}
-            >
-              <img
-                className={`ai-card-img ${card.clicked ? 'show' : ''}`}
-                src={card.src}
-                alt={`AI Error card ${card.id}`}
-              />
-            </button>
+            />
           </motion.div>
         ))}
       </MouseParallaxChild>
@@ -71,22 +59,26 @@ export const AIErrorGameSlide = ({
 };
 
 const AIErrorGame = (): JSX.Element => {
-  const aiCard = useLoaderData() as AIErrorInterface[];
-  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const levels = useLoaderData() as AIErrorInterface[];
+  const [activeIndex, setActiveIndex] = useState(0);
   const [fullscreenImage, setFullscreenImage] = useState<AIImageInterface | null>(null);
 
-  const [allCards, setAllCards] = useState<AIImageInterface[][]>(() =>
-    aiCard.map((level) => level.answerImages.map((card) => ({ ...card, clicked: false }))),
+  const [allCards, setAllCards] = useState(() =>
+    levels.map((level) => level.answerImages.map((card) => ({ ...card, clicked: false }))),
   );
 
-  const handleToggle = (card: AIImageInterface) => {
+  const updateCardClicked = (cardId: string, clicked: boolean) => {
     setAllCards((prev) =>
       prev.map((levelCards, levelIdx) =>
         levelIdx === activeIndex
-          ? levelCards.map((c) => (c.id === card.id ? { ...c, clicked: !c.clicked } : c))
+          ? levelCards.map((c) => (c.id === cardId ? { ...c, clicked } : c))
           : levelCards,
       ),
     );
+  };
+
+  const handleToggle = (card: AIImageInterface) => {
+    updateCardClicked(card.id, !card.clicked);
   };
 
   const handleOpenFullscreen = (card: AIImageInterface) => {
@@ -94,15 +86,7 @@ const AIErrorGame = (): JSX.Element => {
   };
 
   const closeFullscreen = () => {
-    if (fullscreenImage) {
-      setAllCards((prev) =>
-        prev.map((levelCards, levelIdx) =>
-          levelIdx === activeIndex
-            ? levelCards.map((c) => (c.id === fullscreenImage.id ? { ...c, clicked: false } : c))
-            : levelCards,
-        ),
-      );
-    }
+    if (fullscreenImage) updateCardClicked(fullscreenImage.id, false);
     setFullscreenImage(null);
   };
 
@@ -118,7 +102,7 @@ const AIErrorGame = (): JSX.Element => {
         keyboard={{ enabled: true }}
         onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
       >
-        {aiCard.map((_level, index) => (
+        {levels.map((_level, index) => (
           <SwiperSlide key={index}>
             <MouseParallaxContainer globalFactorX={0.1} globalFactorY={0.1}>
               <AIErrorGameSlide
