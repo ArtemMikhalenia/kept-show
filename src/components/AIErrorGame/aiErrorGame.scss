@@ -6,6 +6,37 @@
   --hex: polygon(50% 10%, 100% 25%, 100% 75%, 50% 90%, 0% 75%, 0% 25%);
 }
 
+.background-images {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+
+  img {
+    position: absolute;
+    max-width: 200px;
+    width: 100%;
+  }
+
+  .ai-error-heart {
+    left: 5%;
+    bottom: 0;
+    transform: rotate(-25deg);
+  }
+
+  .ai-error-star {
+    top: 45%;
+    right: 0;
+  }
+
+  .ai-error-triangle {
+    left: 55%;
+    transform: rotate(-25deg);
+  }
+}
+
 .ai-error-game-container {
   position: relative;
   z-index: 2;

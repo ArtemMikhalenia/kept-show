@@ -6,9 +6,8 @@ export interface AIErrorInterface {
 export interface AIImageInterface {
   id: string;
   src: string;
-  clicked: boolean;
+  status?: 'hidden' | 'revealed';
 }
-
 export interface AIErrorSlideProps {
   cards: AIImageInterface[];
   onOpenFullscreen: (card: AIImageInterface) => void;

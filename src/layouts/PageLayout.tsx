@@ -3,7 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router';
 
 import { motion } from 'motion/react';
 
-import aiErrorGameBg from '../assets/images/ai-error-game/bg/bg.png';
+import aiErrorGameBg from '../assets/images/ai-error-game/bg/bg.webp';
 import aiErrorBg from '../assets/videos/ai-error-page/bg.mp4';
 import barGameBg from '../assets/videos/bar-page/bg.mp4';
 import birthdayBg from '../assets/videos/birthday-page/bg.mp4';
