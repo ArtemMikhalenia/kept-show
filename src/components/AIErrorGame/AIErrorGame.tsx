@@ -123,16 +123,6 @@ const AIErrorGame = (): JSX.Element => {
           aria-modal="true"
           aria-label="Fullscreen image"
         >
-          <button
-            className="fullscreen-close"
-            onClick={(e) => {
-              e.stopPropagation();
-              closeFullscreen();
-            }}
-            aria-label="Close"
-          >
-            ×
-          </button>
           <img
             src={fullscreenImage.src}
             alt={`AI Error ${fullscreenImage.id}`}
