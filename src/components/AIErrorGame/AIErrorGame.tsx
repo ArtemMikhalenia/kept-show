@@ -93,9 +93,10 @@ const AIErrorGame = (): JSX.Element => {
     <div className="ai-error-game-container">
       <div className="background-images">
         <motion.img
-          initial={{ x: '-200%' }}
+          initial={{ x: '-200%', rotate: '-20deg' }}
           animate={{
             x: 0,
+            rotate: '-20deg',
             transition: { duration: 1, delay: 2 },
           }}
           className="ai-error-heart"
@@ -113,9 +114,10 @@ const AIErrorGame = (): JSX.Element => {
           alt="ai-error-star"
         />
         <motion.img
-          initial={{ y: '-200%' }}
+          initial={{ y: '-200%', rotate: '-40deg' }}
           animate={{
             y: 0,
+            rotate: '-40deg',
             transition: { duration: 1, delay: 2 },
           }}
           className="ai-error-triangle"
