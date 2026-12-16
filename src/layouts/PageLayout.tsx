@@ -8,7 +8,7 @@ import aiErrorBg from '../assets/videos/ai-error-page/bg.mp4';
 import barGameBg from '../assets/videos/bar-page/bg.mp4';
 import birthdayBg from '../assets/videos/birthday-page/bg.mp4';
 import lunchBg from '../assets/videos/lunch-page/bg.mp4';
-import barResultsBg from '../assets/videos/results-page/bg.mp4';
+import resultsBg from '../assets/videos/results-page/bg.mp4';
 import './pageLayout.scss';
 
 type BackgroundMedia = { src: string; type: 'video' | 'image' };
@@ -17,11 +17,12 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   '': { src: barGameBg, type: 'image' },
   bar: { src: barGameBg, type: 'video' },
   'bar/game': { src: barGameBg, type: 'video' },
-  'bar/results': { src: barResultsBg, type: 'video' },
+  'bar/results': { src: resultsBg, type: 'video' },
   lunch: { src: lunchBg, type: 'video' },
   birthday: { src: birthdayBg, type: 'video' },
   'ai-error': { src: aiErrorBg, type: 'video' },
   'ai-error/game': { src: aiErrorGameBg, type: 'image' },
+  'ai-error/results': { src: resultsBg, type: 'video' },
 };
 
 type NextPageLink = { link: string };
@@ -29,6 +30,7 @@ type NextPageLink = { link: string };
 const NEXT_LINK: Record<string, NextPageLink> = {
   '': { link: '/' },
   'bar/game': { link: '/bar/results' },
+  'ai-error/game': { link: '/ai-error/results' },
 };
 
 const PageLayout = () => {

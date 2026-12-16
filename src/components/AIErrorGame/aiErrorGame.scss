@@ -57,8 +57,9 @@
 
           .swiper-ai-card__inner {
             clip-path: var(--hex);
+            min-width: 450px;
+            width: 100%;
             height: 100%;
-            padding: 200px 200px;
             background-image: url('../../assets/images/ai-error-game/error.gif');
             background-repeat: no-repeat;
             background-position: 60% 50%;
@@ -71,18 +72,18 @@
             &:hover {
               transform: scale(1.2);
             }
-          }
-        }
 
-        .ai-card-img {
-          display: none;
+            img {
+              width: 0;
+              height: 0;
+              transition: all 0.5s ease 0s;
 
-          &.show {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+              &.show {
+                object-fit: cover;
+                width: 100%;
+                height: 100%;
+              }
+            }
           }
         }
       }

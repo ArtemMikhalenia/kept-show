@@ -11,7 +11,6 @@ export interface AIImageInterface {
 
 export interface AIErrorSlideProps {
   cards: AIImageInterface[];
-  onToggle: (card: AIImageInterface) => void;
   onOpenFullscreen: (card: AIImageInterface) => void;
   isActive: boolean;
 }

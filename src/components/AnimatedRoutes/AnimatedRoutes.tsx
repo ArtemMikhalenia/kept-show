@@ -61,7 +61,7 @@ const router = createBrowserRouter(
             </Suspense>
           }
         />
-        <Route path="results" element={<ResultsPage title="Поиск главного бармена" />} />
+        <Route path="results" element={<ResultsPage title="Поиск самого внимательного" />} />
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
         <Route index element={<LunchPage />} />

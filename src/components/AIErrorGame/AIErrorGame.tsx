@@ -14,14 +14,12 @@ import './aiErrorGame.scss';
 
 type AIErrorGameSlideProps = {
   cards: AIImageInterface[];
-  onToggle: (card: AIImageInterface) => void;
   onOpenFullscreen: (card: AIImageInterface) => void;
   isActive: boolean;
 };
 
 const AIErrorGameSlide = ({
   cards,
-  onToggle,
   onOpenFullscreen,
   isActive,
 }: AIErrorGameSlideProps): JSX.Element => {
@@ -44,13 +42,13 @@ const AIErrorGameSlide = ({
               transition: { duration: 0.5, delay: idx * 0.15 },
             }}
           >
-            <button
-              className="swiper-ai-card__inner"
-              onClick={() => {
-                onToggle(card);
-                if (!card.clicked) onOpenFullscreen(card);
-              }}
-            />
+            <button className="swiper-ai-card__inner" onClick={() => onOpenFullscreen(card)}>
+              <img
+                className={`ai-card-img ${card.clicked ? 'show' : ''}`}
+                src={card.src}
+                alt="swiper-ai-card-img"
+              />
+            </button>
           </motion.div>
         ))}
       </MouseParallaxChild>
@@ -77,21 +75,18 @@ const AIErrorGame = (): JSX.Element => {
     );
   };
 
-  const handleToggle = (card: AIImageInterface) => {
-    updateCardClicked(card.id, !card.clicked);
-  };
-
   const handleOpenFullscreen = (card: AIImageInterface) => {
     if (!card.clicked) setFullscreenImage(card);
   };
 
   const closeFullscreen = () => {
-    if (fullscreenImage) updateCardClicked(fullscreenImage.id, false);
+    if (fullscreenImage) updateCardClicked(fullscreenImage.id, true);
     setFullscreenImage(null);
   };
 
   return (
     <div className="ai-error-game-container">
+      <div className="background-images"></div>
       <Swiper
         className="swiper-ai-error"
         effect="flip"
@@ -107,7 +102,6 @@ const AIErrorGame = (): JSX.Element => {
             <MouseParallaxContainer globalFactorX={0.1} globalFactorY={0.1}>
               <AIErrorGameSlide
                 cards={allCards[index] ?? []}
-                onToggle={handleToggle}
                 onOpenFullscreen={handleOpenFullscreen}
                 isActive={index === activeIndex}
               />
