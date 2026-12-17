@@ -23,7 +23,7 @@ const LOCATIONS = [
   { id: '7', label: 'Мем по фону' }, //обновить
   { id: 'ai-error', label: 'AI ERROR DETECTOR' },
   { id: 'bar', label: 'Новогодний бар' },
-  { id: '9', label: 'Price check' }, //обновить
+  { id: 'price-check', label: 'PRICE CHECK' },
   { id: '10', label: 'Новогодний релакс' }, //обновить
   { id: 'teleport', label: 'В лабораторию' },
   { id: '/', label: 'В город' },

@@ -8,6 +8,7 @@ import aiErrorBg from '../assets/videos/ai-error-page/bg.mp4';
 import barGameBg from '../assets/videos/bar-page/bg.mp4';
 import birthdayBg from '../assets/videos/birthday-page/bg.mp4';
 import lunchBg from '../assets/videos/lunch-page/bg.mp4';
+import priceCheckBg from '../assets/videos/price-check-page/bg.mp4';
 import resultsBg from '../assets/videos/results-page/bg.mp4';
 import './pageLayout.scss';
 
@@ -23,6 +24,7 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   'ai-error': { src: aiErrorBg, type: 'video' },
   'ai-error/game': { src: aiErrorGameBg, type: 'image' },
   'ai-error/results': { src: resultsBg, type: 'video' },
+  'price-check': { src: priceCheckBg, type: 'video' },
 };
 
 type NextPageLink = { link: string };

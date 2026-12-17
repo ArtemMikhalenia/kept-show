@@ -17,6 +17,7 @@ import AIErrorPage from '../../pages/AIErrorPage/AIErrorPage.tsx';
 import BarPage from '../../pages/BarPage/BarPage';
 import BirthdayPage from '../../pages/BirthdayPage/BirthdayPage.tsx';
 import LunchPage from '../../pages/LunchPage/LunchPage.tsx';
+import PriceCheckPage from '../../pages/PriceCheckPage/PriceCheckPage.tsx';
 import ResultsPage from '../../pages/ResultsPage/ResultsPage.tsx';
 import StartPage from '../../pages/StartPage/StartPage';
 import TeleportPage from '../../pages/TeleportPage/TeleportPage';
@@ -62,6 +63,19 @@ const router = createBrowserRouter(
           }
         />
         <Route path="results" element={<ResultsPage title="Поиск самого внимательного" />} />
+      </Route>
+      <Route path="/price-check" element={<PageLayout />}>
+        <Route index element={<PriceCheckPage />} />
+        {/* <Route
+          path="game"
+          loader={() => aiErrorData}
+          element={
+            <Suspense fallback={<Loader />}>
+              <AIErrorGame />
+            </Suspense>
+          }
+        />
+        <Route path="results" element={<ResultsPage title="Поиск самого внимательного" />} /> */}
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
         <Route index element={<LunchPage />} />
