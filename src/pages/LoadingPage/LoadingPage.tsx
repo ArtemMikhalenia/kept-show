@@ -33,6 +33,9 @@ const Loading = ({ location, progress, isLoading, successRef }: LoadingProps): J
     case 'ai-error':
       location = 'AI-ERROR';
       break;
+    case 'price-check':
+      location = 'PRICE-CHECK';
+      break;
     case '/':
       location = 'ГОРОД';
       break;

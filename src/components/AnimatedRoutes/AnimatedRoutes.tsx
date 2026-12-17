@@ -24,6 +24,7 @@ import TeleportPage from '../../pages/TeleportPage/TeleportPage';
 import AIErrorGame from '../AIErrorGame/AIErrorGame.tsx';
 import BarGame from '../BarGame/BarGame';
 import Loader from '../Loader/Loader.tsx';
+import PriceCheckGame from '../PriceCheckGame/PriceCheckGame.tsx';
 
 const AnimatedOutlet = (): JSX.Element => {
   return (
@@ -66,16 +67,16 @@ const router = createBrowserRouter(
       </Route>
       <Route path="/price-check" element={<PageLayout />}>
         <Route index element={<PriceCheckPage />} />
-        {/* <Route
+        <Route
           path="game"
           loader={() => aiErrorData}
           element={
             <Suspense fallback={<Loader />}>
-              <AIErrorGame />
+              <PriceCheckGame />
             </Suspense>
           }
         />
-        <Route path="results" element={<ResultsPage title="Поиск самого внимательного" />} /> */}
+        <Route path="results" element={<ResultsPage title="Поиск самого внимательного" />} />
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
         <Route index element={<LunchPage />} />

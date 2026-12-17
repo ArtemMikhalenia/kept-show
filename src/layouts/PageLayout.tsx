@@ -4,6 +4,7 @@ import { Link, Outlet, useLocation } from 'react-router';
 import { motion } from 'motion/react';
 
 import aiErrorGameBg from '../assets/images/ai-error-game/bg/bg.webp';
+import priceCheckGameBg from '../assets/images/price-check-game/bg/bg.png';
 import aiErrorBg from '../assets/videos/ai-error-page/bg.mp4';
 import barGameBg from '../assets/videos/bar-page/bg.mp4';
 import birthdayBg from '../assets/videos/birthday-page/bg.mp4';
@@ -25,6 +26,8 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   'ai-error/game': { src: aiErrorGameBg, type: 'image' },
   'ai-error/results': { src: resultsBg, type: 'video' },
   'price-check': { src: priceCheckBg, type: 'video' },
+  'price-check/game': { src: priceCheckGameBg, type: 'image' },
+  'price-check/results': { src: resultsBg, type: 'video' },
 };
 
 type NextPageLink = { link: string };
@@ -33,6 +36,7 @@ const NEXT_LINK: Record<string, NextPageLink> = {
   '': { link: '/' },
   'bar/game': { link: '/bar/results' },
   'ai-error/game': { link: '/ai-error/results' },
+  'rice-check/game': { link: '/ai-error/results' },
 };
 
 const PageLayout = () => {
