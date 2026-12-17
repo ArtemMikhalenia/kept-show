@@ -11,6 +11,7 @@ import { AnimatePresence } from 'motion/react';
 
 import { aiErrorData } from '../../data/aiErrorData.tsx';
 import { barData } from '../../data/barData.tsx';
+import { priceCheckData } from '../../data/priceCheckData.tsx';
 
 import PageLayout from '../../layouts/PageLayout';
 import AIErrorPage from '../../pages/AIErrorPage/AIErrorPage.tsx';
@@ -69,7 +70,7 @@ const router = createBrowserRouter(
         <Route index element={<PriceCheckPage />} />
         <Route
           path="game"
-          loader={() => aiErrorData}
+          loader={() => priceCheckData}
           element={
             <Suspense fallback={<Loader />}>
               <PriceCheckGame />
