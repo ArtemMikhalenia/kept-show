@@ -1,4 +1,3 @@
-// import type { AIErrorInterface, AIImageInterface } from '../../interfaces/aiErrorInterface';
 import { Keyboard } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -14,6 +13,10 @@ import type {
   PriceImageInterface,
 } from '../../interfaces/priceCheckInterface';
 
+import cube1 from '../../assets/images/price-check-game/bg/cube-1.png';
+import cube2 from '../../assets/images/price-check-game/bg/cube-2.png';
+import element from '../../assets/images/price-check-game/bg/element.png';
+import star from '../../assets/images/price-check-game/bg/star.png';
 import './priceCheckGame.scss';
 
 type PriceCheckGameSlideProps = {
@@ -32,8 +35,8 @@ const PriceCheckGameSlide = ({
   return (
     <div className="swiper-price-slider">
       <MouseParallaxChild
-        // factorX={0.2}
-        // factorY={0.2}
+        factorX={0.2}
+        factorY={0.2}
         style={{ height: '100%' }}
         className={`swiper-price-cards ${grid.grid}`}
       >
@@ -93,7 +96,81 @@ const PriceCheckGame = (): JSX.Element => {
   };
 
   return (
-    <div className="price-check-game-container">
+    <MouseParallaxContainer
+      className="price-check-game-container"
+      globalFactorX={0.1}
+      globalFactorY={0.1}
+      containerStyle={{ width: '100%', height: '100%' }}
+    >
+      <div className="background-images">
+        <MouseParallaxChild
+          factorX={0.4}
+          factorY={0.4}
+          style={{ position: 'absolute', width: '100%', height: '100%' }}
+        >
+          <motion.img
+            initial={{ x: '-200%', rotate: '-180deg' }}
+            animate={{
+              x: 0,
+              rotate: '20deg',
+              transition: { duration: 1, delay: 2 },
+            }}
+            className="price-check-cube-1"
+            src={cube1}
+            alt="price-check-cube-1"
+          />
+        </MouseParallaxChild>
+        <MouseParallaxChild
+          factorX={0.2}
+          factorY={0.2}
+          style={{ position: 'absolute', width: '100%', height: '100%' }}
+        >
+          <motion.img
+            initial={{ x: '200%', rotate: '180deg' }}
+            animate={{
+              x: 0,
+              rotate: '-20deg',
+              transition: { duration: 1, delay: 2 },
+            }}
+            className="price-check-cube-2"
+            src={cube2}
+            alt="price-check-cube-2"
+          />
+        </MouseParallaxChild>
+        <MouseParallaxChild
+          factorX={0.5}
+          factorY={0.5}
+          style={{ position: 'absolute', width: '100%', height: '100%' }}
+        >
+          <motion.img
+            initial={{ y: '-200%' }}
+            animate={{
+              y: 0,
+              transition: { duration: 1, delay: 2 },
+            }}
+            className="price-check-element"
+            src={element}
+            alt="price-check-element"
+          />
+        </MouseParallaxChild>
+        <MouseParallaxChild
+          factorX={0.1}
+          factorY={0.1}
+          style={{ position: 'absolute', width: '100%', height: '100%' }}
+        >
+          <motion.img
+            initial={{ y: '200%', rotate: '180deg' }}
+            animate={{
+              y: 0,
+              rotate: '-20deg',
+              transition: { duration: 1, delay: 2 },
+            }}
+            className="price-check-star"
+            src={star}
+            alt="price-check-star"
+          />
+        </MouseParallaxChild>
+      </div>
       <Swiper
         className="swiper-price-check"
         grabCursor
@@ -105,14 +182,12 @@ const PriceCheckGame = (): JSX.Element => {
       >
         {levels.map((_level, index) => (
           <SwiperSlide key={index}>
-            {/* <MouseParallaxContainer globalFactorX={0.1} globalFactorY={0.1}> */}
             <PriceCheckGameSlide
               cards={allCards[index] ?? []}
               grid={levels[index] ?? []}
               onOpenFullscreen={handleOpenFullscreen}
               isActive={index === activeIndex}
             />
-            {/* </MouseParallaxContainer> */}
           </SwiperSlide>
         ))}
       </Swiper>
@@ -132,7 +207,7 @@ const PriceCheckGame = (): JSX.Element => {
           />
         </div>
       )}
-    </div>
+    </MouseParallaxContainer>
   );
 };
 
