@@ -7,7 +7,7 @@ import { motion } from 'motion/react';
 
 import FlashAnim from '../../components/FlashAnim/FlashAnim';
 
-import cardImg from '../../assets/images/backgrounds/price-check-page/price-check-card.png';
+import cardImg from '../../assets/images/backgrounds/price-check-page/price-check-card.webp';
 import './priceCheckPage.scss';
 
 const btnVariants = {

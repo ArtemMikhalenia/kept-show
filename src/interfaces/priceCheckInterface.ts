@@ -10,6 +10,7 @@ export interface PriceImageInterface {
   cardGrid: string;
   clicked: boolean;
   hiddenSrc: string;
+  hidden: boolean;
   status?: 'hidden' | 'revealed';
 }
 export interface PriceCheckSlideProps {

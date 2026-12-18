@@ -1,7 +1,7 @@
 import { Keyboard } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { useState } from 'react';
+import { type MouseEvent, useState } from 'react';
 import { MouseParallaxChild, MouseParallaxContainer } from 'react-parallax-mouse';
 import { useLoaderData } from 'react-router';
 import type { JSX } from 'react/jsx-runtime';
@@ -13,10 +13,10 @@ import type {
   PriceImageInterface,
 } from '../../interfaces/priceCheckInterface';
 
-import cube1 from '../../assets/images/price-check-game/bg/cube-1.png';
-import cube2 from '../../assets/images/price-check-game/bg/cube-2.png';
-import element from '../../assets/images/price-check-game/bg/element.png';
-import star from '../../assets/images/price-check-game/bg/star.png';
+import cube1 from '../../assets/images/price-check-game/bg/cube-1.webp';
+import cube2 from '../../assets/images/price-check-game/bg/cube-2.webp';
+import element from '../../assets/images/price-check-game/bg/element.webp';
+import star from '../../assets/images/price-check-game/bg/star.webp';
 import './priceCheckGame.scss';
 
 type PriceCheckGameSlideProps = {
@@ -40,27 +40,30 @@ const PriceCheckGameSlide = ({
         style={{ height: '100%' }}
         className={`swiper-price-cards ${grid.grid}`}
       >
-        {cards.map((card, idx) => (
-          <motion.div
-            className={`swiper-price-card ${card.cardGrid}`}
-            key={card.id}
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{
-              scale: isActive ? 1 : 0,
-              opacity: isActive ? 1 : 0,
-              transition: { duration: 0.5, delay: idx * 0.15 },
-            }}
-          >
-            <button className="swiper-price-card__inner" onClick={() => onOpenFullscreen(card)}>
-              <img
-                className={`price-card-img ${card.status === 'revealed' ? 'show' : ''}`}
-                src={card.src}
-                alt={`price ${card.id}`}
-              />
-              <img src={card.src} alt="" />
-            </button>
-          </motion.div>
-        ))}
+        {cards.map((card, idx) => {
+          const isRevealed = card.status === 'revealed';
+          const cardSrc = isRevealed ? (card.hiddenSrc ?? card.src) : card.src;
+          return (
+            <motion.div
+              className={`swiper-price-card ${card.cardGrid}`}
+              key={card.id}
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{
+                scale: isActive ? 1 : 0,
+                opacity: isActive ? 1 : 0,
+                transition: { duration: 0.5, delay: idx * 0.15 },
+              }}
+            >
+              <button className="swiper-price-card__inner" onClick={() => onOpenFullscreen(card)}>
+                <img
+                  className={`price-card-img ${isRevealed ? 'show' : ''}`}
+                  src={cardSrc}
+                  alt={`price ${card.id}`}
+                />
+              </button>
+            </motion.div>
+          );
+        })}
       </MouseParallaxChild>
     </div>
   );
@@ -71,6 +74,7 @@ const PriceCheckGame = (): JSX.Element => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const [fullscreenImage, setFullscreenImage] = useState<PriceImageInterface | null>(null);
+  const [showHidden, setShowHidden] = useState(false);
 
   const [allCards, setAllCards] = useState<PriceImageInterface[][]>(() =>
     levels.map((level) => level.images.map((card) => ({ ...card, status: 'hidden' as const }))),
@@ -87,13 +91,26 @@ const PriceCheckGame = (): JSX.Element => {
   };
 
   const handleOpenFullscreen = (card: PriceImageInterface) => {
+    setShowHidden(card.status === 'revealed');
     setFullscreenImage(card);
   };
 
   const closeFullscreen = () => {
-    if (fullscreenImage) revealCard(fullscreenImage.id);
+    if (fullscreenImage && showHidden) revealCard(fullscreenImage.id);
     setFullscreenImage(null);
+    setShowHidden(false);
   };
+
+  const handleFullscreenImageClick = (e: MouseEvent<HTMLImageElement>) => {
+    e.stopPropagation();
+    setShowHidden((prev) => !prev);
+  };
+
+  const fullscreenSrc = fullscreenImage
+    ? showHidden
+      ? fullscreenImage.hiddenSrc
+      : fullscreenImage.src
+    : '';
 
   return (
     <MouseParallaxContainer
@@ -200,10 +217,10 @@ const PriceCheckGame = (): JSX.Element => {
           aria-label="Fullscreen image"
         >
           <img
-            src={fullscreenImage.src}
-            alt={`Price ${fullscreenImage.id}`}
+            src={fullscreenSrc}
+            alt={`price-${fullscreenImage.id}`}
             className="fullscreen-image"
-            onClick={(e) => e.stopPropagation()}
+            onClick={handleFullscreenImageClick}
           />
         </div>
       )}
