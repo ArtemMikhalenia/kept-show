@@ -15,7 +15,7 @@ type TeleportModalProps = {
 const LOCATIONS = [
   { id: '1', label: 'Новогодний гороскоп' }, //обновить
   { id: '2', label: 'Netflix' }, //обновить
-  { id: '3', label: 'Звезды в эфире' }, //обновить
+  { id: '3', label: 'Звезды сияют' }, //обновить
   { id: 'shlakoblock', label: 'Шлакоблокунь' },
   { id: 'lunch', label: 'Обед+Конкурс мемов' },
   { id: '5', label: 'Угадай мелодию' }, //обновить

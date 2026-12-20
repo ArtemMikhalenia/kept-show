@@ -6,20 +6,15 @@
   width: 100dvw;
   height: 100dvh;
 
+  display: flex;
+  justify-content: center;
+  align-items: end;
+
   .shlakoblock-game-btn-wrap {
-    position: absolute;
-    top: 0;
-    right: 0;
-    z-index: 20;
-    width: 100%;
-    height: 100%;
+    padding-bottom: 20px;
 
     .shlakoblock-game-btn {
-      position: absolute;
-      top: 0;
-      right: 0;
-      display: inline-block;
-
+      text-decoration: none;
       display: flex;
       justify-content: end;
       border: none;
@@ -28,16 +23,89 @@
       cursor: pointer;
 
       &:hover {
-        transform: scale(1.05) translateY(-30px);
+        transform: scale(1.1);
       }
 
-      video {
-        object-fit: cover;
-        position: fixed;
-        top: 0;
-        right: 0;
-        z-index: 40;
-        height: 100dvh;
+      .shlakoblock-game-btn-title {
+        box-shadow:
+          inset 0 0 18px $color-green-transparent,
+          0 8px 24px $color-transparent-dark,
+          0 0 40px $color-green-transparent-1;
+        position: relative;
+        padding: 16px 22px;
+        display: inline-flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+        border: 3px solid $color-green-transparent;
+        border-radius: 10px;
+
+        &::before {
+          content: '';
+          inset: -20px;
+          pointer-events: none;
+          filter: blur(8px);
+          position: absolute;
+          z-index: -1;
+          background: radial-gradient(
+            ellipse at center,
+            $color-green-transparent-2 0%,
+            transparent 70%
+          );
+        }
+
+        .neon-sign__sub {
+          text-transform: none;
+          text-shadow:
+            0 0 4px $color-green-light,
+            0 0 10px $color-green,
+            0 0 18px $color-green-transparent-2;
+          font-family: 'Oswald', sans-serif;
+          font-size: clamp(25px, 4vw, 30px);
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          color: $color-green-light-1;
+          opacity: 0.9;
+        }
+
+        .neon-sign__main {
+          text-transform: uppercase;
+          text-shadow:
+            0 0 2px $color-white,
+            0 0 6px $color-green-1,
+            0 0 14px $color-green,
+            0 0 28px $color-green,
+            0 0 50px $color-green-transparent-2;
+          font-family: 'Bebas Neue', 'Impact', sans-serif;
+          font-size: clamp(28px, 4.5vw, 64px);
+          letter-spacing: 0.04em;
+          line-height: 0.95;
+          color: $color-white;
+          animation: neonFlicker 4.5s infinite alternate;
+        }
+
+        @keyframes neonFlicker {
+          0%,
+          18%,
+          22%,
+          25%,
+          53%,
+          57%,
+          100% {
+            filter: brightness(1);
+            opacity: 1;
+          }
+          20%,
+          24%,
+          55% {
+            filter: brightness(0.85);
+            opacity: 0.85;
+          }
+          21% {
+            filter: brightness(0.7);
+            opacity: 0.65;
+          }
+        }
       }
     }
   }

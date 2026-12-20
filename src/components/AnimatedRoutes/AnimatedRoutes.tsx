@@ -12,6 +12,7 @@ import { AnimatePresence } from 'motion/react';
 import { aiErrorData } from '../../data/aiErrorData.tsx';
 import { barData } from '../../data/barData.tsx';
 import { priceCheckData } from '../../data/priceCheckData.tsx';
+import { shlakoblockData } from '../../data/shlakoblockData.tsx';
 
 import PageLayout from '../../layouts/PageLayout';
 import AIErrorPage from '../../pages/AIErrorPage/AIErrorPage.tsx';
@@ -27,6 +28,7 @@ import AIErrorGame from '../AIErrorGame/AIErrorGame.tsx';
 import BarGame from '../BarGame/BarGame';
 import Loader from '../Loader/Loader.tsx';
 import PriceCheckGame from '../PriceCheckGame/PriceCheckGame.tsx';
+import ShlakoblockGame from '../ShlakoblockGame/ShlakoblockGame.tsx';
 
 const AnimatedOutlet = (): JSX.Element => {
   return (
@@ -84,10 +86,10 @@ const router = createBrowserRouter(
         <Route index element={<ShlakoblockPage />} />
         <Route
           path="game"
-          // loader={() => priceCheckData}
-          element={<Suspense fallback={<Loader />}>{/* <PriceCheckGame /> */}</Suspense>}
+          loader={() => shlakoblockData}
+          element={<Suspense fallback={<Loader />}>{<ShlakoblockGame />}</Suspense>}
         />
-        <Route path="results" element={<ResultsPage title="Поиск финансового эксперта" />} />
+        <Route path="results" element={<ResultsPage title="Поиск лучшего смотрителя" />} />
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
         <Route index element={<LunchPage />} />

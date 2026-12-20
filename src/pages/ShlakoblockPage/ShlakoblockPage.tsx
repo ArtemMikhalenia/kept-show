@@ -5,7 +5,6 @@ import { motion } from 'motion/react';
 
 import FlashAnim from '../../components/FlashAnim/FlashAnim';
 
-import tpImg from '../../assets/videos/shlakoblock-page/bg-btn.webm';
 import './shlakoblockPage.scss';
 
 const ShlakoblockPage = (): JSX.Element => {
@@ -13,9 +12,20 @@ const ShlakoblockPage = (): JSX.Element => {
     <div className="shlakoblock-page">
       <FlashAnim />
       <div className="shlakoblock-page-content">
-        <motion.div className="shlakoblock-game-btn-wrap">
+        <motion.div
+          className="shlakoblock-game-btn-wrap"
+          initial={{ scale: 0 }}
+          animate={{
+            scale: 1,
+            transition: { duration: 2, delay: 2 },
+          }}
+          whileTap={{ scale: 0.9 }}
+        >
           <Link to={'/shlakoblock/game'} className="shlakoblock-game-btn">
-            <video src={tpImg} autoPlay loop muted playsInline preload="auto" />
+            <span className="shlakoblock-game-btn-title">
+              <span className="neon-sign__sub">Запустить Эксперимент 13</span>
+              <span className="neon-sign__main">ШЛАКОБЛОКУНЬ</span>
+            </span>
           </Link>
         </motion.div>
       </div>

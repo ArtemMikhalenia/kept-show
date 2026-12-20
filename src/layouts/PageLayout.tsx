@@ -11,7 +11,6 @@ import birthdayBg from '../assets/videos/birthday-page/bg.mp4';
 import lunchBg from '../assets/videos/lunch-page/bg.mp4';
 import priceCheckBg from '../assets/videos/price-check-page/bg.mp4';
 import resultsBg from '../assets/videos/results-page/bg.mp4';
-import shlakoblockGameBg from '../assets/videos/shlakoblock-page/bg-game.mp4';
 import shlakoblockBg from '../assets/videos/shlakoblock-page/bg.mp4';
 import './pageLayout.scss';
 
@@ -31,7 +30,7 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   'price-check/game': { src: priceCheckGameBg, type: 'image' },
   'price-check/results': { src: resultsBg, type: 'video' },
   shlakoblock: { src: shlakoblockBg, type: 'video' },
-  'shlakoblock/game': { src: shlakoblockGameBg, type: 'video' },
+  'shlakoblock/game': { src: shlakoblockBg, type: 'video' },
   'shlakoblock/results': { src: resultsBg, type: 'video' },
 };
 
