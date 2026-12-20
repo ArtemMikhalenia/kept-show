@@ -107,7 +107,8 @@
   .layout-layers-background {
     transform: translateZ(-55px) scale(1.05);
 
-    video {
+    video,
+    img {
       object-fit: cover;
       pointer-events: none;
       width: 100%;

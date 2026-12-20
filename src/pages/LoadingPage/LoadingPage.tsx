@@ -9,6 +9,16 @@ const SPINNER = ['/', '-', '\\', '|'] as const;
 
 const rand = (min: number, max: number): number => Math.floor(Math.random() * max) + min;
 
+const LOCATIONS = [
+  { id: 'bar', label: 'НОВОГОДНИЙ БАР' },
+  { id: 'teleport', label: 'ЛАБОРАТОРИЯ' },
+  { id: 'lunch', label: 'ОБЕД+КОНКУРС МЕМОВ' },
+  { id: 'birthday', label: 'ДЕНЬ РОЖДЕНИЯ' },
+  { id: 'ai-error', label: 'AI-ERROR-DETECTOR' },
+  { id: 'price-check', label: 'PRICE-CHECK' },
+  { id: 'shlakoblock', label: 'ШЛАКОБЛОКУНЬ' },
+  { id: '/', label: 'ГОРОД' },
+] as const;
 interface LoadingProps {
   location: string;
   progress: number;
@@ -17,38 +27,20 @@ interface LoadingProps {
 }
 
 const Loading = ({ location, progress, isLoading, successRef }: LoadingProps): JSX.Element => {
-  switch (location) {
-    case 'bar':
-      location = 'НОВОГОДНИЙ БАР';
-      break;
-    case 'teleport':
-      location = 'ЛАБОРАТОРИЯ';
-      break;
-    case 'lunch':
-      location = 'ОБЕД+КОНКУРС МЕМОВ';
-      break;
-    case 'birthday':
-      location = 'ДЕНЬ РОЖДЕНИЯ';
-      break;
-    case 'ai-error':
-      location = 'AI-ERROR';
-      break;
-    case 'price-check':
-      location = 'PRICE-CHECK';
-      break;
-    case '/':
-      location = 'ГОРОД';
-      break;
-    default:
-      break;
-  }
-
   return (
     <div className="loading">
       <div className={isLoading ? 'loading_rebooting' : 'loading_rebooting hidden'}>
         <p>&lt; АКТИВАЦИЯ ТЕЛЕПОРТА &gt;</p>
         <p className="text--sm">ADC VERSION 3.0 TELEPORT</p>
-        <p className="text--sm">ПУНКТ НАЗНАЧЕНИЯ: {location}</p>
+        {LOCATIONS.map((el) =>
+          location === el.id ? (
+            <p key={el.id} className="text--sm">
+              ПУНКТ НАЗНАЧЕНИЯ: {el.label}
+            </p>
+          ) : (
+            ''
+          ),
+        )}
         <p className="text--sm">
           ПРОЦЕСС: <span className="process-amount">{Math.floor((progress / MAX) * 100)}</span>%
         </p>

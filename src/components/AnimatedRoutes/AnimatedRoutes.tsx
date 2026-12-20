@@ -20,6 +20,7 @@ import BirthdayPage from '../../pages/BirthdayPage/BirthdayPage.tsx';
 import LunchPage from '../../pages/LunchPage/LunchPage.tsx';
 import PriceCheckPage from '../../pages/PriceCheckPage/PriceCheckPage.tsx';
 import ResultsPage from '../../pages/ResultsPage/ResultsPage.tsx';
+import ShlakoblockPage from '../../pages/ShlakoblockPage/ShlakoblockPage.tsx';
 import StartPage from '../../pages/StartPage/StartPage';
 import TeleportPage from '../../pages/TeleportPage/TeleportPage';
 import AIErrorGame from '../AIErrorGame/AIErrorGame.tsx';
@@ -76,6 +77,15 @@ const router = createBrowserRouter(
               <PriceCheckGame />
             </Suspense>
           }
+        />
+        <Route path="results" element={<ResultsPage title="Поиск финансового эксперта" />} />
+      </Route>
+      <Route path="/shlakoblock" element={<PageLayout />}>
+        <Route index element={<ShlakoblockPage />} />
+        <Route
+          path="game"
+          // loader={() => priceCheckData}
+          element={<Suspense fallback={<Loader />}>{/* <PriceCheckGame /> */}</Suspense>}
         />
         <Route path="results" element={<ResultsPage title="Поиск финансового эксперта" />} />
       </Route>
