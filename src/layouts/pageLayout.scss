@@ -1,6 +1,7 @@
 @use '../variables' as *;
 
 .page-layout {
+  overflow: hidden;
   position: relative;
   width: 100dvw;
   height: 100dvh;

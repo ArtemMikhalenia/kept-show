@@ -81,6 +81,7 @@
           clip-path: var(--hex);
           aspect-ratio: 1 / 1;
           position: relative;
+          max-height: 470px;
           padding: 10px;
           background: linear-gradient(135deg, $color-violet, $color-burgundy-2, $color-yellow);
 
@@ -102,7 +103,7 @@
               transform: scale(1.2);
             }
 
-            img {
+            .ai-card-img {
               width: 0;
               height: 0;
               transition: all 0.5s ease 0s;
