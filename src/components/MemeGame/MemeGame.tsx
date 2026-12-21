@@ -51,7 +51,6 @@ const MemeGame = (): JSX.Element => {
         cubeEffect={{ shadow: true, slideShadows: true, shadowOffset: 20, shadowScale: 0.94 }}
         grabCursor
         modules={[EffectCube, Keyboard]}
-        centeredSlides
         keyboard={{ enabled: true }}
         onSlideChange={(swiper) => {
           setActiveIndex(swiper.activeIndex);

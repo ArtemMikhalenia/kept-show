@@ -101,7 +101,7 @@ const router = createBrowserRouter(
           loader={() => memeData}
           element={<Suspense fallback={<Loader />}>{<MemeGame />}</Suspense>}
         />
-        <Route path="results" element={<ResultsPage title="Поиск лучшего смотрителя" />} />
+        <Route path="results" element={<ResultsPage title="Поиск эксперта по мемам" />} />
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
         <Route index element={<LunchPage />} />
