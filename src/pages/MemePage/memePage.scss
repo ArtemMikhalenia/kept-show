@@ -1,0 +1,69 @@
+@use '../../_variables' as *;
+
+.meme-page-content {
+  padding-top: 8%;
+  position: relative;
+  z-index: 10;
+  width: 100dvw;
+  height: 100dvh;
+
+  display: flex;
+  justify-content: center;
+  align-items: start;
+
+  .meme-game-btn-wrap {
+    filter: blur(0.5px);
+    box-shadow: 0 0 30px 30px $color-box-shadow;
+    padding: 50px;
+    border-radius: 50%;
+    background: $color-box-shadow;
+    backdrop-filter: blur(4px);
+
+    .meme-game-btn {
+      text-decoration: none;
+      display: flex;
+      border: none;
+
+      transition: all 0.5s ease 0s;
+      cursor: pointer;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+
+      .meme-game-btn-title {
+        font-family: 'Blender Pro Book';
+        line-height: 0.7;
+        text-align: center;
+
+        .neon-sign__sub {
+          -webkit-text-stroke: 1px $color-white;
+          font-size: clamp(55px, 10vw, 110px);
+          background: linear-gradient(180deg, $color-white 60%, $color-border 40%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          filter: drop-shadow(0 0 4px $color-burgundy-1) drop-shadow(0 0 22px $color-border);
+          color: transparent;
+        }
+
+        .neon-sign__main {
+          display: block;
+          font-size: clamp(55px, 10vw, 130px);
+          font-weight: 900;
+          background: linear-gradient(
+            90deg,
+            $color-burgundy-2 10%,
+            $color-burgundy-1 55%,
+            $color-border 60%
+          );
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          filter: drop-shadow(0 0 4px $color-burgundy-1) drop-shadow(0 0 22px $color-border);
+          color: transparent;
+        }
+      }
+    }
+  }
+}

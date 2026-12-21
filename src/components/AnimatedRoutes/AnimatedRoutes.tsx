@@ -11,6 +11,7 @@ import { AnimatePresence } from 'motion/react';
 
 import { aiErrorData } from '../../data/aiErrorData.tsx';
 import { barData } from '../../data/barData.tsx';
+import { memeData } from '../../data/memeData.tsx';
 import { priceCheckData } from '../../data/priceCheckData.tsx';
 import { shlakoblockData } from '../../data/shlakoblockData.tsx';
 
@@ -19,6 +20,7 @@ import AIErrorPage from '../../pages/AIErrorPage/AIErrorPage.tsx';
 import BarPage from '../../pages/BarPage/BarPage';
 import BirthdayPage from '../../pages/BirthdayPage/BirthdayPage.tsx';
 import LunchPage from '../../pages/LunchPage/LunchPage.tsx';
+import MemePage from '../../pages/MemePage/MemePage.tsx';
 import PriceCheckPage from '../../pages/PriceCheckPage/PriceCheckPage.tsx';
 import ResultsPage from '../../pages/ResultsPage/ResultsPage.tsx';
 import ShlakoblockPage from '../../pages/ShlakoblockPage/ShlakoblockPage.tsx';
@@ -27,6 +29,7 @@ import TeleportPage from '../../pages/TeleportPage/TeleportPage';
 import AIErrorGame from '../AIErrorGame/AIErrorGame.tsx';
 import BarGame from '../BarGame/BarGame';
 import Loader from '../Loader/Loader.tsx';
+import MemeGame from '../MemeGame/MemeGame.tsx';
 import PriceCheckGame from '../PriceCheckGame/PriceCheckGame.tsx';
 import ShlakoblockGame from '../ShlakoblockGame/ShlakoblockGame.tsx';
 
@@ -88,6 +91,15 @@ const router = createBrowserRouter(
           path="game"
           loader={() => shlakoblockData}
           element={<Suspense fallback={<Loader />}>{<ShlakoblockGame />}</Suspense>}
+        />
+        <Route path="results" element={<ResultsPage title="Поиск лучшего смотрителя" />} />
+      </Route>
+      <Route path="/meme" element={<PageLayout />}>
+        <Route index element={<MemePage />} />
+        <Route
+          path="game"
+          loader={() => memeData}
+          element={<Suspense fallback={<Loader />}>{<MemeGame />}</Suspense>}
         />
         <Route path="results" element={<ResultsPage title="Поиск лучшего смотрителя" />} />
       </Route>

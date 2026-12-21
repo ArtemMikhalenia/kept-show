@@ -9,6 +9,7 @@ import aiErrorBg from '../assets/videos/ai-error-page/bg.mp4';
 import barGameBg from '../assets/videos/bar-page/bg.mp4';
 import birthdayBg from '../assets/videos/birthday-page/bg.mp4';
 import lunchBg from '../assets/videos/lunch-page/bg.mp4';
+import memeBG from '../assets/videos/meme-page/bg.mp4';
 import priceCheckBg from '../assets/videos/price-check-page/bg.mp4';
 import resultsBg from '../assets/videos/results-page/bg.mp4';
 import shlakoblockBg from '../assets/videos/shlakoblock-page/bg.mp4';
@@ -32,6 +33,9 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   shlakoblock: { src: shlakoblockBg, type: 'video' },
   'shlakoblock/game': { src: shlakoblockBg, type: 'video' },
   'shlakoblock/results': { src: resultsBg, type: 'video' },
+  meme: { src: memeBG, type: 'video' },
+  'meme/game': { src: memeBG, type: 'video' },
+  'meme/results': { src: resultsBg, type: 'video' },
 };
 
 type NextPageLink = { link: string };
@@ -42,6 +46,7 @@ const NEXT_LINK: Record<string, NextPageLink> = {
   'ai-error/game': { link: '/ai-error/results' },
   'price-check/game': { link: '/price-check/results' },
   'shlakoblock/game': { link: '/shlakoblock/results' },
+  'meme/game': { link: '/meme/results' },
 };
 
 const PageLayout = () => {

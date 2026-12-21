@@ -17,6 +17,7 @@ const LOCATIONS = [
   { id: 'ai-error', label: 'AI-ERROR-DETECTOR' },
   { id: 'price-check', label: 'PRICE-CHECK' },
   { id: 'shlakoblock', label: 'ШЛАКОБЛОКУНЬ' },
+  { id: 'meme', label: 'КАКОЙ ТЫ МЕМ?' },
   { id: '/', label: 'ГОРОД' },
 ] as const;
 interface LoadingProps {

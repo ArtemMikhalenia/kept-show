@@ -20,7 +20,7 @@ const LOCATIONS = [
   { id: 'lunch', label: 'Обед+Конкурс мемов' },
   { id: '5', label: 'Угадай мелодию' }, //обновить
   { id: 'birthday', label: 'День рождения' },
-  { id: '7', label: 'Мем по фону' }, //обновить
+  { id: 'meme', label: 'Какой ты мем?' },
   { id: 'ai-error', label: 'AI ERROR DETECTOR' },
   { id: 'bar', label: 'Новогодний бар' },
   { id: 'price-check', label: 'PRICE CHECK' },
