@@ -9,31 +9,6 @@ import {
 
 import { AnimatePresence } from 'motion/react';
 
-import { aiErrorData } from '../../data/aiErrorData.tsx';
-import { barData } from '../../data/barData.tsx';
-import { memeData } from '../../data/memeData.tsx';
-import { priceCheckData } from '../../data/priceCheckData.tsx';
-import { shlakoblockData } from '../../data/shlakoblockData.tsx';
-
-// import PageLayout from '../../layouts/PageLayout';
-// import AIErrorPage from '../../pages/AIErrorPage/AIErrorPage.tsx';
-// import BarPage from '../../pages/BarPage/BarPage';
-// import BirthdayPage from '../../pages/BirthdayPage/BirthdayPage.tsx';
-// import LunchPage from '../../pages/LunchPage/LunchPage.tsx';
-// import MemePage from '../../pages/MemePage/MemePage.tsx';
-// import PriceCheckPage from '../../pages/PriceCheckPage/PriceCheckPage.tsx';
-// import ResultsPage from '../../pages/ResultsPage/ResultsPage.tsx';
-// import ShlakoblockPage from '../../pages/ShlakoblockPage/ShlakoblockPage.tsx';
-// import StarsPage from '../../pages/StarsPage/StarsPage.tsx';
-// import StartPage from '../../pages/StartPage/StartPage';
-// import TeleportPage from '../../pages/TeleportPage/TeleportPage';
-// import AIErrorGame from '../AIErrorGame/AIErrorGame.tsx';
-// import BarGame from '../BarGame/BarGame';
-// import Loader from '../Loader/Loader.tsx';
-// import MemeGame from '../MemeGame/MemeGame.tsx';
-// import PriceCheckGame from '../PriceCheckGame/PriceCheckGame.tsx';
-// import ShlakoblockGame from '../ShlakoblockGame/ShlakoblockGame.tsx';
-
 import PageLayout from '../../layouts/PageLayout';
 import StartPage from '../../pages/StartPage/StartPage';
 import Loader from '../Loader/Loader.tsx';
@@ -71,7 +46,11 @@ const router = createBrowserRouter(
         <Route index element={<BarPage />} />
         <Route
           path="game"
-          loader={() => barData}
+          loader={async () => {
+            const { barData } = await import('../../data/barData.tsx');
+            return barData;
+          }}
+          hydrateFallbackElement={<Loader />}
           element={
             <Suspense fallback={<Loader />}>
               <BarGame />
@@ -84,7 +63,11 @@ const router = createBrowserRouter(
         <Route index element={<AIErrorPage />} />
         <Route
           path="game"
-          loader={() => aiErrorData}
+          loader={async () => {
+            const { aiErrorData } = await import('../../data/aiErrorData.tsx');
+            return aiErrorData;
+          }}
+          hydrateFallbackElement={<Loader />}
           element={
             <Suspense fallback={<Loader />}>
               <AIErrorGame />
@@ -97,7 +80,11 @@ const router = createBrowserRouter(
         <Route index element={<PriceCheckPage />} />
         <Route
           path="game"
-          loader={() => priceCheckData}
+          loader={async () => {
+            const { priceCheckData } = await import('../../data/priceCheckData.tsx');
+            return priceCheckData;
+          }}
+          hydrateFallbackElement={<Loader />}
           element={
             <Suspense fallback={<Loader />}>
               <PriceCheckGame />
@@ -110,7 +97,11 @@ const router = createBrowserRouter(
         <Route index element={<ShlakoblockPage />} />
         <Route
           path="game"
-          loader={() => shlakoblockData}
+          loader={async () => {
+            const { shlakoblockData } = await import('../../data/shlakoblockData.tsx');
+            return shlakoblockData;
+          }}
+          hydrateFallbackElement={<Loader />}
           element={<Suspense fallback={<Loader />}>{<ShlakoblockGame />}</Suspense>}
         />
         <Route path="results" element={<ResultsPage title="Поиск лучшего смотрителя" />} />
@@ -119,7 +110,11 @@ const router = createBrowserRouter(
         <Route index element={<MemePage />} />
         <Route
           path="game"
-          loader={() => memeData}
+          loader={async () => {
+            const { memeData } = await import('../../data/memeData.tsx');
+            return memeData;
+          }}
+          hydrateFallbackElement={<Loader />}
           element={<Suspense fallback={<Loader />}>{<MemeGame />}</Suspense>}
         />
         <Route path="results" element={<ResultsPage title="Поиск эксперта по мемам" />} />
