@@ -4,10 +4,11 @@ import { CirclesWithBar } from 'react-loader-spinner';
 const wrapperStyle: CSSProperties = {
   display: 'flex',
   justifyContent: 'center',
-  position: 'relative',
+  alignItems: 'center',
+  position: 'fixed',
   width: '100dvw',
   height: '100dvh',
-  zIndex: '100',
+  zIndex: '90',
 };
 
 const Loader = () => {

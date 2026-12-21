@@ -3,6 +3,10 @@
 .terminal-root {
   text-shadow: 0 0 5px $color-border;
   overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
   width: 100dvw;
   height: 100dvh;
   display: grid;
