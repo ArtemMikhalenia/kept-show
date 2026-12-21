@@ -13,6 +13,7 @@ import memeBG from '../assets/videos/meme-page/bg.mp4';
 import priceCheckBg from '../assets/videos/price-check-page/bg.mp4';
 import resultsBg from '../assets/videos/results-page/bg.mp4';
 import shlakoblockBg from '../assets/videos/shlakoblock-page/bg.mp4';
+import starsBg from '../assets/videos/stars-page/bg.mp4';
 import './pageLayout.scss';
 
 type BackgroundMedia = { src: string; type: 'video' | 'image' };
@@ -36,6 +37,7 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   meme: { src: memeBG, type: 'video' },
   'meme/game': { src: memeBG, type: 'video' },
   'meme/results': { src: resultsBg, type: 'video' },
+  stars: { src: starsBg, type: 'video' },
 };
 
 type NextPageLink = { link: string };

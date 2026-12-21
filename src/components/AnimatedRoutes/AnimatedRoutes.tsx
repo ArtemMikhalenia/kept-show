@@ -24,6 +24,7 @@ import MemePage from '../../pages/MemePage/MemePage.tsx';
 import PriceCheckPage from '../../pages/PriceCheckPage/PriceCheckPage.tsx';
 import ResultsPage from '../../pages/ResultsPage/ResultsPage.tsx';
 import ShlakoblockPage from '../../pages/ShlakoblockPage/ShlakoblockPage.tsx';
+import StarsPage from '../../pages/StarsPage/StarsPage.tsx';
 import StartPage from '../../pages/StartPage/StartPage';
 import TeleportPage from '../../pages/TeleportPage/TeleportPage';
 import AIErrorGame from '../AIErrorGame/AIErrorGame.tsx';
@@ -105,6 +106,9 @@ const router = createBrowserRouter(
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
         <Route index element={<LunchPage />} />
+      </Route>
+      <Route path="/stars" element={<PageLayout />}>
+        <Route index element={<StarsPage />} />
       </Route>
       <Route path="/birthday" element={<PageLayout />}>
         <Route index element={<BirthdayPage />} />

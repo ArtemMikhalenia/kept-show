@@ -18,6 +18,7 @@ const LOCATIONS = [
   { id: 'price-check', label: 'PRICE-CHECK' },
   { id: 'shlakoblock', label: 'ШЛАКОБЛОКУНЬ' },
   { id: 'meme', label: 'КАКОЙ ТЫ МЕМ?' },
+  { id: 'stars', label: 'ПРОГРАММА "ЗВЁЗДЫ СИЯЮТ"' },
   { id: '/', label: 'ГОРОД' },
 ] as const;
 interface LoadingProps {
