@@ -19,6 +19,7 @@ const LOCATIONS = [
   { id: 'shlakoblock', label: 'ШЛАКОБЛОКУНЬ' },
   { id: 'meme', label: 'КАКОЙ ТЫ МЕМ?' },
   { id: 'stars', label: 'ПРОГРАММА "ЗВЁЗДЫ СИЯЮТ"' },
+  { id: 'netflix', label: 'NETFLIX' },
   { id: '/', label: 'ГОРОД' },
 ] as const;
 interface LoadingProps {
