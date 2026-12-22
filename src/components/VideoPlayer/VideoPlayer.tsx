@@ -1,7 +1,7 @@
 import type { JSX } from 'react';
 import ReactPlayer from 'react-player';
 
-import img from '../../assets/images/netflix-game/thumbnail.jpg';
+import img from '../../assets/images/netflix-game/thumbnail.webp';
 import './videoPlayer.scss';
 
 export type VideoTypes = {
