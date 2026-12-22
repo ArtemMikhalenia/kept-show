@@ -31,7 +31,6 @@ const NetflixGame = (): JSX.Element => {
   const [fullscreen, setFullscreen] = useState<netflixInterface | null>(null);
 
   const handleOpenFullscreen = (card: netflixInterface) => {
-    console.log(card);
     setFullscreen(card);
   };
 
