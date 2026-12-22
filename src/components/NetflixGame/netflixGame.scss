@@ -1,0 +1,111 @@
+@use '../../variables' as *;
+@use 'swiper/css';
+@use 'swiper/css/effect-flip';
+
+$c:
+  $color-red, $color-burgundy-2, $color-burgundy-1, $color-burgundy-1, $color-violet-2,
+  $color-violet-2, $color-violet-1, $color-violet-1, $color-border, $color-border;
+
+@property --α {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.netflix-game-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .netflix-game-cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(100px, 300px));
+    grid-template-rows: repeat(2, minmax(100px, 400px));
+    gap: 20px;
+    justify-items: center;
+    align-content: center;
+
+    .netflix-game-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: solid 4px $color-transparent-light;
+      border-radius: 10px;
+      background-image: url('../../assets/images/netflix-game/netflix-card.gif');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+
+      cursor: pointer;
+
+      &::before,
+      &::after {
+        --full: conic-gradient(#{$mask-color} 0 0);
+        inset: -1 * 4px;
+        box-shadow: 0 0 6 * 1em $color-transparent-light;
+        mask:
+          var(--full) no-clip subtract,
+          var(--full) padding-box;
+        pointer-events: none;
+        content: '';
+        position: absolute;
+        border: inherit;
+        border-radius: 10px;
+        background: conic-gradient(from var(--α), #{$c}, #{nth($c, 1)}) border-box;
+        animation: α 4s linear infinite;
+      }
+      &::after {
+        filter: blur(10px);
+      }
+
+      @keyframes α {
+        to {
+          --α: 1turn;
+        }
+      }
+    }
+  }
+
+  .netflix-game-overlay {
+    inset: 0;
+    position: fixed;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: $color-transparent-dark;
+    animation: fadeIn 0.5s ease;
+
+    .fullscreen-image {
+      object-fit: contain;
+      max-width: 100vw;
+      max-height: 100vh;
+      border-radius: 8px;
+      animation: zoomIn 0.5s ease;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes zoomIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}

@@ -29,6 +29,7 @@ const PriceCheckGame = lazy(() => import('../PriceCheckGame/PriceCheckGame.tsx')
 const ShlakoblockGame = lazy(() => import('../ShlakoblockGame/ShlakoblockGame.tsx'));
 const MemeGame = lazy(() => import('../MemeGame/MemeGame.tsx'));
 const NetflixPage = lazy(() => import('../../pages/NetflixPage/NetflixPage.tsx'));
+const NetflixGame = lazy(() => import('../NetflixGame/NetflixGame.tsx'));
 
 const AnimatedOutlet = (): JSX.Element => {
   return (
@@ -129,7 +130,7 @@ const router = createBrowserRouter(
           //   return memeData;
           // }}
           hydrateFallbackElement={<Loader />}
-          // element={<Suspense fallback={<Loader />}>{<MemeGame />}</Suspense>}
+          element={<Suspense fallback={<Loader />}>{<NetflixGame />}</Suspense>}
         />
         <Route path="results" element={<ResultsPage title="Поиск эксперта по мемам" />} />
       </Route>

@@ -10,6 +10,7 @@ import barGameBg from '../assets/videos/bar-page/bg.mp4';
 import birthdayBg from '../assets/videos/birthday-page/bg.mp4';
 import lunchBg from '../assets/videos/lunch-page/bg.mp4';
 import memeBG from '../assets/videos/meme-page/bg.mp4';
+import netflixGameBg from '../assets/videos/netflix-page/bg-game.mp4';
 import netflixBg from '../assets/videos/netflix-page/bg.mp4';
 import priceCheckBg from '../assets/videos/price-check-page/bg.mp4';
 import resultsBg from '../assets/videos/results-page/bg.mp4';
@@ -40,7 +41,7 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   'meme/results': { src: resultsBg, type: 'video' },
   stars: { src: starsBg, type: 'video' },
   netflix: { src: netflixBg, type: 'video' },
-  'netflix/game': { src: netflixBg, type: 'video' },
+  'netflix/game': { src: netflixGameBg, type: 'video' },
   'netflix/results': { src: resultsBg, type: 'video' },
 };
 
