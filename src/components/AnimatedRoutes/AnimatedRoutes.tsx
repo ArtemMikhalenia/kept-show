@@ -125,10 +125,10 @@ const router = createBrowserRouter(
         <Route index element={<NetflixPage />} />
         <Route
           path="game"
-          // loader={async () => {
-          //   const { memeData } = await import('../../data/memeData.tsx');
-          //   return memeData;
-          // }}
+          loader={async () => {
+            const { netflixData } = await import('../../data/netflixData.tsx');
+            return netflixData;
+          }}
           hydrateFallbackElement={<Loader />}
           element={<Suspense fallback={<Loader />}>{<NetflixGame />}</Suspense>}
         />

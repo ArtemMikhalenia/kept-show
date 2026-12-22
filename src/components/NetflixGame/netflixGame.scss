@@ -79,14 +79,6 @@ $c:
     align-items: center;
     background: $color-transparent-dark;
     animation: fadeIn 0.5s ease;
-
-    .fullscreen-image {
-      object-fit: contain;
-      max-width: 100vw;
-      max-height: 100vh;
-      border-radius: 8px;
-      animation: zoomIn 0.5s ease;
-    }
   }
 
   @keyframes fadeIn {

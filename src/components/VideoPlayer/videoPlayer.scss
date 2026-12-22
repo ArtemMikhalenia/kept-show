@@ -1,0 +1,12 @@
+.video-player-container {
+  width: 90%;
+  height: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .video-player {
+    min-width: 90%;
+    min-height: 90%;
+  }
+}
