@@ -62,7 +62,7 @@ const NEXT_LINK: Record<string, NextPageLink> = {
   'meme/game': { link: '/meme/results' },
   'prev-horoscope': { link: '/horoscope' },
   'netflix/game': { link: '/netflix/results' },
-  'horoscope/game': { link: '/horoscope/results' },
+  'horoscope/game': { link: '/teleport' },
 };
 
 const PageLayout = () => {

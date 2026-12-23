@@ -70,8 +70,6 @@ const HoroscopeGame = (): JSX.Element => {
   const slideData = useLoaderData() as HoroscopeSlideData[];
   const [activeIndex, setActiveIndex] = useState(0);
 
-  console.log(slideData);
-
   return (
     <div className="horoscope-game-container">
       <Swiper
