@@ -8,6 +8,7 @@ import priceCheckGameBg from '../assets/images/price-check-game/bg/bg.webp';
 import aiErrorBg from '../assets/videos/ai-error-page/bg.mp4';
 import barGameBg from '../assets/videos/bar-page/bg.mp4';
 import birthdayBg from '../assets/videos/birthday-page/bg.mp4';
+import horoscopeGameBg from '../assets/videos/horoscope-page/bg-game.mp4';
 import horoscopeBg from '../assets/videos/horoscope-page/bg.mp4';
 import prevHoroscopeBg from '../assets/videos/horoscope-page/prev-bg.mp4';
 import lunchBg from '../assets/videos/lunch-page/bg.mp4';
@@ -47,8 +48,7 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   'netflix/results': { src: resultsBg, type: 'video' },
   'prev-horoscope': { src: prevHoroscopeBg, type: 'video' },
   horoscope: { src: horoscopeBg, type: 'video' },
-  'horoscope/game': { src: resultsBg, type: 'video' },
-  'horoscope/results': { src: resultsBg, type: 'video' },
+  'horoscope/game': { src: horoscopeGameBg, type: 'video' },
 };
 
 type NextPageLink = { link: string };

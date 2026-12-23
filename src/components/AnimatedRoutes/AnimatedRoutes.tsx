@@ -32,6 +32,7 @@ const NetflixPage = lazy(() => import('../../pages/NetflixPage/NetflixPage.tsx')
 const NetflixGame = lazy(() => import('../NetflixGame/NetflixGame.tsx'));
 const HoroscopePage = lazy(() => import('../../pages/HoroscopePage/HoroscopePage.tsx'));
 const PrevHoroscopePage = lazy(() => import('../../pages/PrevHoroscopePage/PrevHoroscopePage.tsx'));
+const HoroscopeGame = lazy(() => import('../HoroscopeGame/HoroscopeGame.tsx'));
 
 const AnimatedOutlet = (): JSX.Element => {
   return (
@@ -141,16 +142,15 @@ const router = createBrowserRouter(
       </Route>
       <Route path="/horoscope" element={<PageLayout />}>
         <Route index element={<HoroscopePage />} />
-        {/* <Route
+        <Route
           path="game"
           loader={async () => {
-            const { netflixData } = await import('../../data/netflixData.tsx');
-            return netflixData;
+            const { horoscopeData } = await import('../../data/horoscopeData.tsx');
+            return horoscopeData;
           }}
           hydrateFallbackElement={<Loader />}
-          element={<Suspense fallback={<Loader />}>{<NetflixGame />}</Suspense>}
-        /> */}
-        <Route path="results" element={<ResultsPage title="Поиск главного киномана" />} />
+          element={<Suspense fallback={<Loader />}>{<HoroscopeGame />}</Suspense>}
+        />
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
         <Route index element={<LunchPage />} />
