@@ -8,6 +8,7 @@ import priceCheckGameBg from '../assets/images/price-check-game/bg/bg.webp';
 import aiErrorBg from '../assets/videos/ai-error-page/bg.mp4';
 import barGameBg from '../assets/videos/bar-page/bg.mp4';
 import birthdayBg from '../assets/videos/birthday-page/bg.mp4';
+import horoscopeBg from '../assets/videos/horoscope-page/bg.mp4';
 import lunchBg from '../assets/videos/lunch-page/bg.mp4';
 import memeBG from '../assets/videos/meme-page/bg.mp4';
 import netflixGameBg from '../assets/videos/netflix-page/bg-game.mp4';
@@ -43,6 +44,9 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   netflix: { src: netflixBg, type: 'video' },
   'netflix/game': { src: netflixGameBg, type: 'video' },
   'netflix/results': { src: resultsBg, type: 'video' },
+  horoscope: { src: horoscopeBg, type: 'video' },
+  'horoscope/game': { src: resultsBg, type: 'video' },
+  'horoscope/results': { src: resultsBg, type: 'video' },
 };
 
 type NextPageLink = { link: string };
@@ -55,6 +59,7 @@ const NEXT_LINK: Record<string, NextPageLink> = {
   'shlakoblock/game': { link: '/shlakoblock/results' },
   'meme/game': { link: '/meme/results' },
   'netflix/game': { link: '/netflix/results' },
+  'horoscope/game': { link: '/horoscope/results' },
 };
 
 const PageLayout = () => {
