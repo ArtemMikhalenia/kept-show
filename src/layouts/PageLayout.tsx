@@ -9,6 +9,7 @@ import aiErrorBg from '../assets/videos/ai-error-page/bg.mp4';
 import barGameBg from '../assets/videos/bar-page/bg.mp4';
 import birthdayBg from '../assets/videos/birthday-page/bg.mp4';
 import horoscopeBg from '../assets/videos/horoscope-page/bg.mp4';
+import prevHoroscopeBg from '../assets/videos/horoscope-page/prev-bg.mp4';
 import lunchBg from '../assets/videos/lunch-page/bg.mp4';
 import memeBG from '../assets/videos/meme-page/bg.mp4';
 import netflixGameBg from '../assets/videos/netflix-page/bg-game.mp4';
@@ -44,6 +45,7 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   netflix: { src: netflixBg, type: 'video' },
   'netflix/game': { src: netflixGameBg, type: 'video' },
   'netflix/results': { src: resultsBg, type: 'video' },
+  'prev-horoscope': { src: prevHoroscopeBg, type: 'video' },
   horoscope: { src: horoscopeBg, type: 'video' },
   'horoscope/game': { src: resultsBg, type: 'video' },
   'horoscope/results': { src: resultsBg, type: 'video' },
@@ -58,6 +60,7 @@ const NEXT_LINK: Record<string, NextPageLink> = {
   'price-check/game': { link: '/price-check/results' },
   'shlakoblock/game': { link: '/shlakoblock/results' },
   'meme/game': { link: '/meme/results' },
+  'prev-horoscope': { link: '/horoscope' },
   'netflix/game': { link: '/netflix/results' },
   'horoscope/game': { link: '/horoscope/results' },
 };
@@ -105,7 +108,8 @@ const PageLayout = () => {
         </section>
       </div>
       <Outlet />
-      {media.src !== '' && currentLocation.split('/').includes('game') && (
+      {(currentLocation.split('/').includes('game') ||
+        (media.src !== '' && currentLocation.split('-').includes('prev'))) && (
         <motion.div
           className="next-page-container"
           initial={{ opacity: 0, y: '100%' }}

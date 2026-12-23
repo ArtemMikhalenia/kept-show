@@ -5,8 +5,6 @@ import type { JSX } from 'react/jsx-runtime';
 
 import { motion } from 'motion/react';
 
-import FlashAnim from '../../components/FlashAnim/FlashAnim';
-
 import './horoscopePage.scss';
 
 const btnVariants = {
@@ -14,7 +12,7 @@ const btnVariants = {
   visible: {
     rotate: 0,
     scale: 1,
-    transition: { duration: 0.5, delay: 1 },
+    transition: { duration: 0.5, delay: 2 },
   },
   rest: {
     scale: 0.8,
@@ -33,7 +31,6 @@ const HoroscopePage = (): JSX.Element => {
 
   return (
     <div className="horoscope-page">
-      <FlashAnim />
       <MouseParallaxContainer
         globalFactorX={0.1}
         globalFactorY={0.1}

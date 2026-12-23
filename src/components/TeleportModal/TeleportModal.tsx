@@ -13,7 +13,7 @@ type TeleportModalProps = {
 };
 
 const LOCATIONS = [
-  { id: 'horoscope', label: 'Новогодний гороскоп' },
+  { id: 'prev-horoscope', label: 'Новогодний гороскоп' },
   { id: 'netflix', label: 'Netflix' },
   { id: 'stars', label: 'Программа "Звезды сияют"' },
   { id: 'shlakoblock', label: 'Шлакоблокунь' },
