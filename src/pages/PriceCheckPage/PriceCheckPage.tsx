@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MouseParallaxChild, MouseParallaxContainer } from 'react-parallax-mouse';
 import { Link } from 'react-router';
 import type { JSX } from 'react/jsx-runtime';
@@ -8,6 +8,8 @@ import { motion } from 'motion/react';
 import FlashAnim from '../../components/FlashAnim/FlashAnim';
 
 import cardImg from '../../assets/images/backgrounds/price-check-page/price-check-card.webp';
+import teleportSound from '../../assets/sounds/teleport_2.mp3';
+import { useSound } from '../../hooks/useSound';
 import './priceCheckPage.scss';
 
 const btnVariants = {
@@ -28,6 +30,11 @@ const btnVariants = {
 
 const PriceCheckPage = (): JSX.Element => {
   const [appeared, setAppeared] = useState(false);
+  const { play: teleport } = useSound(teleportSound, 0.25);
+
+  useEffect(() => {
+    teleport();
+  }, []);
 
   return (
     <div className="price-check-page">

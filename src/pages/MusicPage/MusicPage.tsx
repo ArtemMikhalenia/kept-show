@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BsMusicPlayer } from 'react-icons/bs';
 import { MouseParallaxChild, MouseParallaxContainer } from 'react-parallax-mouse';
 import { Link } from 'react-router';
@@ -6,6 +6,10 @@ import type { JSX } from 'react/jsx-runtime';
 
 import { motion } from 'motion/react';
 
+import FlashAnim from '../../components/FlashAnim/FlashAnim';
+
+import teleportSound from '../../assets/sounds/teleport_2.mp3';
+import { useSound } from '../../hooks/useSound';
 import './musicPage.scss';
 
 const btnVariants = {
@@ -26,9 +30,15 @@ const btnVariants = {
 
 const MusicPage = (): JSX.Element => {
   const [appeared, setAppeared] = useState(false);
+  const { play: teleport } = useSound(teleportSound, 0.25);
+
+  useEffect(() => {
+    teleport();
+  }, []);
 
   return (
     <div className="music-page">
+      <FlashAnim />
       <MouseParallaxContainer
         globalFactorX={0.1}
         globalFactorY={0.1}

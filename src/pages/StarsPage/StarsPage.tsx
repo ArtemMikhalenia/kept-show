@@ -1,4 +1,4 @@
-import { type JSX, useMemo, useState } from 'react';
+import { type JSX, useEffect, useMemo, useState } from 'react';
 import { MouseParallaxChild, MouseParallaxContainer } from 'react-parallax-mouse';
 import { useNavigate } from 'react-router';
 
@@ -10,6 +10,8 @@ import FlashAnim from '../../components/FlashAnim/FlashAnim';
 import Sparkle from '../../components/Sparkle/Sparkle';
 import TeleportModal from '../../components/TeleportModal/TeleportModal';
 
+import teleportSound from '../../assets/sounds/teleport_2.mp3';
+import { useSound } from '../../hooks/useSound';
 import LoadingPage from '../LoadingPage/LoadingPage';
 import './starsPage.scss';
 
@@ -17,6 +19,7 @@ const StarsPage = (): JSX.Element => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [pendingLocation, setPendingLocation] = useState<string | null>(null);
   const navigate = useNavigate();
+  const { play: teleport } = useSound(teleportSound, 0.25);
 
   const handleTeleport = (location: string) => {
     setIsModalOpen(false);
@@ -30,6 +33,10 @@ const StarsPage = (): JSX.Element => {
       )),
     [],
   );
+
+  useEffect(() => {
+    teleport();
+  }, []);
 
   return (
     <motion.div

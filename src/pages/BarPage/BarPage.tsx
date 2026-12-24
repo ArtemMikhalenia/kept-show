@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link } from 'react-router';
 import type { JSX } from 'react/jsx-runtime';
 
@@ -9,9 +9,17 @@ import { sparkleData } from '../../data/sparkleData';
 import FlashAnim from '../../components/FlashAnim/FlashAnim';
 import Sparkle from '../../components/Sparkle/Sparkle';
 
+import teleportSound from '../../assets/sounds/teleport_2.mp3';
+import { useSound } from '../../hooks/useSound';
 import './barPage.scss';
 
 const BarPage = (): JSX.Element => {
+  const { play: teleport } = useSound(teleportSound, 0.25);
+
+  useEffect(() => {
+    teleport();
+  }, []);
+
   const memoizedSparkles = useMemo(
     () =>
       sparkleData.map((sparkle, i) => (

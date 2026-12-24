@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MouseParallaxChild, MouseParallaxContainer } from 'react-parallax-mouse';
 import { Link } from 'react-router';
 import type { JSX } from 'react/jsx-runtime';
@@ -7,7 +7,9 @@ import { motion } from 'motion/react';
 
 import FlashAnim from '../../components/FlashAnim/FlashAnim';
 
+import teleportSound from '../../assets/sounds/teleport_2.mp3';
 import cardImg from '../../assets/videos/netflix-page/bg-btn.png';
+import { useSound } from '../../hooks/useSound';
 import './netflixPage.scss';
 
 const btnVariants = {
@@ -28,6 +30,11 @@ const btnVariants = {
 
 const NetflixPage = (): JSX.Element => {
   const [appeared, setAppeared] = useState(false);
+  const { play: teleport } = useSound(teleportSound, 0.25);
+
+  useEffect(() => {
+    teleport();
+  }, []);
 
   return (
     <div className="netflix-page">
