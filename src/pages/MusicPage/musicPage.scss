@@ -1,0 +1,21 @@
+@use '../../_variables' as *;
+
+.music-page-content {
+  position: relative;
+  z-index: 10;
+  width: 100dvw;
+  height: 100dvh;
+  padding: 0px 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: end;
+
+  .music-game-btn {
+    width: 100%;
+    height: 100%;
+    display: inline-block;
+    cursor: pointer;
+  }
+}

@@ -18,7 +18,7 @@ const LOCATIONS = [
   { id: 'stars', label: 'Программа "Звезды сияют"' },
   { id: 'shlakoblock', label: 'Шлакоблокунь' },
   { id: 'lunch', label: 'Обед+Конкурс мемов' },
-  { id: '5', label: 'Угадай мелодию' }, //обновить
+  { id: 'music', label: 'Музыкальная битва' },
   { id: 'birthday', label: 'День рождения' },
   { id: 'meme', label: 'Какой ты мем?' },
   { id: 'ai-error', label: 'AI ERROR DETECTOR' },

@@ -1,0 +1,233 @@
+@use '../../variables' as *;
+@use 'swiper/css';
+@use 'swiper/css/effect-creative';
+
+.music-game-container {
+  overflow-y: scroll;
+  scrollbar-width: none;
+  position: relative;
+  z-index: 2;
+  width: 100dvw;
+  height: 100dvh;
+
+  .music-timeline-container {
+    .timeline-title-section {
+      position: relative;
+      z-index: 5;
+      width: 100dvw;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .timeline-title-img {
+        object-fit: contain;
+        position: absolute;
+        z-index: 2;
+        width: 85dvw;
+      }
+
+      .interference {
+        position: absolute;
+        max-width: 200px;
+        width: 100%;
+
+        &.left {
+          top: 50%;
+          left: 0;
+          z-index: 1;
+        }
+
+        &.right {
+          top: 0;
+          right: 0;
+          z-index: 3;
+        }
+      }
+    }
+
+    .timeline-game-section {
+      position: relative;
+      width: 100dvw;
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      .timeline-game-tabs {
+        width: 100%;
+        display: flex;
+        gap: 10px;
+        justify-content: end;
+        align-items: center;
+
+        .timeline-game-tab {
+          max-width: 700px;
+          width: 100%;
+          height: 100%;
+          padding: 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          justify-content: center;
+          align-items: center;
+          border-radius: 10px;
+          background-color: $color-red;
+
+          .timeline-game-tab-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Blender Pro Book';
+            font-size: 50px;
+            font-weight: 400;
+            color: $color-white;
+            opacity: 1;
+            transition: all 0.5s ease 0s;
+
+            span {
+              &:first-child {
+                text-transform: uppercase;
+                font-size: 60px;
+                font-weight: 700;
+              }
+            }
+
+            &.active {
+              opacity: 1;
+            }
+          }
+
+          img {
+            width: 100%;
+            border-radius: 10px;
+          }
+        }
+      }
+
+      .timeline-game-buttons {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+
+        .timeline-tab-btn {
+          outline: none;
+          max-width: 700px;
+          width: 100%;
+          padding: 10px;
+          display: flex;
+          gap: 20px;
+          justify-content: start;
+          align-items: center;
+
+          font-family: 'Blender Pro Book';
+          font-size: 40px;
+          font-weight: 700;
+
+          color: $color-white;
+          border: none;
+          border-radius: 5px;
+          background-color: $color-red;
+          transition: all 0.5s ease 0s;
+
+          cursor: pointer;
+
+          &:hover {
+            color: $color-white;
+            background-color: $color-red-dark;
+          }
+
+          &.active {
+            color: $color-white;
+            background-color: $color-red-dark;
+          }
+
+          .timeline-tab-btn-img {
+            max-width: 70px;
+            width: 100%;
+            max-height: 70px;
+            height: 100%;
+
+            img {
+              object-fit: cover;
+
+              width: 100%;
+              height: 70px;
+              border-radius: 5px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .swiper-music {
+    pointer-events: auto;
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    .swiper-wrapper {
+      height: inherit;
+    }
+
+    .swiper-music-slider {
+      position: relative;
+      width: 100%;
+      height: 100%;
+
+      .swiper-music-card {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+
+        .music-frame {
+          justify-self: end;
+          position: relative;
+          max-width: 200px;
+          width: 100%;
+          max-height: 515px;
+          height: 100%;
+          align-content: center;
+
+          background-image: url('../../assets/images/horoscope-game/frame.png');
+          background-repeat: no-repeat;
+          background-position: top center;
+          background-size: contain;
+
+          .music-frame-container {
+            padding-top: 55px;
+            width: 100%;
+            height: 58%;
+            display: grid;
+            grid-template-rows: repeat(4, 58px);
+            align-items: end;
+            font-family: 'Ice Kingdom';
+            font-size: 39px;
+            text-align: center;
+            color: $color-white;
+          }
+        }
+        .music-dish {
+          align-self: flex-end;
+          padding-bottom: 17em;
+          max-width: 500px;
+          width: 100%;
+        }
+        .music-img-title {
+          position: absolute;
+          right: 0;
+          bottom: 0;
+          max-width: 500px;
+          width: 100%;
+        }
+      }
+    }
+  }
+}

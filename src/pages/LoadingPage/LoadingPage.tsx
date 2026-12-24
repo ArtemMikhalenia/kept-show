@@ -21,6 +21,8 @@ const LOCATIONS = [
   { id: 'stars', label: 'ПРОГРАММА "ЗВЁЗДЫ СИЯЮТ"' },
   { id: 'netflix', label: 'NETFLIX' },
   { id: 'prev-horoscope', label: 'НОВОГОДНИЙ ГОРОСКОП' },
+  { id: 'music', label: 'МУЗЫКАЛЬНАЯ БИТВА' },
+  { id: 'relax', label: 'НОВОГОДНИЙ РЕЛАКС' },
   { id: '/', label: 'ГОРОД' },
 ] as const;
 interface LoadingProps {

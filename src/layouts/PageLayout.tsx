@@ -13,6 +13,7 @@ import horoscopeBg from '../assets/videos/horoscope-page/bg.mp4';
 import prevHoroscopeBg from '../assets/videos/horoscope-page/prev-bg.mp4';
 import lunchBg from '../assets/videos/lunch-page/bg.mp4';
 import memeBG from '../assets/videos/meme-page/bg.mp4';
+import musicBg from '../assets/videos/music-page/bg.mp4';
 import netflixGameBg from '../assets/videos/netflix-page/bg-game.mp4';
 import netflixBg from '../assets/videos/netflix-page/bg.mp4';
 import priceCheckBg from '../assets/videos/price-check-page/bg.mp4';
@@ -49,6 +50,7 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   'prev-horoscope': { src: prevHoroscopeBg, type: 'video' },
   horoscope: { src: horoscopeBg, type: 'video' },
   'horoscope/game': { src: horoscopeGameBg, type: 'video' },
+  music: { src: musicBg, type: 'video' },
 };
 
 type NextPageLink = { link: string };
