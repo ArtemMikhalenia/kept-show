@@ -46,7 +46,7 @@ export const useSound = (soundSrc: string, volume: number) => {
     if (promise !== undefined) {
       promise.catch((e: DOMException) => {
         if (e.name === 'AbortError' || e.name === 'NotAllowedError') {
-          return; // нормальные ситуации, не ошибки
+          return;
         }
         console.error('Audio play failed:', e);
       });

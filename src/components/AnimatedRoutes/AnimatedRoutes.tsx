@@ -34,7 +34,7 @@ const HoroscopePage = lazy(() => import('../../pages/HoroscopePage/HoroscopePage
 const PrevHoroscopePage = lazy(() => import('../../pages/PrevHoroscopePage/PrevHoroscopePage.tsx'));
 const HoroscopeGame = lazy(() => import('../HoroscopeGame/HoroscopeGame.tsx'));
 const MusicPage = lazy(() => import('../../pages/MusicPage/MusicPage.tsx'));
-const MusicGame = lazy(() => import('../MusicGame/MusicGame.tsx'));
+const MusicGame1 = lazy(() => import('../MusicGame/MusicGame.tsx'));
 
 const AnimatedOutlet = (): JSX.Element => {
   return (
@@ -159,11 +159,11 @@ const router = createBrowserRouter(
         <Route
           path="game"
           loader={async () => {
-            const { horoscopeData } = await import('../../data/horoscopeData.tsx');
-            return horoscopeData;
+            const { musicData1 } = await import('../../data/musicData.tsx');
+            return musicData1;
           }}
           hydrateFallbackElement={<Loader />}
-          element={<Suspense fallback={<Loader />}>{<MusicGame />}</Suspense>}
+          element={<Suspense fallback={<Loader />}>{<MusicGame1 />}</Suspense>}
         />
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
