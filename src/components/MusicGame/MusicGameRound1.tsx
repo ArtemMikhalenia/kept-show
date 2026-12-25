@@ -3,7 +3,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 
 import { useRef, useState } from 'react';
 import { MouseParallaxChild, MouseParallaxContainer } from 'react-parallax-mouse';
-import { useLoaderData } from 'react-router';
+import { useRouteLoaderData } from 'react-router';
 import type { JSX } from 'react/jsx-runtime';
 
 import { motion } from 'motion/react';
@@ -12,8 +12,7 @@ import type { MusicSlideData1 } from '../../data/musicData';
 
 import interImg from '../../assets/images/music-game/interference.png';
 import tabControlsImg from '../../assets/images/music-game/music-timeline/player-controls.png';
-import titleImg from '../../assets/images/music-game/music-timeline/title.jpg';
-import './musicGame.scss';
+import './musicGameRound1.scss';
 
 interface MusicGame1SlideProps {
   slide: MusicSlideData1;
@@ -56,7 +55,7 @@ const AudioTabButton = ({
   );
 };
 
-const MusicGame1Slide = ({
+const MusicGameRound1Slide = ({
   slide,
   isActive,
   activeTab,
@@ -110,8 +109,9 @@ const MusicGame1Slide = ({
   );
 };
 
-const MusicGame1 = (): JSX.Element => {
-  const slides = useLoaderData() as MusicSlideData1[];
+const MusicGameRound1 = (): JSX.Element => {
+  const slides = useRouteLoaderData('round1') as MusicSlideData1[];
+
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeTabs, setActiveTabs] = useState<Record<string, string>>({});
   const [activeTextTabs, setActiveTextTabs] = useState<Record<string, string>>({});
@@ -178,32 +178,23 @@ const MusicGame1 = (): JSX.Element => {
         globalFactorX={0.1}
         globalFactorY={0.1}
       >
-        <audio ref={audioRef} preload="metadata" onEnded={() => setIsPlaying(false)} />
-        <MouseParallaxChild factorX={0.2} factorY={0.2} className="timeline-title-section">
+        <MouseParallaxChild factorX={0.5} factorY={0.5} className="interference left">
           <motion.img
-            className="timeline-title-img"
-            src={titleImg}
-            alt="title"
+            src={interImg}
+            alt="interference"
             initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1, transition: { delay: 1, duration: 1 } }}
+            animate={{ opacity: 1, scale: 1, transition: { delay: 2, duration: 1 } }}
           />
-          <MouseParallaxChild factorX={0.5} factorY={0.5} className="interference left">
-            <motion.img
-              src={interImg}
-              alt="interference"
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1, transition: { delay: 2, duration: 1 } }}
-            />
-          </MouseParallaxChild>
-          <MouseParallaxChild factorX={0.3} factorY={0.3} className="interference right">
-            <motion.img
-              src={interImg}
-              alt="interference"
-              initial={{ opacity: 0, scale: 0 }}
-              animate={{ opacity: 1, scale: 1, transition: { delay: 3, duration: 1 } }}
-            />
-          </MouseParallaxChild>
         </MouseParallaxChild>
+        <MouseParallaxChild factorX={0.3} factorY={0.3} className="interference right">
+          <motion.img
+            src={interImg}
+            alt="interference"
+            initial={{ opacity: 0, scale: 0 }}
+            animate={{ opacity: 1, scale: 1, transition: { delay: 3, duration: 1 } }}
+          />
+        </MouseParallaxChild>
+        <audio ref={audioRef} preload="metadata" onEnded={() => setIsPlaying(false)} />
         <Swiper
           className="swiper-music"
           grabCursor={true}
@@ -220,7 +211,7 @@ const MusicGame1 = (): JSX.Element => {
                 globalFactorY={0.1}
                 containerStyle={{ height: '100%' }}
               >
-                <MusicGame1Slide
+                <MusicGameRound1Slide
                   slide={slide}
                   isActive={index === activeIndex}
                   activeTab={activeTab}
@@ -238,4 +229,4 @@ const MusicGame1 = (): JSX.Element => {
   );
 };
 
-export default MusicGame1;
+export default MusicGameRound1;

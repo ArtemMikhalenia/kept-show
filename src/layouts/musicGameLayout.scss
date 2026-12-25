@@ -1,0 +1,43 @@
+.round-title-section {
+  position: relative;
+  z-index: 5;
+  width: 100dvw;
+  height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .round-title-img {
+    object-fit: contain;
+    position: absolute;
+    z-index: 2;
+    width: 85dvw;
+  }
+
+  .interference {
+    position: absolute;
+    max-width: 200px;
+    width: 100%;
+
+    &.left {
+      top: 50%;
+      left: 0;
+      z-index: 1;
+    }
+
+    &.right {
+      top: 0;
+      right: 0;
+      z-index: 3;
+    }
+  }
+
+  .heart-link {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    max-width: 200px;
+    width: 100%;
+  }
+}

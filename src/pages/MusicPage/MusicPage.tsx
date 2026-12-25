@@ -54,7 +54,7 @@ const MusicPage = (): JSX.Element => {
             whileTap={{ scale: 0.7 }}
             className="music-game-btn-wrap"
           >
-            <Link to={'/music/game'} className="music-game-btn">
+            <Link to={'/music/round1'} className="music-game-btn">
               <BsMusicPlayer size={70} color="#ff2a6d" />
             </Link>
           </motion.div>

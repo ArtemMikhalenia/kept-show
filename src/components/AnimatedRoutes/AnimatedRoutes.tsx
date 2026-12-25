@@ -9,6 +9,7 @@ import {
 
 import { AnimatePresence } from 'motion/react';
 
+import MusicGameLayout from '../../layouts/MusicGameLayout.tsx';
 import PageLayout from '../../layouts/PageLayout';
 import StartPage from '../../pages/StartPage/StartPage';
 import Loader from '../Loader/Loader.tsx';
@@ -34,7 +35,7 @@ const HoroscopePage = lazy(() => import('../../pages/HoroscopePage/HoroscopePage
 const PrevHoroscopePage = lazy(() => import('../../pages/PrevHoroscopePage/PrevHoroscopePage.tsx'));
 const HoroscopeGame = lazy(() => import('../HoroscopeGame/HoroscopeGame.tsx'));
 const MusicPage = lazy(() => import('../../pages/MusicPage/MusicPage.tsx'));
-const MusicGame1 = lazy(() => import('../MusicGame/MusicGame.tsx'));
+const MusicGame1 = lazy(() => import('../MusicGame/MusicGameRound1.tsx'));
 
 const AnimatedOutlet = (): JSX.Element => {
   return (
@@ -157,14 +158,29 @@ const router = createBrowserRouter(
       <Route path="/music" element={<PageLayout />}>
         <Route index element={<MusicPage />} />
         <Route
-          path="game"
+          id="round1"
+          path="round1"
           loader={async () => {
             const { musicData1 } = await import('../../data/musicData.tsx');
             return musicData1;
           }}
           hydrateFallbackElement={<Loader />}
-          element={<Suspense fallback={<Loader />}>{<MusicGame1 />}</Suspense>}
-        />
+        >
+          <Route index element={<MusicGameLayout />} />
+          <Route path="game" element={<MusicGame1 />} />
+        </Route>
+        <Route
+          id="round2"
+          path="round2"
+          loader={async () => {
+            const { musicData1 } = await import('../../data/musicData.tsx');
+            return musicData1;
+          }}
+          hydrateFallbackElement={<Loader />}
+        >
+          <Route index element={<MusicGameLayout />} />
+          <Route path="game" element={<MusicGame1 />} />
+        </Route>
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
         <Route index element={<LunchPage />} />

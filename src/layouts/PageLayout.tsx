@@ -4,6 +4,7 @@ import { Link, Outlet, useLocation } from 'react-router';
 import { motion } from 'motion/react';
 
 import aiErrorGameBg from '../assets/images/ai-error-game/bg/bg.webp';
+import musicBlackBg from '../assets/images/backgrounds/music-page/bg.png';
 import priceCheckGameBg from '../assets/images/price-check-game/bg/bg.webp';
 import aiErrorBg from '../assets/videos/ai-error-page/bg.mp4';
 import barGameBg from '../assets/videos/bar-page/bg.mp4';
@@ -25,7 +26,6 @@ import './pageLayout.scss';
 type BackgroundMedia = { src: string; type: 'video' | 'image' };
 
 const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
-  '': { src: barGameBg, type: 'image' },
   bar: { src: barGameBg, type: 'video' },
   'bar/game': { src: barGameBg, type: 'video' },
   'bar/results': { src: resultsBg, type: 'video' },
@@ -51,6 +51,16 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   horoscope: { src: horoscopeBg, type: 'video' },
   'horoscope/game': { src: horoscopeGameBg, type: 'video' },
   music: { src: musicBg, type: 'video' },
+  'music/round1': { src: musicBlackBg, type: 'image' },
+  'music/round1/game': { src: musicBlackBg, type: 'image' },
+  'music/round2': { src: musicBlackBg, type: 'image' },
+  'music/round2/game': { src: musicBlackBg, type: 'image' },
+  'music/round3': { src: musicBlackBg, type: 'image' },
+  'music/round3/game': { src: musicBlackBg, type: 'image' },
+  'music/round4': { src: musicBlackBg, type: 'image' },
+  'music/round4/game': { src: musicBlackBg, type: 'image' },
+  'music/round5': { src: musicBlackBg, type: 'image' },
+  'music/round6/game': { src: musicBlackBg, type: 'image' },
 };
 
 type NextPageLink = { link: string };
@@ -65,6 +75,11 @@ const NEXT_LINK: Record<string, NextPageLink> = {
   'prev-horoscope': { link: '/horoscope' },
   'netflix/game': { link: '/netflix/results' },
   'horoscope/game': { link: '/teleport' },
+  'music/round1/game': { link: '/music/round2' },
+  'music/round2/game': { link: '/music/round3' },
+  'music/round3/game': { link: '/music/round4' },
+  'music/round4/game': { link: '/music/round5' },
+  'music/round5/game': { link: '/music/results' },
 };
 
 const PageLayout = () => {
