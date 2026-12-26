@@ -8,6 +8,8 @@ import musicRound2Bg from '../assets/images/music-game/fact-check/title.jpg';
 import interImg from '../assets/images/music-game/interference.png';
 import heartRound1 from '../assets/images/music-game/music-timeline/heart1.png';
 import musicRound1Bg from '../assets/images/music-game/music-timeline/title.jpg';
+import heartRound3 from '../assets/images/music-game/prank/heart3.png';
+import musicRound3Bg from '../assets/images/music-game/prank/title.jpg';
 import './musicGameLayout.scss';
 
 type RoundConfig = {
@@ -25,6 +27,11 @@ const ROUND_CONFIG: Record<string, RoundConfig> = {
   round2: {
     bg: musicRound2Bg,
     heart: heartRound2,
+    next: 'game',
+  },
+  round3: {
+    bg: musicRound3Bg,
+    heart: heartRound3,
     next: 'game',
   },
 };
