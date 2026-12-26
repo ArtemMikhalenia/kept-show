@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { useRef, useState } from 'react';
 import { MouseParallaxChild, MouseParallaxContainer } from 'react-parallax-mouse';
 import { useRouteLoaderData } from 'react-router';
+import Snowfall from 'react-snowfall';
 import type { JSX } from 'react/jsx-runtime';
 
 import { motion } from 'motion/react';
@@ -172,7 +173,14 @@ const MusicGameRound1 = (): JSX.Element => {
   };
 
   return (
-    <div className="music-game-container">
+    <div className="music-round1-container">
+      <Snowfall
+        color="rgba(255,255,255,0.5)"
+        snowflakeCount={200}
+        speed={[1, 1]}
+        radius={[1, 4]}
+        style={{ zIndex: 2 }}
+      />
       <MouseParallaxContainer
         className="music-timeline-container"
         globalFactorX={0.1}

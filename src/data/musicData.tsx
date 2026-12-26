@@ -1,3 +1,7 @@
+import factCardImg1 from '../assets/images/music-game/fact-check/card-img-1.png';
+import factCardImg2 from '../assets/images/music-game/fact-check/card-img-2.png';
+import factEyesImg from '../assets/images/music-game/fact-check/img-eyes.png';
+import factWaveImg from '../assets/images/music-game/fact-check/img-wave.png';
 import tabBtn1Img from '../assets/images/music-game/music-timeline/tab-btn-1.png';
 import tabBtn2Img from '../assets/images/music-game/music-timeline/tab-btn-2.png';
 import tabBtn3Img from '../assets/images/music-game/music-timeline/tab-btn-3.png';
@@ -21,6 +25,14 @@ import track3_2 from '../assets/sounds/music-game/12_1892_YUrijj_ajjer_Orkestr_B
 import track3_3 from '../assets/sounds/music-game/13_2021_Ed_Sheeran_Elton_John_-_Merry_Christmas_(musmore.org)_cut.mp3';
 import track3_4 from '../assets/sounds/music-game/14_1994_Mariah Carey - All I Want for Christmas Is You_cut.mp3';
 import track3_5 from '../assets/sounds/music-game/15_1984_Wham! - Last Christmas_cut.mp3';
+import factCheckTrack1 from '../assets/sounds/music-game/fact-check/1_Abba - Happy New Year_cut.mp3';
+import factCheckTrack2 from '../assets/sounds/music-game/fact-check/2_Metallica - Nothing Else Matters_cut.mp3';
+import factCheckTrack3 from '../assets/sounds/music-game/fact-check/3_Nirvana - Smells Like Teen Spirit_cut.mp3';
+import factCheckTrack4 from '../assets/sounds/music-game/fact-check/4_Pink Floyd - Another Brick In The Wall (Full Version)_cut.mp3';
+import factCheckTrack5 from '../assets/sounds/music-game/fact-check/5_The_Beatles_-_A_Hard_Days_Night_48032702_cut.mp3';
+import factCheckTrack6 from '../assets/sounds/music-game/fact-check/6_Rihanna_-_Umbrella_47997800_cut.mp3';
+import factCheckTrack7 from '../assets/sounds/music-game/fact-check/7_Christmas_Songs_-_Jingle_Bells_77165979_cut.mp3';
+import factCheckTrack8 from '../assets/sounds/music-game/fact-check/8_Rick Astley - Never Gonna Give You Up_cut.mp3';
 
 export interface MusicTab1 {
   id: string;
@@ -35,6 +47,16 @@ export interface MusicSlideData1 {
   id: string;
   tabContentImg?: string;
   tabs: MusicTab1[];
+}
+
+export interface MusicSlideData2 {
+  id: string;
+  cardContentImg?: string;
+  slideContentImg?: string;
+  cardTrack: string;
+  slideText: string;
+  artist: string;
+  track: string;
 }
 
 export const musicData1: MusicSlideData1[] = [
@@ -175,5 +197,88 @@ export const musicData1: MusicSlideData1[] = [
         tabBtnImg: tabBtn5Img,
       },
     ],
+  },
+];
+
+export const musicData2: MusicSlideData2[] = [
+  {
+    id: 'slide-1',
+    cardContentImg: factCardImg1,
+    slideContentImg: factEyesImg,
+    artist: 'ABBA',
+    track: 'HAPPY NEW YEAR',
+    cardTrack: factCheckTrack1,
+    slideText:
+      'Первоначальным названием композиции было: “Папа, не наклюкайся на Рождество” (“Daddy Don’t get Drunk on Christmas Day”)',
+  },
+  {
+    id: 'slide-2',
+    cardContentImg: factCardImg2,
+    slideContentImg: factWaveImg,
+    artist: 'METALLICA',
+    track: 'NOTHING ELSE MATTERS',
+    cardTrack: factCheckTrack2,
+    slideText:
+      'Вступление песни начинается перебором открытых первой, второй, третьей и шестой струн. Гитарист разговаривал по телефону, когда начал сочинять песню, из-за чего у него была свободна только одна рука',
+  },
+  {
+    id: 'slide-3',
+    cardContentImg: factCardImg1,
+    slideContentImg: factEyesImg,
+    artist: 'NIRVANA',
+    track: 'SMELLS LIKE TEEN SPIRIT',
+    cardTrack: factCheckTrack3,
+    slideText:
+      'Мировая популярность Песни,  дала импульс продажам того самого дезодоранта. Фирма-производитель подхватила волну и стала раскручивать его с прозрачными отсылками к песне. Уже через год дезодорант стал самым продаваемым продукт в своей нише, а компанию «Меннен» за круглую сумму купила корпорация Colgate-Palmolive. До сих пор в линейке Lady Speed Stick есть этот подростковый дезодорант',
+  },
+  {
+    id: 'slide-4',
+    cardContentImg: factCardImg2,
+    slideContentImg: factWaveImg,
+    artist: 'PINK FLOYD',
+    track: 'ANOTHER BRICK IN THE WALL',
+    cardTrack: factCheckTrack4,
+    slideText:
+      'Слова припева не соответствуют правилам английской грамматики: в них есть ошибка «двойное отрицание» (предложение может содержать только одну отрицательную частицу). Двойное отрицание иногда используют для обострения смысла, но оно по-прежнему остаётся ошибкой. (Может быть, это умышленный намёк на качество образования: в альбоме Группа активно обвиняет школу в том, что она делает из детей послушных животных, а не учит.)',
+  },
+  {
+    id: 'slide-5',
+    cardContentImg: factCardImg1,
+    slideContentImg: factEyesImg,
+    artist: 'THE BEATLES',
+    track: 'A HARD DAY’S NIGHT',
+    cardTrack: factCheckTrack5,
+    slideText:
+      'Помните странный первый аккорд песни – такой, будто на гитаре лопнули все струны разом? Его годами не мог точно воспроизвести ни один гитарист. Лишь десятилетия спустя преподаватель информатики разгадал эту тайну с помощью метода преобразования Фурье. Странно, что Джейсон долго возился со спектрографом вместо того, чтобы спросить у живого-здорового Музыканта и одного из основателей группы.',
+  },
+  {
+    id: 'slide-6',
+    cardContentImg: factCardImg2,
+    slideContentImg: factWaveImg,
+    artist: 'RIHANNA',
+    track: 'UMBRELLA',
+    cardTrack: factCheckTrack6,
+    slideText:
+      'Летом 2007 года Песня возглавила чарты многих стран. В Великобритании её нахождение на вершине совпало по времени с одним из самых разрушительных наводнений в истории. В Румынии лидерство песни сопровождалось аномальными бурями и ливнями, в Новой Зеландии — торнадо и, опять же, наводнениями, причём спад популярности в этих странах соответствовал успокоению погоды.',
+  },
+  {
+    id: 'slide-7',
+    cardContentImg: factCardImg1,
+    slideContentImg: factEyesImg,
+    artist: 'JAMES LORD PIERPONT',
+    track: 'JINGLE BELLS',
+    cardTrack: factCheckTrack7,
+    slideText:
+      'Данной песне уже более 150 лет и она считается настоящим гимном католического Рождества, хотя изначально должна была стать символом американского праздника Дня благодарения. Песня попала в Книгу рекордов Гиннесса как первая песня, прозвучавшая прямиком из космоса. Это случилось в 1965 году, когда космонавты Ширра и Стаффорд исполнили песню на губной гармошки и колокольчиках, передавая сигнал из космоса по радиосвязи.',
+  },
+  {
+    id: 'slide-8',
+    cardContentImg: factCardImg2,
+    slideContentImg: factWaveImg,
+    artist: 'RICK ASTLEY',
+    track: 'NEVER GONNA GIVE YOU UP',
+    cardTrack: factCheckTrack8,
+    slideText:
+      'Глагол, который произошел из-за этой песни означает разыграть кого-то, подменив что-то ожидаемое (ссылку, видео, новость) на музыкальный клип Этого Исполнителя с Этой Песней. Проще говоря, вы отправляете человеку что-то под видом другого, и когда он это открывает или переходит — вместо обещанного сюрприза звучит и начинается этот самый клип.',
   },
 ];
