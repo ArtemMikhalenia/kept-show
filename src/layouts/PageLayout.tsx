@@ -4,7 +4,7 @@ import { Link, Outlet, useLocation } from 'react-router';
 import { motion } from 'motion/react';
 
 import aiErrorGameBg from '../assets/images/ai-error-game/bg/bg.webp';
-import musicBlackBg from '../assets/images/backgrounds/music-page/bg.png';
+import musicBlackBg from '../assets/images/backgrounds/music-page/bg.webp';
 import priceCheckGameBg from '../assets/images/price-check-game/bg/bg.webp';
 import aiErrorBg from '../assets/videos/ai-error-page/bg.mp4';
 import barGameBg from '../assets/videos/bar-page/bg.mp4';

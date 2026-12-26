@@ -7,8 +7,8 @@ import { motion } from 'motion/react';
 
 import FlashAnim from '../../components/FlashAnim/FlashAnim';
 
+import cardImg from '../../assets/images/netflix-game/bg-btn.webp';
 import teleportSound from '../../assets/sounds/teleport_2.mp3';
-import cardImg from '../../assets/videos/netflix-page/bg-btn.png';
 import { useSound } from '../../hooks/useSound';
 import './netflixPage.scss';
 

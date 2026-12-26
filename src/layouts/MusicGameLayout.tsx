@@ -3,13 +3,13 @@ import { Link, useMatches } from 'react-router';
 
 import { motion } from 'motion/react';
 
-import heartRound2 from '../assets/images/music-game/fact-check/heart2.png';
-import musicRound2Bg from '../assets/images/music-game/fact-check/title.jpg';
-import interImg from '../assets/images/music-game/interference.png';
-import heartRound1 from '../assets/images/music-game/music-timeline/heart1.png';
-import musicRound1Bg from '../assets/images/music-game/music-timeline/title.jpg';
-import heartRound3 from '../assets/images/music-game/prank/heart3.png';
-import musicRound3Bg from '../assets/images/music-game/prank/title.jpg';
+import heartRound2 from '../assets/images/music-game/fact-check/heart2.webp';
+import musicRound2Bg from '../assets/images/music-game/fact-check/title.webp';
+import interImg from '../assets/images/music-game/interference.webp';
+import heartRound1 from '../assets/images/music-game/music-timeline/heart1.webp';
+import musicRound1Bg from '../assets/images/music-game/music-timeline/title.webp';
+import heartRound3 from '../assets/images/music-game/prank/heart3.webp';
+import musicRound3Bg from '../assets/images/music-game/prank/title.webp';
 import './musicGameLayout.scss';
 
 type RoundConfig = {

@@ -1,23 +1,23 @@
 import type { HoroscopeSlideData } from '../interfaces/horoscopeInterface';
 
-import img1 from '../assets/images/horoscope-game/1.png';
-import img1Logo from '../assets/images/horoscope-game/1_logo.png';
-import img2 from '../assets/images/horoscope-game/2.png';
-import img2Logo from '../assets/images/horoscope-game/2_logo.png';
-import img3 from '../assets/images/horoscope-game/3.png';
-import img3Logo from '../assets/images/horoscope-game/3_logo.png';
-import img4 from '../assets/images/horoscope-game/4.png';
-import img4Logo from '../assets/images/horoscope-game/4_logo.png';
-import img5 from '../assets/images/horoscope-game/5.png';
-import img5Logo from '../assets/images/horoscope-game/5_logo.png';
-import img6 from '../assets/images/horoscope-game/6.png';
-import img6Logo from '../assets/images/horoscope-game/6_logo.png';
-import img7 from '../assets/images/horoscope-game/7.png';
-import img7Logo from '../assets/images/horoscope-game/7_logo.png';
-import img8 from '../assets/images/horoscope-game/8.png';
-import img8Logo from '../assets/images/horoscope-game/8_logo.png';
-import img9 from '../assets/images/horoscope-game/9.png';
-import img9Logo from '../assets/images/horoscope-game/9_logo.png';
+import img1 from '../assets/images/horoscope-game/1.webp';
+import img1Logo from '../assets/images/horoscope-game/1_logo.webp';
+import img2 from '../assets/images/horoscope-game/2.webp';
+import img2Logo from '../assets/images/horoscope-game/2_logo.webp';
+import img3 from '../assets/images/horoscope-game/3.webp';
+import img3Logo from '../assets/images/horoscope-game/3_logo.webp';
+import img4 from '../assets/images/horoscope-game/4.webp';
+import img4Logo from '../assets/images/horoscope-game/4_logo.webp';
+import img5 from '../assets/images/horoscope-game/5.webp';
+import img5Logo from '../assets/images/horoscope-game/5_logo.webp';
+import img6 from '../assets/images/horoscope-game/6.webp';
+import img6Logo from '../assets/images/horoscope-game/6_logo.webp';
+import img7 from '../assets/images/horoscope-game/7.webp';
+import img7Logo from '../assets/images/horoscope-game/7_logo.webp';
+import img8 from '../assets/images/horoscope-game/8.webp';
+import img8Logo from '../assets/images/horoscope-game/8_logo.webp';
+import img9 from '../assets/images/horoscope-game/9.webp';
+import img9Logo from '../assets/images/horoscope-game/9_logo.webp';
 
 export const horoscopeData: HoroscopeSlideData[] = [
   {

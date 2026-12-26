@@ -11,8 +11,8 @@ import { motion } from 'motion/react';
 
 import type { MusicSlideData1 } from '../../data/musicData';
 
-import interImg from '../../assets/images/music-game/interference.png';
-import tabControlsImg from '../../assets/images/music-game/music-timeline/player-controls.png';
+import interImg from '../../assets/images/music-game/interference.webp';
+import tabControlsImg from '../../assets/images/music-game/music-timeline/player-controls.webp';
 import './musicGameRound1.scss';
 
 interface MusicGame1SlideProps {
