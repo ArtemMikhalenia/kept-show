@@ -60,7 +60,9 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   'music/round4': { src: musicBlackBg, type: 'image' },
   'music/round4/game': { src: musicBlackBg, type: 'image' },
   'music/round5': { src: musicBlackBg, type: 'image' },
-  'music/round6/game': { src: musicBlackBg, type: 'image' },
+  'music/round5/instruction': { src: musicBlackBg, type: 'image' },
+  'music/round5/game': { src: musicBlackBg, type: 'image' },
+  'music/results': { src: resultsBg, type: 'video' },
 };
 
 type NextPageLink = { link: string };

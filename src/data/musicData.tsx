@@ -52,6 +52,16 @@ import track3_2 from '../assets/sounds/music-game/12_1892_YUrijj_ajjer_Orkestr_B
 import track3_3 from '../assets/sounds/music-game/13_2021_Ed_Sheeran_Elton_John_-_Merry_Christmas_(musmore.org)_cut.mp3';
 import track3_4 from '../assets/sounds/music-game/14_1994_Mariah Carey - All I Want for Christmas Is You_cut.mp3';
 import track3_5 from '../assets/sounds/music-game/15_1984_Wham! - Last Christmas_cut.mp3';
+import blitzTrack1 from '../assets/sounds/music-game/blitz/1_Секрет - Все это и есть любовь_cut.mp3';
+import blitzTrack2 from '../assets/sounds/music-game/blitz/2_Seconds Of Summer - Teeth_cut.mp3';
+import blitzTrack3 from '../assets/sounds/music-game/blitz/3_Gayazovs Brothers - Невеста_cut.mp3';
+import blitzTrack4 from '../assets/sounds/music-game/blitz/4_John Newman - Love Me Again_cut.mp3';
+import blitzTrack5 from '../assets/sounds/music-game/blitz/5_Flo Rida - Whistle_cut.mp3';
+import blitzTrack6 from '../assets/sounds/music-game/blitz/6_System Of A Down - Toxicity_cut.mp3';
+import blitzTrack7 from '../assets/sounds/music-game/blitz/7_АИГЕЛ - Пыяла_cut.mp3';
+import blitzTrack8 from '../assets/sounds/music-game/blitz/8_The Cranberries - Zombie_cut.mp3';
+import blitzTrack9 from '../assets/sounds/music-game/blitz/9_Дискотека Авария - Новогодняя_cut.mp3';
+import blitzTrack10 from '../assets/sounds/music-game/blitz/10_Верка Сердючка - Всё будет хорошо_cut.mp3';
 import factCheckTrack1 from '../assets/sounds/music-game/fact-check/1_Abba - Happy New Year_cut.mp3';
 import factCheckTrack2 from '../assets/sounds/music-game/fact-check/2_Metallica - Nothing Else Matters_cut.mp3';
 import factCheckTrack3 from '../assets/sounds/music-game/fact-check/3_Nirvana - Smells Like Teen Spirit_cut.mp3';
@@ -124,6 +134,13 @@ export interface MusicSlideData4 {
   cardText: string;
   slideImg: string;
   blocks: MusicTab4[];
+}
+
+export interface MusicSlideData5 {
+  id: string;
+  audio: string;
+  btnText: string;
+  artist: string;
 }
 
 export const musicData1: MusicSlideData1[] = [
@@ -810,5 +827,69 @@ export const musicData4: MusicSlideData4[] = [
         blockBtnImg: synthTrack3Img,
       },
     ],
+  },
+];
+
+export const musicData5: MusicSlideData5[] = [
+  {
+    id: 'music-btn-1',
+    audio: blitzTrack1,
+    btnText: 'Трек 1',
+    artist: 'Секрет - Всё это и есть любовь',
+  },
+  {
+    id: 'music-btn-2',
+    audio: blitzTrack2,
+    btnText: 'Трек 2',
+    artist: '5 SOS - Teeth',
+  },
+  {
+    id: 'music-btn-3',
+    audio: blitzTrack3,
+    btnText: 'Трек 3',
+    artist: 'Gayazovs Brothers - Невеста',
+  },
+  {
+    id: 'music-btn-4',
+    audio: blitzTrack4,
+    btnText: 'Трек 4',
+    artist: 'John Newman - Love me again',
+  },
+  {
+    id: 'music-btn-5',
+    audio: blitzTrack5,
+    btnText: 'Трек 5',
+    artist: 'Flo Rida - Whistle',
+  },
+  {
+    id: 'music-btn-6',
+    audio: blitzTrack6,
+    btnText: 'Трек 6',
+    artist: 'System of a down - Toxicity',
+  },
+
+  {
+    id: 'music-btn-7',
+    audio: blitzTrack7,
+    btnText: 'Трек 7',
+    artist: 'АИГЕЛ - Пыяла',
+  },
+  {
+    id: 'music-btn-8',
+    audio: blitzTrack8,
+    btnText: 'Трек 8',
+    artist: 'The Cranberries - Zombie',
+  },
+  {
+    id: 'music-btn-9',
+    audio: blitzTrack9,
+    btnText: 'Трек 9',
+    artist: 'Дискотека Авария - Новогодняя',
+  },
+  {
+    id: 'music-btn-10',
+    audio: blitzTrack10,
+    btnText: 'Трек 10',
+    artist: 'Верка Сердючка - Хорошо',
   },
 ];

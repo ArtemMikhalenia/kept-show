@@ -3,6 +3,8 @@ import { Link, useMatches } from 'react-router';
 
 import { motion } from 'motion/react';
 
+import heartRound5 from '../assets/images/music-game/blitz/heart5.webp';
+import musicRound5Bg from '../assets/images/music-game/blitz/title.webp';
 import heartRound2 from '../assets/images/music-game/fact-check/heart2.webp';
 import musicRound2Bg from '../assets/images/music-game/fact-check/title.webp';
 import interImg from '../assets/images/music-game/interference.webp';
@@ -40,6 +42,11 @@ const ROUND_CONFIG: Record<string, RoundConfig> = {
     bg: musicRound4Bg,
     heart: heartRound4,
     next: 'game',
+  },
+  round5: {
+    bg: musicRound5Bg,
+    heart: heartRound5,
+    next: 'instruction',
   },
 };
 
@@ -92,6 +99,8 @@ const MusicGameLayout = () => {
               alt="heart"
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1, transition: { delay: 2, duration: 1 } }}
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
             />
           </Link>
         </MouseParallaxChild>

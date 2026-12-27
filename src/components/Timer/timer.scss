@@ -1,0 +1,88 @@
+@use '../../variables' as *;
+
+.countdown {
+  user-select: none;
+  outline: none;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  font-family: 'Blender Pro Book', sans-serif;
+  cursor: pointer;
+
+  &__ring {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+
+    background: conic-gradient(
+      #ff2a6d 0deg,
+      #ff2a6d var(--angle, 0deg),
+      rgba(255, 255, 255, 0.12) var(--angle, 0deg),
+      rgba(255, 255, 255, 0.12) 360deg
+    );
+    transition:
+      background 0.2s linear,
+      transform 0.15s ease;
+
+    &::before {
+      content: '';
+      inset: 9px;
+      position: absolute;
+      border-radius: 50%;
+      background: $color-black;
+    }
+
+    &--running {
+      box-shadow: 0 0 18px rgba(255, 42, 109, 0.45);
+    }
+
+    &--done {
+      background: conic-gradient(#ff2a6d 360deg, rgba(255, 255, 255, 0.12) 360deg);
+      animation: countdown-pulse 1s ease-in-out infinite;
+    }
+
+    &--paused {
+      opacity: 0.85;
+    }
+  }
+
+  &:active .countdown__ring {
+    transform: scale(0.97);
+  }
+
+  &__value {
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    z-index: 1;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1;
+    color: $color-white;
+  }
+
+  &__unit {
+    margin-top: 2px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+@keyframes countdown-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 42, 109, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(255, 42, 109, 0);
+  }
+}

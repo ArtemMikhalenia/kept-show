@@ -39,6 +39,10 @@ const MusicGameRound1 = lazy(() => import('../MusicGame/MusicGameRound1.tsx'));
 const MusicGameRound2 = lazy(() => import('../MusicGame/MusicGameRound2.tsx'));
 const MusicGameRound3 = lazy(() => import('../MusicGame/MusicGameRound3.tsx'));
 const MusicGameRound4 = lazy(() => import('../MusicGame/MusicGameRound4.tsx'));
+const MusicGameRound5 = lazy(() => import('../MusicGame/MusicGameRound5.tsx'));
+const MusicGameRound5Instruction = lazy(
+  () => import('../MusicGame/MusicGameRound5Instruction.tsx'),
+);
 
 const AnimatedOutlet = (): JSX.Element => {
   return (
@@ -208,6 +212,20 @@ const router = createBrowserRouter(
           <Route index element={<MusicGameLayout />} />
           <Route path="game" element={<MusicGameRound4 />} />
         </Route>
+        <Route
+          id="round5"
+          path="round5"
+          loader={async () => {
+            const { musicData5 } = await import('../../data/musicData.tsx');
+            return musicData5;
+          }}
+          hydrateFallbackElement={<Loader />}
+        >
+          <Route index element={<MusicGameLayout />} />
+          <Route path="instruction" element={<MusicGameRound5Instruction />} />
+          <Route path="game" element={<MusicGameRound5 />} />
+        </Route>
+        <Route path="results" element={<ResultsPage title="Поиск главного меломана" />} />
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
         <Route index element={<LunchPage />} />
