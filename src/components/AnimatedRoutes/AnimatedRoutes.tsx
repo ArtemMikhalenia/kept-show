@@ -38,6 +38,7 @@ const MusicPage = lazy(() => import('../../pages/MusicPage/MusicPage.tsx'));
 const MusicGameRound1 = lazy(() => import('../MusicGame/MusicGameRound1.tsx'));
 const MusicGameRound2 = lazy(() => import('../MusicGame/MusicGameRound2.tsx'));
 const MusicGameRound3 = lazy(() => import('../MusicGame/MusicGameRound3.tsx'));
+const MusicGameRound4 = lazy(() => import('../MusicGame/MusicGameRound4.tsx'));
 
 const AnimatedOutlet = (): JSX.Element => {
   return (
@@ -195,6 +196,18 @@ const router = createBrowserRouter(
           <Route index element={<MusicGameLayout />} />
           <Route path="game" element={<MusicGameRound3 />} />
         </Route>
+        <Route
+          id="round4"
+          path="round4"
+          loader={async () => {
+            const { musicData4 } = await import('../../data/musicData.tsx');
+            return musicData4;
+          }}
+          hydrateFallbackElement={<Loader />}
+        >
+          <Route index element={<MusicGameLayout />} />
+          <Route path="game" element={<MusicGameRound4 />} />
+        </Route>
       </Route>
       <Route path="/lunch" element={<PageLayout />}>
         <Route index element={<LunchPage />} />
@@ -209,10 +222,12 @@ const router = createBrowserRouter(
   ),
 );
 
-const AnimatedRoutes = (): JSX.Element => (
-  <Suspense fallback={<Loader />}>
-    <RouterProvider router={router} />
-  </Suspense>
-);
+const AnimatedRoutes = (): JSX.Element => {
+  return (
+    <Suspense fallback={<Loader />}>
+      <RouterProvider router={router} />
+    </Suspense>
+  );
+};
 
 export default AnimatedRoutes;

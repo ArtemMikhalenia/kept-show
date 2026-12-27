@@ -28,6 +28,15 @@ import prankBlockImg2 from '../assets/images/music-game/prank/block-2.webp';
 import prankBlockImg3 from '../assets/images/music-game/prank/block-3.webp';
 import prankBlockImg4 from '../assets/images/music-game/prank/block-4.webp';
 import cardImgPrank from '../assets/images/music-game/prank/card-img.gif';
+import synth90Img from '../assets/images/music-game/synth/90s-img.webp';
+import synthDiskImg from '../assets/images/music-game/synth/disk-img.webp';
+import synthRapImg from '../assets/images/music-game/synth/rap-img.webp';
+import synthRockEngImg from '../assets/images/music-game/synth/rock-eng-img.webp';
+import synthRockRusImg from '../assets/images/music-game/synth/rock-rus-img.webp';
+import synthTrack1Img from '../assets/images/music-game/synth/track-1-img.webp';
+import synthTrack2Img from '../assets/images/music-game/synth/track-2-img.webp';
+import synthTrack3Img from '../assets/images/music-game/synth/track-3-img.webp';
+import synthWaveImg from '../assets/images/music-game/synth/wave-img.webp';
 import track1_1 from '../assets/sounds/music-game/1_1975_Queen - Bohemian Rhapsody_cut.mp3';
 import track1_2 from '../assets/sounds/music-game/2_2001_Rammstein - Sonne_cut.mp3';
 import track1_3 from '../assets/sounds/music-game/3_1997_Мумий Тролль - Владивосток 2000_cut.mp3';
@@ -51,6 +60,18 @@ import factCheckTrack5 from '../assets/sounds/music-game/fact-check/5_The_Beatle
 import factCheckTrack6 from '../assets/sounds/music-game/fact-check/6_Rihanna_-_Umbrella_47997800_cut.mp3';
 import factCheckTrack7 from '../assets/sounds/music-game/fact-check/7_Christmas_Songs_-_Jingle_Bells_77165979_cut.mp3';
 import factCheckTrack8 from '../assets/sounds/music-game/fact-check/8_Rick Astley - Never Gonna Give You Up_cut.mp3';
+import synthTrack1_1 from '../assets/sounds/music-game/synth/1_1.mp3';
+import synthTrack1_2 from '../assets/sounds/music-game/synth/1_2.mp3';
+import synthTrack1_3 from '../assets/sounds/music-game/synth/1_3.mp3';
+import synthTrack2_1 from '../assets/sounds/music-game/synth/2_1.mp3';
+import synthTrack2_2 from '../assets/sounds/music-game/synth/2_2.mp3';
+import synthTrack2_3 from '../assets/sounds/music-game/synth/2_3.mp3';
+import synthTrack3_1 from '../assets/sounds/music-game/synth/3_1.mp3';
+import synthTrack3_2 from '../assets/sounds/music-game/synth/3_2.mp3';
+import synthTrack3_3 from '../assets/sounds/music-game/synth/3_3.mp3';
+import synthTrack4_1 from '../assets/sounds/music-game/synth/4_1.mp3';
+import synthTrack4_2 from '../assets/sounds/music-game/synth/4_2.mp3';
+import synthTrack4_3 from '../assets/sounds/music-game/synth/4_3.mp3';
 
 export interface MusicTab1 {
   id: string;
@@ -88,6 +109,21 @@ export interface MusicBlock3 {
   id: string;
   artist: string;
   tabImg: string;
+}
+
+export interface MusicTab4 {
+  id: string;
+  buttonTitle: string;
+  audio: string;
+  blockBtnImg: string;
+}
+
+export interface MusicSlideData4 {
+  id: string;
+  cardContentImg?: string;
+  cardText: string;
+  slideImg: string;
+  blocks: MusicTab4[];
 }
 
 export const musicData1: MusicSlideData1[] = [
@@ -665,6 +701,113 @@ export const musicData3: MusicSlideData3[] = [
         id: 'block13-4',
         artist: 'г) Участок сборки пластиковых стаканчиков',
         tabImg: prankBlockImg4,
+      },
+    ],
+  },
+];
+
+export const musicData4: MusicSlideData4[] = [
+  {
+    id: 'slide-1',
+    cardContentImg: synth90Img,
+    cardText: '90s MUSIC',
+    slideImg: synthWaveImg,
+    blocks: [
+      {
+        id: 'tab1',
+        buttonTitle: 'Трек 1',
+        audio: synthTrack1_1,
+        blockBtnImg: synthTrack1Img,
+      },
+      {
+        id: 'tab2',
+        buttonTitle: 'Трек 2',
+        audio: synthTrack1_2,
+        blockBtnImg: synthTrack2Img,
+      },
+      {
+        id: 'tab3',
+        buttonTitle: 'Трек 3',
+        audio: synthTrack1_3,
+        blockBtnImg: synthTrack3Img,
+      },
+    ],
+  },
+  {
+    id: 'slide-2',
+    cardContentImg: synthRockRusImg,
+    cardText: 'ROCK MUSIC RUS',
+    slideImg: synthDiskImg,
+    blocks: [
+      {
+        id: 'tab1',
+        buttonTitle: 'Трек 1',
+        audio: synthTrack2_1,
+        blockBtnImg: synthTrack1Img,
+      },
+      {
+        id: 'tab2',
+        buttonTitle: 'Трек 2',
+        audio: synthTrack2_2,
+        blockBtnImg: synthTrack2Img,
+      },
+      {
+        id: 'tab3',
+        buttonTitle: 'Трек 3',
+        audio: synthTrack2_3,
+        blockBtnImg: synthTrack3Img,
+      },
+    ],
+  },
+  {
+    id: 'slide-3',
+    cardContentImg: synthRapImg,
+    cardText: 'RAP MUSIC',
+    slideImg: synthDiskImg,
+    blocks: [
+      {
+        id: 'tab1',
+        buttonTitle: 'Трек 1',
+        audio: synthTrack3_1,
+        blockBtnImg: synthTrack1Img,
+      },
+      {
+        id: 'tab2',
+        buttonTitle: 'Трек 2',
+        audio: synthTrack3_2,
+        blockBtnImg: synthTrack2Img,
+      },
+      {
+        id: 'tab3',
+        buttonTitle: 'Трек 3',
+        audio: synthTrack3_3,
+        blockBtnImg: synthTrack3Img,
+      },
+    ],
+  },
+  {
+    id: 'slide-4',
+    cardContentImg: synthRockEngImg,
+    cardText: 'ROCK MUSIC ENG',
+    slideImg: synthWaveImg,
+    blocks: [
+      {
+        id: 'tab1',
+        buttonTitle: 'Трек 1',
+        audio: synthTrack4_1,
+        blockBtnImg: synthTrack1Img,
+      },
+      {
+        id: 'tab2',
+        buttonTitle: 'Трек 2',
+        audio: synthTrack4_2,
+        blockBtnImg: synthTrack2Img,
+      },
+      {
+        id: 'tab3',
+        buttonTitle: 'Трек 3',
+        audio: synthTrack4_3,
+        blockBtnImg: synthTrack3Img,
       },
     ],
   },

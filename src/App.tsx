@@ -2,11 +2,7 @@ import './App.scss';
 import AnimatedRoutes from './components/AnimatedRoutes/AnimatedRoutes';
 
 function App() {
-  return (
-    <>
-      <AnimatedRoutes />
-    </>
-  );
+  return <AnimatedRoutes />;
 }
 
 export default App;

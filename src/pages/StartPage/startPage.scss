@@ -16,7 +16,8 @@
   transform-style: preserve-3d;
   will-change: transform;
   min-height: 500px;
-  height: 100vh;
+  height: 100dvh;
+
   transition: transform var(--transition);
   transform: rotateX(var(--move-y)) rotateY(var(--move-x));
 

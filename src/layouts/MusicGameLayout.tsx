@@ -10,6 +10,8 @@ import heartRound1 from '../assets/images/music-game/music-timeline/heart1.webp'
 import musicRound1Bg from '../assets/images/music-game/music-timeline/title.webp';
 import heartRound3 from '../assets/images/music-game/prank/heart3.webp';
 import musicRound3Bg from '../assets/images/music-game/prank/title.webp';
+import heartRound4 from '../assets/images/music-game/synth/heart4.webp';
+import musicRound4Bg from '../assets/images/music-game/synth/title.webp';
 import './musicGameLayout.scss';
 
 type RoundConfig = {
@@ -32,6 +34,11 @@ const ROUND_CONFIG: Record<string, RoundConfig> = {
   round3: {
     bg: musicRound3Bg,
     heart: heartRound3,
+    next: 'game',
+  },
+  round4: {
+    bg: musicRound4Bg,
+    heart: heartRound4,
     next: 'game',
   },
 };
