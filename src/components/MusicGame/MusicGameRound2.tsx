@@ -25,11 +25,17 @@ interface MusicGame2SlideProps {
 const AudioSlideButton = ({
   isPlaying,
   onTogglePlay,
+  isActive,
 }: {
   isPlaying: boolean;
   onTogglePlay: () => void;
+  isActive: boolean;
 }) => (
-  <button className={`fact-slide-btn${isPlaying ? ' playing' : ''}`} onClick={onTogglePlay}>
+  <button
+    disabled={!isActive}
+    className={`fact-slide-btn${isPlaying ? ' playing' : ''}`}
+    onClick={onTogglePlay}
+  >
     {isPlaying ? '⏸' : '▶'}
   </button>
 );
@@ -58,7 +64,7 @@ const MusicGameRound2Slide = ({
               <span>{slide.track}</span>
             </p>
           </div>
-          <AudioSlideButton isPlaying={isPlaying} onTogglePlay={onTogglePlay} />
+          <AudioSlideButton isActive={isActive} isPlaying={isPlaying} onTogglePlay={onTogglePlay} />
         </motion.div>
       </MouseParallaxChild>
       <motion.div

@@ -7,6 +7,7 @@ import type { JSX } from 'react/jsx-runtime';
 
 import type { MemeInterface, MemeSlideProps } from '../../interfaces/memeInterface';
 
+import memeVideo from '../../assets/images/meme-game/bg-card.mp4';
 import './memeGame.scss';
 
 const MemeGameSlide = ({ card, isActive, onToggle }: MemeSlideProps): JSX.Element => {
@@ -18,6 +19,14 @@ const MemeGameSlide = ({ card, isActive, onToggle }: MemeSlideProps): JSX.Elemen
   return (
     <div className="swiper-meme-slider">
       <div className="swiper-meme-card" onClick={handleCardClick}>
+        <video
+          className={`meme-card__video ${card.status === 'revealed' ? 'hidden' : ''}`}
+          src={memeVideo}
+          autoPlay
+          muted
+          loop
+          playsInline
+        />
         <img
           className={`meme-card-img ${card.status === 'revealed' ? 'revealed' : ''}`}
           src={card.src}

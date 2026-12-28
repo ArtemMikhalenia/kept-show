@@ -50,7 +50,7 @@ const NetflixGame = (): JSX.Element => {
       <div className="netflix-game-cards">
         {cards.map((card) => {
           const isWatched = Boolean(watched[card.id]);
-          const imgSrc = isWatched ? card.hiddenImg : card.img;
+          const imgSrc = isWatched && card.hiddenImg;
 
           return (
             <motion.div

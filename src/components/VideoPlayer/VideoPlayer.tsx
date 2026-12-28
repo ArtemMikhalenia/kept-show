@@ -27,7 +27,7 @@ const VideoPlayer = ({ url }: VideoTypes): JSX.Element => {
         className="video-player"
         src={url}
         playing={false}
-        preload="true"
+        preload="metadata"
         controls={true}
       />
     </div>

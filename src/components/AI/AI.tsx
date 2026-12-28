@@ -8,7 +8,6 @@ type AIProps = {
 };
 
 const AI = ({ onClick }: AIProps): JSX.Element => {
-  console.log(onClick);
   return (
     <button className="ai-orb" onClick={onClick}>
       <img src={img} alt="ai-orb" />

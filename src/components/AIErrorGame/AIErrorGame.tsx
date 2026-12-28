@@ -13,6 +13,7 @@ import type { AIErrorInterface, AIImageInterface } from '../../interfaces/aiErro
 import heart from '../../assets/images/ai-error-game/bg/heart.webp';
 import star from '../../assets/images/ai-error-game/bg/star.webp';
 import triangle from '../../assets/images/ai-error-game/bg/triangle.webp';
+import errorVideo from '../../assets/images/ai-error-game/error.mp4';
 import './aiErrorGame.scss';
 
 type AIErrorGameSlideProps = {
@@ -46,6 +47,14 @@ const AIErrorGameSlide = ({
             }}
           >
             <button className="swiper-ai-card__inner" onClick={() => onOpenFullscreen(card)}>
+              <video
+                className={`ai-error-card__video ${card.status === 'revealed' ? 'hidden' : ''}`}
+                src={errorVideo}
+                autoPlay
+                muted
+                loop
+                playsInline
+              />
               <img
                 className={`ai-card-img ${card.status === 'revealed' ? 'show' : ''}`}
                 src={card.src}

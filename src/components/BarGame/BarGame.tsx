@@ -19,11 +19,10 @@ import shakerSound from '../../assets/sounds/bar-page/shaker.mp3';
 import { useSound } from '../../hooks/useSound';
 import './barGame.scss';
 
-export const BarGameSlide = ({ level, isActive }: BarSlideProps): JSX.Element => {
+export const BarGameSlide = ({ level, isActive, playShaker }: BarSlideProps): JSX.Element => {
   const [showAnswer, setShowAnswer] = useState(false);
   const [cardsFly, setCardsFly] = useState(false);
   const [showShaker, setShowShaker] = useState(false);
-  const { play: shaker } = useSound(shakerSound, 0.25);
 
   const timersRef = useRef<number[]>([]);
 
@@ -32,13 +31,15 @@ export const BarGameSlide = ({ level, isActive }: BarSlideProps): JSX.Element =>
       timersRef.current.forEach(clearTimeout);
       timersRef.current = [];
     };
-  }, []);
+  }, [isActive]);
 
   const checkAnswer = (): void => {
+    if (!isActive || cardsFly) return;
+
     setCardsFly(true);
     const showTimer = window.setTimeout(() => {
       setShowShaker(true);
-      shaker();
+      playShaker();
       const hideTimer = window.setTimeout(() => {
         setShowShaker(false);
         setShowAnswer(true);
@@ -133,6 +134,7 @@ export const BarGameSlide = ({ level, isActive }: BarSlideProps): JSX.Element =>
 const BarGame = (): JSX.Element => {
   const barCard = useLoaderData() as BarInterface[];
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const { play: playShaker } = useSound(shakerSound, 0.25);
 
   return (
     <div className="bar-game-container">
@@ -157,7 +159,11 @@ const BarGame = (): JSX.Element => {
               globalFactorY={0.1}
               containerStyle={{ height: '100%' }}
             >
-              <BarGameSlide level={level} isActive={index === activeIndex} />
+              <BarGameSlide
+                level={level}
+                isActive={index === activeIndex}
+                playShaker={playShaker}
+              />
             </MouseParallaxContainer>
           </SwiperSlide>
         ))}

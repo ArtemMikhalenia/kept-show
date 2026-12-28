@@ -37,7 +37,7 @@ const MusicGameRound3Slide = ({
         <motion.div
           className="prank-game-card-img"
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1, transition: { delay: 0.5, duration: 1 } }}
+          animate={{ opacity: 1, transition: { delay: 0.5, duration: 1 } }}
           onClick={() => onToggleCard(slide.id)}
           style={{
             backgroundImage: `url(${isCardFlipped ? slide.cardHiddenImage : slide.cardImage})`,

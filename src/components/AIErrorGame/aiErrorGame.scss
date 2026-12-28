@@ -90,15 +90,26 @@
             min-width: 450px;
             width: 100%;
             height: 100%;
-            background-image: url('../../assets/images/ai-error-game/error.gif');
-            background-repeat: no-repeat;
-            background-position: 60% 50%;
-            background-size: cover;
 
             transition: all 0.5s ease 0s;
 
             cursor: pointer;
+            .ai-error-card__video {
+              inset: 0;
+              object-fit: cover;
+              object-position: 60% 50%;
+              position: absolute;
+              z-index: 0;
+              width: 100%;
+              height: 100%;
+              transition: opacity 0.5s ease;
 
+              &.hidden {
+                pointer-events: none;
+                visibility: hidden;
+                opacity: 0;
+              }
+            }
             &:hover {
               transform: scale(1.2);
             }

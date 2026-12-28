@@ -12,4 +12,5 @@ export interface IngredientsInterface {
 export interface BarSlideProps {
   level: BarInterface;
   isActive: boolean;
+  playShaker: () => void;
 }

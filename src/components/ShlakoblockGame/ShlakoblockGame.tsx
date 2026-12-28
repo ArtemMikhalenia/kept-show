@@ -29,8 +29,7 @@ const ShlakoblockGameSlide = ({ cards, isActive }: AIErrorGameSlideProps): JSX.E
           transition: { duration: 0.5, delay: 0 },
         }}
       >
-        {/* <img src={cards.src} alt="shlakoblock-card-img" /> */}
-        <video src={cards.src} autoPlay loop muted playsInline preload="auto" />
+        <video src={cards.src} autoPlay loop muted playsInline preload="metadata" />
       </motion.div>
     </div>
   );

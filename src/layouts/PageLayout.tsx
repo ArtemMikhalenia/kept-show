@@ -121,7 +121,7 @@ const PageLayout = () => {
         <section className="layout-layers-container">
           <div className="layout-layers__item layout-layers-background">
             {media.type === 'video' ? (
-              <video src={media.src} autoPlay loop muted playsInline preload="auto" />
+              <video src={media.src} autoPlay loop muted playsInline preload="metadata" />
             ) : (
               <img src={media.src} alt="layout-bg" />
             )}

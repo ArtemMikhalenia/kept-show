@@ -45,6 +45,7 @@ const AudioTabButton = ({
   const isActive = isSlideActive && activeTab === tabId;
   return (
     <button
+      disabled={!isSlideActive}
       className={`timeline-tab-btn${isActive ? ' active' : ''}${isActive && isPlaying ? ' playing' : ''}`}
       onClick={() => onSelect(tabId)}
     >
