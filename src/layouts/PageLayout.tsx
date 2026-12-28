@@ -18,6 +18,7 @@ import musicBg from '../assets/videos/music-page/bg.mp4';
 import netflixGameBg from '../assets/videos/netflix-page/bg-game.mp4';
 import netflixBg from '../assets/videos/netflix-page/bg.mp4';
 import priceCheckBg from '../assets/videos/price-check-page/bg.mp4';
+import relaxBg from '../assets/videos/relax-page/bg.mp4';
 import resultsBg from '../assets/videos/results-page/bg.mp4';
 import shlakoblockBg from '../assets/videos/shlakoblock-page/bg.mp4';
 import starsBg from '../assets/videos/stars-page/bg.mp4';
@@ -63,6 +64,7 @@ const LOCATION_BACKGROUNDS: Record<string, BackgroundMedia> = {
   'music/round5/instruction': { src: musicBlackBg, type: 'image' },
   'music/round5/game': { src: musicBlackBg, type: 'image' },
   'music/results': { src: resultsBg, type: 'video' },
+  relax: { src: relaxBg, type: 'video' },
 };
 
 type NextPageLink = { link: string };

@@ -56,7 +56,7 @@ const StartPage = (): JSX.Element => {
             transition: { duration: 1, delay: 2 },
           }}
         >
-          <CyberBtn link={'teleport'} title={'Лаборатория ADC'} />
+          <CyberBtn link={'teleport'} title={'Лаборатория VPN.Живи.FM'} />
         </motion.div>
       </div>
       <div className="layers" ref={blockRef}>

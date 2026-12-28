@@ -26,35 +26,50 @@ const cardVariants = {
 };
 
 const NetflixGame = (): JSX.Element => {
-  const [appeared, setAppeared] = useState(false);
   const cards = useLoaderData() as netflixInterface[];
+  const [appeared, setAppeared] = useState(false);
   const [fullscreen, setFullscreen] = useState<netflixInterface | null>(null);
+  const [watched, setWatched] = useState<Record<number, boolean>>({});
 
   const handleOpenFullscreen = (card: netflixInterface) => {
     setFullscreen(card);
   };
 
   const closeFullscreen = () => {
+    if (fullscreen) {
+      setWatched((prev) => ({
+        ...prev,
+        [fullscreen.id]: true,
+      }));
+    }
     setFullscreen(null);
   };
 
   return (
     <div className="netflix-game-container">
       <div className="netflix-game-cards">
-        {cards.map((card) => (
-          <motion.div
-            key={card.id}
-            className="netflix-game-card"
-            variants={cardVariants}
-            initial="hidden"
-            animate={appeared ? 'rest' : 'visible'}
-            onAnimationComplete={() => setAppeared(true)}
-            whileHover="hover"
-            whileTap={{ scale: 0.8 }}
-            onClick={() => handleOpenFullscreen(card)}
-          />
-        ))}
+        {cards.map((card) => {
+          const isWatched = Boolean(watched[card.id]);
+          const imgSrc = isWatched ? card.hiddenImg : card.img;
+
+          return (
+            <motion.div
+              key={card.id}
+              className={`netflix-game-card${isWatched ? ' watched' : ''}`}
+              variants={cardVariants}
+              initial="hidden"
+              animate={appeared ? 'rest' : 'visible'}
+              onAnimationComplete={() => setAppeared(true)}
+              whileHover="hover"
+              whileTap={{ scale: 0.8 }}
+              onClick={() => handleOpenFullscreen(card)}
+            >
+              {imgSrc && <img src={imgSrc} alt="netflix card" />}
+            </motion.div>
+          );
+        })}
       </div>
+
       {fullscreen && (
         <div
           className="netflix-game-overlay"

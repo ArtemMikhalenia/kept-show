@@ -14,6 +14,7 @@ import PageLayout from '../../layouts/PageLayout';
 import StartPage from '../../pages/StartPage/StartPage';
 import Loader from '../Loader/Loader.tsx';
 
+const NewYearRelaxPage = lazy(() => import('../../pages/NewYearRelaxPage/NewYearRelaxPage.tsx'));
 const TeleportPage = lazy(() => import('../../pages/TeleportPage/TeleportPage.tsx'));
 const BarPage = lazy(() => import('../../pages/BarPage/BarPage.tsx'));
 const AIErrorPage = lazy(() => import('../../pages/AIErrorPage/AIErrorPage.tsx'));
@@ -235,6 +236,9 @@ const router = createBrowserRouter(
       </Route>
       <Route path="/birthday" element={<PageLayout />}>
         <Route index element={<BirthdayPage />} />
+      </Route>
+      <Route path="/relax" element={<PageLayout />}>
+        <Route index element={<NewYearRelaxPage />} />
       </Route>
     </Route>,
   ),

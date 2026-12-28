@@ -9,9 +9,9 @@ const EMPTY = '.';
 const FILLED = '#';
 const SPINNER = ['/', '-', '\\', '|'] as const;
 const rand = (min: number, max: number): number => Math.floor(Math.random() * max) + min;
-const LOADING_DURATION = 4000; // 4 сек загрузка
-const ANIMATION_DURATION = 600; // 0.6 сек анимация
-const SUCCESS_DURATION = 4000; // 4 сек успешная загрузка → итого 8.6 сек
+const LOADING_DURATION = 4000;
+const ANIMATION_DURATION = 600;
+const SUCCESS_DURATION = 4000;
 const LOCATIONS = [
   { id: 'bar', label: 'НОВОГОДНИЙ БАР' },
   { id: 'teleport', label: 'ЛАБОРАТОРИЯ' },

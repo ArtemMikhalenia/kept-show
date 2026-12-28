@@ -30,36 +30,54 @@ $c:
     align-content: center;
 
     .netflix-game-card {
+      background-clip: padding-box;
+      isolation: isolate;
       position: relative;
       width: 100%;
       height: 100%;
-      border: solid 4px $color-transparent-light;
       border-radius: 10px;
       background-image: url('../../assets/images/netflix-game/netflix-card.gif');
       background-repeat: no-repeat;
       background-position: center;
       background-size: cover;
-
       cursor: pointer;
+
+      img {
+        inset: 0;
+        object-fit: cover;
+        position: absolute;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        border-radius: inherit;
+      }
+
+      &.watched {
+        background-image: none;
+      }
+
 
       &::before,
       &::after {
         --full: conic-gradient(#{$mask-color} 0 0);
-        inset: -1 * 4px;
-        box-shadow: 0 0 6 * 1em $color-transparent-light;
+        inset: 0;
+        box-shadow: 0 0 6em $color-transparent-light;
         mask:
           var(--full) no-clip subtract,
           var(--full) padding-box;
         pointer-events: none;
         content: '';
         position: absolute;
-        border: inherit;
-        border-radius: 10px;
+        z-index: 2;
+        border-radius: 14px;
         background: conic-gradient(from var(--α), #{$c}, #{nth($c, 1)}) border-box;
         animation: α 4s linear infinite;
       }
+
       &::after {
         filter: blur(10px);
+        z-index: 1;
       }
 
       @keyframes α {

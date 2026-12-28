@@ -24,7 +24,7 @@ const LOCATIONS = [
   { id: 'ai-error', label: 'AI ERROR DETECTOR' },
   { id: 'bar', label: 'Новогодний бар' },
   { id: 'price-check', label: 'PRICE CHECK' },
-  { id: '10', label: 'Новогодний релакс' }, //обновить
+  { id: 'relax', label: 'Новогодний релакс' },
   { id: 'teleport', label: 'В лабораторию' },
   { id: '/', label: 'В город' },
 ] as const;

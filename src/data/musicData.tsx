@@ -13,11 +13,11 @@ import tab3Img from '../assets/images/music-game/music-timeline/tab-content-3.we
 import prankImg1 from '../assets/images/music-game/prank/1.webp';
 import prankImg2 from '../assets/images/music-game/prank/2.webp';
 import prankImg3 from '../assets/images/music-game/prank/3.webp';
-import prankImg4 from '../assets/images/music-game/prank/4.webp';
+// import prankImg4 from '../assets/images/music-game/prank/4.webp';
 import prankImg5 from '../assets/images/music-game/prank/5.webp';
-import prankImg6 from '../assets/images/music-game/prank/6.webp';
+// import prankImg6 from '../assets/images/music-game/prank/6.webp';
 import prankImg7 from '../assets/images/music-game/prank/7.webp';
-import prankImg8 from '../assets/images/music-game/prank/8.webp';
+// import prankImg8 from '../assets/images/music-game/prank/8.webp';
 import prankImg9 from '../assets/images/music-game/prank/9.webp';
 import prankImg10 from '../assets/images/music-game/prank/10.webp';
 import prankImg11 from '../assets/images/music-game/prank/11.webp';
@@ -417,7 +417,7 @@ export const musicData3: MusicSlideData3[] = [
       },
       {
         id: 'block2-4',
-        artist: 'в) Улиткообразная кошемятка',
+        artist: 'г) Жабовидная пухлятка',
         tabImg: prankBlockImg4,
       },
     ],
@@ -451,54 +451,27 @@ export const musicData3: MusicSlideData3[] = [
   },
   {
     id: 'slide-4',
-    cardHiddenImage: prankImg4,
-    cardImage: cardImgPrank,
-    blocks: [
-      {
-        id: 'block4-1',
-        artist: 'а) Diarrhea Planet',
-        tabImg: prankBlockImg1,
-      },
-      {
-        id: 'block4-2',
-        artist: 'б) Stinky Planet',
-        tabImg: prankBlockImg2,
-      },
-      {
-        id: 'block4-3',
-        artist: 'в) Sunburn Galaxy',
-        tabImg: prankBlockImg3,
-      },
-      {
-        id: 'block4-4',
-        artist: 'г) Migraine Galaxy',
-        tabImg: prankBlockImg4,
-      },
-    ],
-  },
-  {
-    id: 'slide-5',
     cardHiddenImage: prankImg5,
     cardImage: cardImgPrank,
     blocks: [
       {
-        id: 'block5-1',
+        id: 'block4-1',
         artist: 'а) Жук И Хромые Гусеницы Искали Титан, Нашли Ранним Утром Молчащего Табурета',
         tabImg: prankBlockImg1,
       },
       {
-        id: 'block5-2',
+        id: 'block4-2',
         artist:
           'б) Крот И Беззубые Кузнечики Искали Ванадий, Нашли Поздней Ночью Свистящего Пылесоса',
         tabImg: prankBlockImg2,
       },
       {
-        id: 'block5-3',
+        id: 'block4-3',
         artist: 'в) Кобыла И Трупоглазые Жабы Искали Цезию, Нашли Поздно Утром Свистящего Хна',
         tabImg: prankBlockImg3,
       },
       {
-        id: 'block5-4',
+        id: 'block4-4',
         artist:
           'г) Муравей И Косоглазые Ежи Искали Марганец, Нашли Ранним Вечером Шепчущего Пельменя',
         tabImg: prankBlockImg4,
@@ -506,216 +479,162 @@ export const musicData3: MusicSlideData3[] = [
     ],
   },
   {
-    id: 'slide-6',
-    cardHiddenImage: prankImg6,
-    cardImage: cardImgPrank,
-    blocks: [
-      {
-        id: 'block6-1',
-        artist: 'а) Фиолетовый дед u пловцы серой луны',
-        tabImg: prankBlockImg1,
-      },
-      {
-        id: 'block6-2',
-        artist: 'б) Оранжевый брат u гонщики пустой орбиты',
-        tabImg: prankBlockImg2,
-      },
-      {
-        id: 'block6-3',
-        artist: 'в) Синяя тётя u лыжники белой дыры',
-        tabImg: prankBlockImg3,
-      },
-      {
-        id: 'block6-4',
-        artist: 'г) Зелёный дядя u серферы чёрной дыры',
-        tabImg: prankBlockImg4,
-      },
-    ],
-  },
-  {
-    id: 'slide-7',
+    id: 'slide-5',
     cardHiddenImage: prankImg7,
     cardImage: cardImgPrank,
     blocks: [
       {
-        id: 'block7-1',
+        id: 'block5-1',
         artist: 'а) Ноги Винни-Пуха',
         tabImg: prankBlockImg1,
       },
       {
-        id: 'block7-2',
+        id: 'block5-2',
         artist: 'б) Уши Чебурашки',
         tabImg: prankBlockImg2,
       },
       {
-        id: 'block7-3',
+        id: 'block5-3',
         artist: 'в) Хвост Колобка',
         tabImg: prankBlockImg3,
       },
       {
-        id: 'block7-4',
+        id: 'block5-4',
         artist: 'г) Пятки Карлсона',
         tabImg: prankBlockImg4,
       },
     ],
   },
   {
-    id: 'slide-8',
-    cardHiddenImage: prankImg8,
-    cardImage: cardImgPrank,
-    blocks: [
-      {
-        id: 'block8-1',
-        artist: 'а) Хруст Тростника в XV дней',
-        tabImg: prankBlockImg1,
-      },
-      {
-        id: 'block8-2',
-        artist: 'б) Стук Бамбука в XI часов',
-        tabImg: prankBlockImg2,
-      },
-      {
-        id: 'block8-3',
-        artist: 'в) Скрип Бревна в IX секунд',
-        tabImg: prankBlockImg3,
-      },
-      {
-        id: 'block8-4',
-        artist: 'г) Шорох Кактуса в XIII минут',
-        tabImg: prankBlockImg4,
-      },
-    ],
-  },
-  {
-    id: 'slide-9',
+    id: 'slide-6',
     cardHiddenImage: prankImg9,
     cardImage: cardImgPrank,
     blocks: [
       {
-        id: 'block9-1',
+        id: 'block6-1',
         artist: 'а) Гвардейская Бригада Имени Вашего Дедушки',
         tabImg: prankBlockImg1,
       },
       {
-        id: 'block9-2',
+        id: 'block6-2',
         artist: 'б) Белознаменный Батальон Имени Её Соседки',
         tabImg: prankBlockImg2,
       },
       {
-        id: 'block9-3',
+        id: 'block6-3',
         artist: 'в) Орденоносный Полк Имени Твоей Тёщи',
         tabImg: prankBlockImg3,
       },
       {
-        id: 'block9-4',
+        id: 'block6-4',
         artist: 'г) Краснознаменная Дивизия Имени Моей Бабушки',
         tabImg: prankBlockImg4,
       },
     ],
   },
   {
-    id: 'slide-10',
+    id: 'slide-7',
     cardHiddenImage: prankImg10,
     cardImage: cardImgPrank,
     blocks: [
       {
-        id: 'block10-1',
+        id: 'block7-1',
         artist: 'а) Гусеницы съели твою капусту, Синьора',
         tabImg: prankBlockImg1,
       },
       {
-        id: 'block10-2',
+        id: 'block7-2',
         artist: 'б) Мыши погрызли твои сапоги, Марсель',
         tabImg: prankBlockImg2,
       },
       {
-        id: 'block10-3',
+        id: 'block7-3',
         artist: 'в) Вороны клюют твои посевы, Джузеппе',
         tabImg: prankBlockImg3,
       },
       {
-        id: 'block10-4',
+        id: 'block7-4',
         artist: 'г) Кроты перерыли твой огород, Луиджи',
         tabImg: prankBlockImg4,
       },
     ],
   },
   {
-    id: 'slide-11',
+    id: 'slide-8',
     cardHiddenImage: prankImg11,
     cardImage: cardImgPrank,
     blocks: [
       {
-        id: 'block11-1',
+        id: 'block8-1',
         artist: 'а) Ага?Ага!',
         tabImg: prankBlockImg1,
       },
       {
-        id: 'block11-2',
+        id: 'block8-2',
         artist: 'б) Ну?Ну!',
         tabImg: prankBlockImg2,
       },
       {
-        id: 'block11-3',
+        id: 'block8-3',
         artist: 'в) Ой?Ой!',
         tabImg: prankBlockImg3,
       },
       {
-        id: 'block11-4',
+        id: 'block8-4',
         artist: 'г) Ышо?Ышо!',
         tabImg: prankBlockImg4,
       },
     ],
   },
   {
-    id: 'slide-12',
+    id: 'slide-9',
     cardHiddenImage: prankImg12,
     cardImage: cardImgPrank,
     blocks: [
       {
-        id: 'block12-1',
+        id: 'block9-1',
         artist: 'а) Уставший паровозик',
         tabImg: prankBlockImg1,
       },
       {
-        id: 'block12-2',
+        id: 'block9-2',
         artist: 'б) Голодный автобусик',
         tabImg: prankBlockImg2,
       },
       {
-        id: 'block12-3',
+        id: 'block9-3',
         artist: 'в) Простуженный троллейбус',
         tabImg: prankBlockImg3,
       },
       {
-        id: 'block12-4',
+        id: 'block9-4',
         artist: 'г) Беременный трамвайчик',
         tabImg: prankBlockImg4,
       },
     ],
   },
   {
-    id: 'slide-13',
+    id: 'slide-10',
     cardHiddenImage: prankImg13,
     cardImage: cardImgPrank,
     blocks: [
       {
-        id: 'block13-1',
+        id: 'block10-1',
         artist: 'а) Линия по производству лейкопластыря',
         tabImg: prankBlockImg1,
       },
       {
-        id: 'block13-2',
+        id: 'block10-2',
         artist: 'б) Цех по заготовке ватных палочек',
         tabImg: prankBlockImg2,
       },
       {
-        id: 'block13-3',
+        id: 'block10-3',
         artist: 'в) Отдел сбыта канцелярских кнопок',
         tabImg: prankBlockImg3,
       },
       {
-        id: 'block13-4',
+        id: 'block10-4',
         artist: 'г) Участок сборки пластиковых стаканчиков',
         tabImg: prankBlockImg4,
       },
